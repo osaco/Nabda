@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted Tajawal (OFL) — 2 weights (400, 700), Arabic + Basic Latin + digits (~39 KB total) */
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/tajawal-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/tajawal-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/tajawal-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/tajawal-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Medical Identity Theme Tokens — WCAG AA >= 4.5:1 contrast */
+:root {
+  /* Clinical Light Mode */
+  --color-surface: 245 249 251;
+  --color-surface-elevated: 255 255 255;
+  --color-surface-subtle: 232 241 245;
+  --color-ink: 12 24 34;
+  --color-ink-muted: 71 89 105;
+  --color-border: 203 218 227;
+  --color-pulse: 13 148 136;
+  --color-pulse-strong: 15 118 110;
+  --color-pulse-soft: 204 251 241;
+  --color-clinical: 2 132 199;
+  --color-alarm-high: 220 38 38;
+  --color-alarm-medium: 180 83 9;
+  --color-alarm-low: 8 145 178;
+}
+
+.dark {
+  /* OLED Dark Medical Monitor Theme (default) */
+  --color-surface: 6 11 16;
+  --color-surface-elevated: 13 23 33;
+  --color-surface-subtle: 20 34 48;
+  --color-ink: 238 245 250;
+  --color-ink-muted: 152 174 192;
+  --color-border: 34 55 74;
+  --color-pulse: 45 212 191;
+  --color-pulse-strong: 94 234 212;
+  --color-pulse-soft: 17 58 61;
+  --color-clinical: 56 189 248;
+  --color-alarm-high: 248 113 113;
+  --color-alarm-medium: 250 204 21;
+  --color-alarm-low: 34 211 238;
+}
+
+@layer base {
+  html {
+    font-variant-numeric: lining-nums tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-pulse));
+    outline-offset: 2px;
+  }
+}
+
+/* Lite Mode disables decorative animations to save battery and CPU on low-end Android */
+[data-lite-mode='true'] *,
+[data-lite-mode='true'] *::before,
+[data-lite-mode='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
