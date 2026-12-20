@@ -26,6 +26,14 @@ export interface StoredCard {
   card: Card;
 }
 
+export interface StoredMedia {
+  id: string;
+  mimeType: string;
+  dataUrl: string;
+  sizeBytes: number;
+  createdAt: number;
+}
+
 export interface LessonProgress {
   lessonId: string;
   courseId: string;
@@ -52,12 +60,16 @@ export interface StudyStats {
   lastStudyDate: string | null; // YYYY-MM-DD
   dailyNewLimit: number;
   dailyReviewLimit: number;
+  reviewedToday: number;
+  newToday: number;
+  todayDate: string | null; // YYYY-MM-DD
 }
 
 export class NabdaDatabase extends Dexie {
   decks!: Table<StoredDeck, string>;
   cards!: Table<StoredCard, string>;
   cardStates!: Table<CardState, string>;
+  media!: Table<StoredMedia, string>;
   terms!: Table<Term, string>;
   questions!: Table<Question, string>;
   devices!: Table<Device, string>;
@@ -84,21 +96,81 @@ export class NabdaDatabase extends Dexie {
       installedPacks: 'id, installedAt',
       studyStats: 'key',
     });
+    this.version(2).stores({
+      media: 'id, createdAt',
+    });
   }
 }
 
 export const db = new NabdaDatabase();
 
-export async function ensureStudyStats(database: NabdaDatabase = db): Promise<StudyStats> {
+export function getLocalDateKey(now: number = Date.now()): string {
+  const d = new Date(now);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export async function ensureStudyStats(
+  database: NabdaDatabase = db,
+  now: number = Date.now(),
+): Promise<StudyStats> {
+  const today = getLocalDateKey(now);
   const existing = await database.studyStats.get('singleton');
-  if (existing) return existing;
+  if (existing) {
+    if (existing.todayDate !== today) {
+      const updated: StudyStats = {
+        ...existing,
+        reviewedToday: 0,
+        newToday: 0,
+        todayDate: today,
+      };
+      await database.studyStats.put(updated);
+      return updated;
+    }
+    return existing;
+  }
   const initial: StudyStats = {
     key: 'singleton',
     streakDays: 0,
     lastStudyDate: null,
     dailyNewLimit: 15,
     dailyReviewLimit: 100,
+    reviewedToday: 0,
+    newToday: 0,
+    todayDate: today,
   };
   await database.studyStats.put(initial);
   return initial;
+}
+
+export async function recordStudyActivity(
+  wasNewCard: boolean,
+  database: NabdaDatabase = db,
+  now: number = Date.now(),
+): Promise<StudyStats> {
+  const stats = await ensureStudyStats(database, now);
+  const today = getLocalDateKey(now);
+  const yesterday = getLocalDateKey(now - 86_400_000);
+
+  let streakDays = stats.streakDays;
+  if (stats.lastStudyDate === today) {
+    // Already counted today
+  } else if (stats.lastStudyDate === yesterday) {
+    streakDays += 1;
+  } else {
+    streakDays = 1;
+  }
+
+  const next: StudyStats = {
+    ...stats,
+    streakDays,
+    lastStudyDate: today,
+    todayDate: today,
+    newToday: stats.newToday + (wasNewCard ? 1 : 0),
+    reviewedToday: stats.reviewedToday + (wasNewCard ? 0 : 1),
+  };
+  await database.studyStats.put(next);
+  return next;
 }
