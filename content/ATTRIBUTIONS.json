@@ -6,7 +6,8 @@
       "author": "Boutros International (distributed via Fontsource)",
       "url": "https://fonts.google.com/specimen/Tajawal",
       "license": "OFL",
-      "notesAr": "مُستضاف محلياً داخل التطبيق للعمل الكامل بدون إنترنت (الحجم الإجمالي أقل من 60 KB)."
+      "notesAr": "مُستضاف محلياً داخل التطبيق للعمل الكامل بدون إنترنت (الحجم الإجمالي أقل من 60 KB).",
+      "notesEn": "Self-hosted in the app for offline use (under 60 KB total)."
     },
     {
       "id": "open-book-mathematics-biomedical-physics",
@@ -14,7 +15,8 @@
       "author": "Jogindra M. Wadehra",
       "url": "https://digitalcommons.wayne.edu/oa_textbooks/1/",
       "license": "CC-BY",
-      "notesAr": "كتاب مفتوح الوصول بترخيص CC BY 4.0؛ صفحة الناشر توفر تنزيل PDF."
+      "notesAr": "كتاب مفتوح الوصول بترخيص CC BY 4.0؛ صفحة الناشر توفر تنزيل PDF.",
+      "notesEn": "Open-access book under CC BY 4.0; the publisher page provides the PDF."
     },
     {
       "id": "question-reference-biomedical-device-technology",
@@ -22,7 +24,35 @@
       "author": "Anthony Y. K. Chan",
       "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
       "license": "LINK-ONLY",
-      "notesAr": "مرجع موضوعي لأسئلة تدريبية جديدة أُعدّت خصيصاً لنبضة."
+      "notesAr": "مرجع موضوعي لأسئلة تدريبية جديدة أُعدّت خصيصاً لنبضة.",
+      "notesEn": "Used as a topic reference for original practice questions written for Nabda."
+    },
+    {
+      "id": "vinish-ecg-machine",
+      "title": "ECG Machine 3D Model",
+      "author": "vinish.dev",
+      "url": "https://vinish.dev/free-3d-models/medical-equipment",
+      "license": "CC-BY",
+      "notesAr": "نموذج GLB مستضاف محلياً في نبضة. ترخيص CC BY 4.0؛ يُنسب إلى vinish.dev. نموذج عام للتعليم البصري فقط.",
+      "notesEn": "Locally hosted GLB under CC BY 4.0, credited to vinish.dev. Generic model for visual education only."
+    },
+    {
+      "id": "vinish-ultrasound-machine",
+      "title": "Ultrasound Machine 3D Model",
+      "author": "vinish.dev",
+      "url": "https://vinish.dev/free-3d-models/medical-equipment",
+      "license": "CC-BY",
+      "notesAr": "نموذج GLB مستضاف محلياً في نبضة. ترخيص CC BY 4.0؛ يُنسب إلى vinish.dev. نموذج عام للتعليم البصري فقط.",
+      "notesEn": "Locally hosted GLB under CC BY 4.0, credited to vinish.dev. Generic model for visual education only."
+    },
+    {
+      "id": "vinish-aed-defibrillator",
+      "title": "AED Defibrillator 3D Model",
+      "author": "vinish.dev",
+      "url": "https://vinish.dev/free-3d-models/medical-equipment",
+      "license": "CC-BY",
+      "notesAr": "نموذج GLB مستضاف محلياً في نبضة. ترخيص CC BY 4.0؛ يُنسب إلى vinish.dev. نموذج عام للتعليم البصري فقط.",
+      "notesEn": "Locally hosted GLB under CC BY 4.0, credited to vinish.dev. Generic model for visual education only."
     }
   ]
 }

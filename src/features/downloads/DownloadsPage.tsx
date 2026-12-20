@@ -8,6 +8,12 @@ import {
   ShieldCheck,
   Upload,
 } from 'lucide-react';
+import {
+  downloadProgressBackupFile,
+  exportProgressBackup,
+  importProgressBackup,
+  MAX_BACKUP_BYTES,
+} from '@/core/backup';
 import { db, type InstalledPack } from '@/core/db';
 import { ar } from '@/core/i18n/ar';
 import {
@@ -46,6 +52,7 @@ export function DownloadsPage() {
   const [isDragging, setIsDragging] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const progressBackupInputRef = useRef<HTMLInputElement | null>(null);
 
   const refreshState = useCallback(async () => {
     const [est, rows] = await Promise.all([
@@ -195,6 +202,34 @@ export function DownloadsPage() {
     }
   };
 
+  const handleExportProgress = async () => {
+    setFeedback(null);
+    try {
+      downloadProgressBackupFile(await exportProgressBackup());
+      setFeedback({ kind: 'ok', text: ar.downloads.progressBackupExported });
+    } catch {
+      setFeedback({ kind: 'err', text: ar.downloads.progressBackupExportError });
+    }
+  };
+
+  const handleImportProgress = async (file: File | undefined) => {
+    if (!file) return;
+    setFeedback(null);
+    try {
+      if (file.size > MAX_BACKUP_BYTES) {
+        setFeedback({ kind: 'err', text: ar.downloads.progressBackupTooLarge });
+        return;
+      }
+      await importProgressBackup(await file.text());
+      setFeedback({ kind: 'ok', text: ar.downloads.progressBackupImported });
+      await refreshState();
+    } catch {
+      setFeedback({ kind: 'err', text: ar.downloads.progressBackupImportError });
+    } finally {
+      if (progressBackupInputRef.current) progressBackupInputRef.current.value = '';
+    }
+  };
+
   const percent =
     storage.usageBytes !== null && storage.quotaBytes && storage.quotaBytes > 0
       ? Math.min(100, Math.round((storage.usageBytes / storage.quotaBytes) * 100))
@@ -339,6 +374,30 @@ export function DownloadsPage() {
             void handleImportFile(e.target.files?.[0]);
             e.target.value = '';
           }}
+        />
+      </Card>
+
+      <Card className="space-y-3">
+        <div className="space-y-1">
+          <h2 className="text-sm font-bold text-ink">{ar.downloads.progressBackupTitle}</h2>
+          <p className="text-xs leading-relaxed text-ink-muted">{ar.downloads.progressBackupHint}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={() => void handleExportProgress()}>
+            <Share2 className="h-4 w-4" aria-hidden="true" />
+            <span>{ar.downloads.exportProgressJsonBtn}</span>
+          </Button>
+          <Button variant="secondary" onClick={() => progressBackupInputRef.current?.click()}>
+            <Upload className="h-4 w-4" aria-hidden="true" />
+            <span>{ar.downloads.importProgressJsonBtn}</span>
+          </Button>
+        </div>
+        <input
+          ref={progressBackupInputRef}
+          type="file"
+          accept=".json,application/json"
+          className="hidden"
+          onChange={(e) => void handleImportProgress(e.target.files?.[0])}
         />
       </Card>
 

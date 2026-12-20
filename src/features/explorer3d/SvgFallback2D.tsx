@@ -1,4 +1,5 @@
 import type { ExplorerModel } from './models';
+import { useLocaleStore } from '@/core/i18n/locale';
 
 export function SvgFallback2D({
   model,
@@ -9,13 +10,14 @@ export function SvgFallback2D({
   selectedPartId: string;
   onSelectPart: (partId: string) => void;
 }) {
+  const locale = useLocaleStore((state) => state.locale);
   return (
     <div className="rounded-2xl border border-line bg-[#060D14] p-3">
       <svg
         viewBox="0 0 360 220"
         className="h-auto w-full"
         role="img"
-        aria-label={`مخطط ثنائي الأبعاد: ${model.nameAr}`}
+        aria-label={locale === 'en' ? `2D diagram: ${model.nameEn}` : `مخطط ثنائي الأبعاد: ${model.nameAr}`}
       >
         {model.parts.map((part) => {
           const isSelected = part.id === selectedPartId;
@@ -26,7 +28,7 @@ export function SvgFallback2D({
               className="cursor-pointer"
               role="button"
               tabIndex={0}
-              aria-label={part.labelAr}
+              aria-label={locale === 'en' ? part.labelEn : part.labelAr}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
@@ -54,7 +56,7 @@ export function SvgFallback2D({
                 fontSize="10"
                 fontWeight="700"
               >
-                {part.labelEn}
+                {locale === 'en' ? part.labelEn : part.labelAr}
               </text>
             </g>
           );

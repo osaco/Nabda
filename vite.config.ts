@@ -62,6 +62,17 @@ export default defineConfig({
         globIgnores: ['packs/**'],
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
+        runtimeCaching: [
+          {
+            urlPattern: /\/models\/[^/]+\.glb$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'nabda-3d-models-v1',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 10, maxAgeSeconds: 31_536_000 },
+            },
+          },
+        ],
       },
     }),
   ],

@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import rawScenarios from '../content/scenarios/biomedical-scenarios.json';
 import { ENGINEERING_CALCULATORS } from '@/core/calc/calculators';
@@ -19,6 +20,7 @@ import {
 import { CalculatorsPage } from '@/features/calculators/CalculatorsPage';
 import { LabPage } from '@/features/lab/LabPage';
 import { TroubleshootingPage } from '@/features/troubleshooting/TroubleshootingPage';
+import { BdiLtr } from '@/ui/BdiLtr';
 
 const SCENARIOS = rawScenarios as Scenario[];
 
@@ -84,7 +86,11 @@ describe('Phase 3 — Virtual Lab, Calculators & Troubleshooting', () => {
   });
 
   it('renders LabPage with mandatory educational disclaimer and ESU tab switch', () => {
-    render(<LabPage />);
+    render(
+      <MemoryRouter>
+        <LabPage />
+      </MemoryRouter>,
+    );
     expect(
       screen.getByText('للأغراض التعليمية فقط — لا يُستخدم كمرجع للتشغيل السريري الفعلي'),
     ).toBeInTheDocument();
@@ -100,5 +106,32 @@ describe('Phase 3 — Virtual Lab, Calculators & Troubleshooting', () => {
 
     render(<TroubleshootingPage />);
     expect(screen.getByText('انقطاع إشارة SpO2 في العناية المركزة')).toBeInTheDocument();
+  });
+
+  it('E2 — BdiLtr sets lang="en" and simulator canvases provide accessible live text summaries', () => {
+    const { container } = render(<BdiLtr>SpO2 98%</BdiLtr>);
+    const bdi = container.querySelector('bdi');
+    expect(bdi).toHaveAttribute('dir', 'ltr');
+    expect(bdi).toHaveAttribute('lang', 'en');
+
+    const { container: labContainer } = render(
+      <MemoryRouter>
+        <LabPage />
+      </MemoryRouter>,
+    );
+    const monitorCanvas = labContainer.querySelector('canvas');
+    expect(monitorCanvas).toHaveAttribute('role', 'img');
+    expect(monitorCanvas).toHaveAttribute('aria-label');
+    expect(monitorCanvas).toHaveAttribute('aria-describedby', 'monitor-live-summary');
+    const monitorSummary = labContainer.querySelector('#monitor-live-summary');
+    expect(monitorSummary?.textContent).toContain('نبض القلب');
+
+    fireEvent.click(screen.getByRole('tab', { name: /جهاز الكي الجراحي/i }));
+    const esuCanvas = labContainer.querySelector('canvas');
+    expect(esuCanvas).toHaveAttribute('role', 'img');
+    expect(esuCanvas).toHaveAttribute('aria-label');
+    expect(esuCanvas).toHaveAttribute('aria-describedby', 'esu-live-summary');
+    const esuSummary = labContainer.querySelector('#esu-live-summary');
+    expect(esuSummary?.textContent).toContain('القدرة الخارجة');
   });
 });

@@ -118,13 +118,17 @@ export function computeEsuMetrics(params: EsuParams): EsuMetrics {
  * Samples normalized RF burst envelope (-1..+1) for oscilloscope visualization.
  * `phase` is in [0, 1) across one modulation cycle.
  */
-export function sampleEsuWaveform(phase: number, params: EsuParams): number {
-  const metrics = computeEsuMetrics(params);
+export function sampleEsuWaveform(
+  phase: number,
+  params: EsuParams,
+  precomputedMetrics?: EsuMetrics,
+): number {
+  const metrics = precomputedMetrics ?? computeEsuMetrics(params);
   if (metrics.outputBlocked) return 0;
 
   const p = ((phase % 1) + 1) % 1;
   const duty = metrics.dutyCyclePct / 100;
-  const carrierCycles = 26;
+  const carrierCycles = params.waveform === 'coag' ? 60 : 26;
   const carrier = Math.sin(2 * Math.PI * carrierCycles * p);
 
   if (params.waveform === 'cut') {
@@ -132,9 +136,9 @@ export function sampleEsuWaveform(phase: number, params: EsuParams): number {
   }
 
   if (params.waveform === 'coag') {
-    // High-voltage damped burst in first ~14% of visual cycle
-    if (p > 0.22) return 0;
-    const decay = Math.exp(-p * 18);
+    // High-voltage damped burst strictly within the 6% duty cycle window
+    if (p > duty) return 0;
+    const decay = Math.exp(-(p / duty) * 2.5);
     return 0.98 * decay * carrier;
   }
 

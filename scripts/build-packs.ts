@@ -50,7 +50,9 @@ function readJsonFiles<T>(dirName: string, parseFn: (raw: unknown) => T[]): T[] 
 async function main(): Promise<void> {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
-  const decks = readJsonFiles<Deck>('decks', (raw) => [DeckSchema.parse(raw)]);
+  const decks = readJsonFiles<Deck>('decks', (raw) =>
+    Array.isArray(raw) ? raw.map((item) => DeckSchema.parse(item)) : [DeckSchema.parse(raw)],
+  );
   const terms = readJsonFiles<Term>('terms', (raw) =>
     Array.isArray(raw) ? raw.map((item) => TermSchema.parse(item)) : [TermSchema.parse(raw)],
   );
@@ -71,7 +73,7 @@ async function main(): Promise<void> {
   const draftManifest: PackManifest = {
     id: packId,
     titleAr: `الحزمة التأسيسية: البطاقات (${totalCards}) والقاموس الطبي (${terms.length} مصطلحاً)`,
-    version: 2,
+    version: 3,
     sizeBytes: 0,
     sha256,
     contents: Object.keys(payloadFiles).sort(),

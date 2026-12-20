@@ -4,9 +4,10 @@ import { ar } from '@/core/i18n/ar';
 import { DisclaimerBanner } from '@/ui/DisclaimerBanner';
 import { Button } from '@/ui/Button';
 import { EsuSim } from './EsuSim';
+import { EcgAmpSim } from './EcgAmpSim';
 import { PatientMonitorSim } from './PatientMonitorSim';
 
-type LabTab = 'monitor' | 'esu';
+type LabTab = 'monitor' | 'esu' | 'ecg';
 
 export function LabPage() {
   const [activeTab, setActiveTab] = useState<LabTab>('monitor');
@@ -40,9 +41,24 @@ export function LabPage() {
           <Zap className="h-4 w-4" aria-hidden="true" />
           {ar.lab.tabEsu}
         </Button>
+        <Button
+          role="tab"
+          aria-selected={activeTab === 'ecg'}
+          variant={activeTab === 'ecg' ? 'primary' : 'secondary'}
+          onClick={() => setActiveTab('ecg')}
+        >
+          <Activity className="h-4 w-4" aria-hidden="true" />
+          {ar.lab.tabEcgAmp}
+        </Button>
       </div>
 
-      {activeTab === 'monitor' ? <PatientMonitorSim /> : <EsuSim />}
+      {activeTab === 'monitor' ? (
+        <PatientMonitorSim />
+      ) : activeTab === 'esu' ? (
+        <EsuSim />
+      ) : (
+        <EcgAmpSim />
+      )}
     </div>
   );
 }

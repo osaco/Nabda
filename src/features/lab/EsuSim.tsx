@@ -14,6 +14,7 @@ import { Badge } from '@/ui/Badge';
 import { BdiLtr } from '@/ui/BdiLtr';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
+import { LabMicroTask } from './LabMicroTask';
 
 const WAVEFORMS: Array<{ id: EsuWaveform; label: string }> = [
   { id: 'cut', label: 'قطع نقي (Pure Cut — 100%)' },
@@ -77,13 +78,13 @@ export function EsuSim() {
     const cyclesOnScreen = 3;
     for (let x = 0; x < w; x += 1) {
       const phase = ((x / w) * cyclesOnScreen) % 1;
-      const sample = sampleEsuWaveform(phase, params);
+      const sample = sampleEsuWaveform(phase, params, metrics);
       const y = midY - sample * (h * 0.42);
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-  }, [params, metrics.outputBlocked]);
+  }, [params, metrics]);
 
   const handleModeChange = (mode: EsuMode) => {
     const nextMax = getMaxPowerForMode(mode);
@@ -123,9 +124,14 @@ export function EsuSim() {
             ref={canvasRef}
             width={640}
             height={210}
+            role="img"
             className="h-[190px] w-full rounded-lg sm:h-[210px]"
-            aria-label="شكل الموجة الترددية لجهاز الكي الجراحي"
+            aria-label={ar.lab.esuCanvasLabel}
+            aria-describedby="esu-live-summary"
           />
+          <p id="esu-live-summary" className="sr-only" aria-live="polite">
+            {`وضع الكي الجراحي: ${params.mode}. القدرة الخارجة: ${metrics.deliveredPowerW} واط. دورة العمل: ${metrics.dutyCyclePct}%. الجهد الفعّال: ${metrics.vRms} فولت، الذروة: ${metrics.vPeak} فولت. حالة الخرج: ${metrics.outputBlocked ? ar.lab.esuBlockedByRem : 'نشط'}.`}
+          </p>
           <p className="mt-2 text-xs text-slate-300">{metrics.tissueEffectAr}</p>
         </div>
 
@@ -329,6 +335,7 @@ export function EsuSim() {
           </div>
         </Card>
       )}
+      <LabMicroTask task="esu" />
     </div>
   );
 }

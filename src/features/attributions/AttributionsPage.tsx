@@ -1,6 +1,7 @@
 import { ExternalLink, Scale } from 'lucide-react';
 import attributionsData from '../../../content/ATTRIBUTIONS.json';
 import { ar } from '@/core/i18n/ar';
+import { useLocaleStore } from '@/core/i18n/locale';
 import { AttributionsFileSchema } from '@/core/schemas/content';
 import { Badge } from '@/ui/Badge';
 import { BdiLtr } from '@/ui/BdiLtr';
@@ -10,6 +11,7 @@ const parsed = AttributionsFileSchema.safeParse(attributionsData);
 const entries = parsed.success ? parsed.data.attributions : [];
 
 export function AttributionsPage() {
+  const locale = useLocaleStore((state) => state.locale);
   return (
     <div className="space-y-4">
       <header className="space-y-1">
@@ -39,8 +41,10 @@ export function AttributionsPage() {
               <p className="text-xs text-ink-muted">
                 {ar.attributions.authorLabel}: <BdiLtr>{item.author}</BdiLtr>
               </p>
-              {item.notesAr && (
-                <p className="text-xs leading-relaxed text-ink">{item.notesAr}</p>
+              {(locale === 'en' ? item.notesEn ?? item.notesAr : item.notesAr) && (
+                <p className="text-xs leading-relaxed text-ink">
+                  {locale === 'en' ? item.notesEn ?? item.notesAr : item.notesAr}
+                </p>
               )}
               <a
                 href={item.url}

@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-20T14:02:44.390Z",
+  "updatedAt": "2026-12-20T16:49:41.279Z",
   "packs": [
     {
       "id": "biomedical-core-v1",
-      "titleAr": "الحزمة التأسيسية: البطاقات (40) والقاموس الطبي (110 مصطلحاً)",
-      "version": 2,
-      "sizeBytes": 27139,
-      "sha256": "5cbd5c9ac54934bea23b838f6ffed90ba529b75c56df1f31b56a4fa3daa4c3e2",
+      "titleAr": "الحزمة التأسيسية: البطاقات (120) والقاموس الطبي (110 مصطلحاً)",
+      "version": 3,
+      "sizeBytes": 34929,
+      "sha256": "8d20ecbd78aeda3ea29b4f2adf08546ed8b6488ca7747565fb650c85c499dbdf",
       "contents": [
         "data/decks.json",
         "data/terms.json"
       ],
       "minAppVersion": "0.1.0",
-      "createdAt": "2026-12-20T14:02:44.390Z",
+      "createdAt": "2026-12-20T16:49:41.279Z",
       "url": "./packs/biomedical-core-v1.nabda",
-      "descriptionAr": "تتضمن 110 مصطلحاً هندسياً طبياً مع أمثلة سياقية و40 بطاقة تأسيسية في الأجهزة والسلامة والتصوير الطبي."
+      "descriptionAr": "تتضمن 110 مصطلحاً هندسياً طبياً مع أمثلة سياقية و120 بطاقة تأسيسية في الأجهزة والسلامة والتصوير الطبي."
     }
   ]
 }

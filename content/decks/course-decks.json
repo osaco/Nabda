@@ -1,0 +1,1342 @@
+[
+  {
+    "id": "deck-course-devices-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Medical Devices 1",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-devices-1", "ch-dev1-1", "devices"],
+    "titleAr": "مساق: الأجهزة الطبية 1 (المونيتر وESU)",
+    "titleEn": "Medical Devices 1",
+    "descriptionAr": "بطاقات جاهزة لفصل أجهزة مراقبة المريض والكي الجراحي الكهربائي (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c1-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev1-1", "monitor"],
+        "kind": "basic",
+        "front": "ما هي السعة النموذجية لإشارة تخطيط القلب (ECG) على سطح الجلد؟",
+        "back": "حوالي 1 mV (تتراوح عادة بين 0.5 و 4 mV) مما يتطلب مكبر قياس عالي الكسب وCMRR."
+      },
+      {
+        "id": "card-c1-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev1-1", "monitor"],
+        "kind": "cloze",
+        "text": "في مقياس التأكسج النبضي (SpO2)، يمتص الهيموغلوبين المؤكسج الضوء {{c1::تحت الأحمر (940 nm)}} أكثر من الضوء الأحمر (660 nm)."
+      },
+      {
+        "id": "card-c1-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev1-1", "monitor"],
+        "kind": "basic",
+        "front": "لماذا تتأخر موجة النبض الضوئية (Pleth) عن قمة R في ECG بحوالي 150–250 ms؟",
+        "back": "بسبب زمن انتقال موجة الضغط الميكانيكية (Pulse Transit Time) من القلب عبر الشرايين إلى الإصبع."
+      },
+      {
+        "id": "card-c1-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev1-1", "monitor"],
+        "kind": "cloze",
+        "text": "يُحسب متوسط الضغط الشرياني التقريبي (MAP) بالمعادلة: MAP = {{c1::(SYS + 2 × DIA) / 3}}."
+      },
+      {
+        "id": "card-c1-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev1-1", "esu"],
+        "kind": "basic",
+        "front": "لماذا يعمل جهاز الكي الجراحي (ESU) عند تردد راديوي أعلى من 300 kHz؟",
+        "back": "لتفادي التحفيز الكهربائي للأعصاب والعضلات (Faradic Effect) وتحقيق أثر حراري موضعي فقط."
+      },
+      {
+        "id": "card-c1-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev1-1", "esu"],
+        "kind": "cloze",
+        "text": "في وضع التخثير (Coagulation) تكون دورة العمل {{c1::منخفضة (حوالي 6%)}} وذروة الجهد {{c2::مرتفعة جداً}} مقارنة بوضع القطع النقي."
+      },
+      {
+        "id": "card-c1-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev1-1", "esu"],
+        "kind": "basic",
+        "front": "ما وظيفة دائرة REM في جهاز الكي الجراحي أحادي القطب؟",
+        "back": "مراقبة جودة تلامس لوح العودة (Return Electrode) مع جلد المريض وإيقاف الخرج فوراً عند انفصاله لمنع الحروق."
+      },
+      {
+        "id": "card-c1-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev1-1", "esu"],
+        "kind": "basic",
+        "front": "كيف يمر التيار في الكي ثنائي القطب (Bipolar)؟",
+        "back": "يمر مباشرة عبر النسيج المحصور بين طرفي الملقط فقط دون الحاجة للوح عودة على جسم المريض."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-electrical-safety",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Electrical Safety in Medicine",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-electrical-safety", "ch-safe-1", "safety"],
+    "titleAr": "مساق: السلامة الكهربائية الطبية (IEC 60601)",
+    "titleEn": "Electrical Safety in Medicine",
+    "descriptionAr": "بطاقات جاهزة لفصل الصدمة الكهربائية وتصنيفات العزل الطبي وتيار التسرب (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c2-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-safe-1", "safety"],
+        "kind": "basic",
+        "front": "ما الفرق الجوهري بين الصدمة الكبرى (Macroshock) والصدمة المجهرية (Microshock)؟",
+        "back": "في Macroshock يمر التيار عبر الجلد (مقاومة عالية، يحتاج عشرات mA للخطر)، أما في Microshock فيصل التيار مباشرة للقلب عبر قسطرة (بضع عشرات µA قد تسبب رجفاناً بطينياً)."
+      },
+      {
+        "id": "card-c2-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-safe-1", "safety"],
+        "kind": "cloze",
+        "text": "الأجزاء التطبيقية المسموح بتوصيلها مباشرة بالقلب تُصنّف وفق IEC 60601-1 بأنها {{c1::Type CF}} (Cardiac Floating)."
+      },
+      {
+        "id": "card-c2-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-safe-1", "safety"],
+        "kind": "basic",
+        "front": "ما هو الحد الأقصى المسموح لتيار التسرب للمريض (Patient Leakage) في الحالة الطبيعية لجهاز Type CF؟",
+        "back": "10 µA (ميكروأمبير) في الحالة الطبيعية، و50 µA في حالة العطل الأحادي (SFC)."
+      },
+      {
+        "id": "card-c2-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-safe-1", "safety"],
+        "kind": "cloze",
+        "text": "في تصنيف الأجهزة الكهربائية الطبية، تعتمد أجهزة {{c1::Class I}} على التأريض الوقائي، بينما تعتمد أجهزة {{c2::Class II}} على العزل المزدوج أو المعزز."
+      },
+      {
+        "id": "card-c2-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-safe-1", "safety"],
+        "kind": "basic",
+        "front": "ما وظيفة العزل الجلفاني (Galvanic Isolation) في الواجهة الأمامية لمراقب المريض؟",
+        "back": "فصل دائرة المريض كهربائياً عن مصدر الشبكة لمنع مرور تيار تسرب عبر جسم المريض نحو الأرض."
+      },
+      {
+        "id": "card-c2-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-safe-1", "safety"],
+        "kind": "basic",
+        "front": "ما هو تيار التسرب الأرضي (Earth Leakage Current)؟",
+        "back": "التيار المتسرب من دوائر الجهاز إلى موصل التأريض الوقائي (Protective Earth) عبر عوازل ومكثفات التغذية."
+      },
+      {
+        "id": "card-c2-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-safe-1", "safety"],
+        "kind": "cloze",
+        "text": "يجب ألا تتجاوز مقاومة سلك التأريض الوقائي في اختبار السلامة الدورية عادةً {{c1::0.1 إلى 0.2 Ω}} (حسب وجود سلك قابل للفصل)."
+      },
+      {
+        "id": "card-c2-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-safe-1", "safety"],
+        "kind": "basic",
+        "front": "لماذا تُستخدم محولات العزل (Isolation Transformers) ونظام LIM في غرف العمليات؟",
+        "back": "لإلغاء المسار المباشر نحو الأرض في حالة العطل الأول وإطلاق إنذار مبكر عند هبوط مقاومة العزل دون فصل التيار عن المريض."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-devices-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Medical Devices 2",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-devices-2", "ch-dev2-1", "devices"],
+    "titleAr": "مساق: الأجهزة الطبية 2 (التنفس والتخدير والكلى)",
+    "titleEn": "Medical Devices 2",
+    "descriptionAr": "بطاقات جاهزة لفصل أجهزة دعم الحياة: التنفس الصناعي والتخدير والغسيل الكلوي (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c3-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev2-1", "ventilator"],
+        "kind": "basic",
+        "front": "ما وظيفة ضغط الزفير الإيجابي النهائي (PEEP) في جهاز التنفس الصناعي؟",
+        "back": "إبقاء الحويصلات الهوائية مفتوحة في نهاية الزفير لمنع انخماصها وتحسين تبادل الأكسجين."
+      },
+      {
+        "id": "card-c3-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev2-1", "ventilator"],
+        "kind": "cloze",
+        "text": "حجم الهواء الداخل للرئتين في النفس الواحد يُسمى {{c1::الحجم المدي (Tidal Volume — Vt)}} ويُقاس بالمليلتر."
+      },
+      {
+        "id": "card-c3-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev2-1", "ventilator"],
+        "kind": "basic",
+        "front": "كيف يميّز جهاز التنفس بين أنماط VCV و PCV؟",
+        "back": "في VCV يُثبَّت الحجم المدي ويتغير الضغط حسب مطاوعة الرئة، أما في PCV فيُثبَّت ضغط الشهيق ويتغير الحجم المدي."
+      },
+      {
+        "id": "card-c3-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev2-1", "anesthesia"],
+        "kind": "basic",
+        "front": "ما وظيفة ممتص ثاني أكسيد الكربون (Soda Lime) في دائرة التخدير المغلقة؟",
+        "back": "امتصاص غاز CO2 من هواء الزفير للسماح بإعادة استنشاق الأكسجين وغاز التخدير بأمان."
+      },
+      {
+        "id": "card-c3-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev2-1", "anesthesia"],
+        "kind": "cloze",
+        "text": "المبخّر (Vaporizer) في جهاز التخدير يُعايَر لكل غاز تخدير على حدة لأنه يعتمد على {{c1::ضغط البخار المشبع}} الخاص بكل مادة."
+      },
+      {
+        "id": "card-c3-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev2-1", "dialysis"],
+        "kind": "basic",
+        "front": "ما هما الآليتان الفيزيائيتان الأساسيتان في جهاز الغسيل الكلوي (Hemodialysis)؟",
+        "back": "الانتشار (Diffusion) لإزالة السموم مثل اليوريا، والترشيح الفائق (Ultrafiltration) لسحب السوائل الزائدة عبر فرق الضغط."
+      },
+      {
+        "id": "card-c3-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev2-1", "dialysis"],
+        "kind": "cloze",
+        "text": "في جهاز الغسيل الكلوي، يراقب حساس {{c1::الموجات فوق الصوتية}} خط العودة الوريدي لمنع دخول {{c2::فقاعات الهواء}} إلى دم المريض."
+      },
+      {
+        "id": "card-c3-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dev2-1", "dialysis"],
+        "kind": "basic",
+        "front": "لماذا يُعد حساس تسرب الدم (Blood Leak Detector) ضرورياً في مسار سائل الديلزة؟",
+        "back": "للكشف الفوري عن تمزق غشاء الفلتر (Dialyzer) ومنع فقدان دم المريض أو تلوثه."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-instrumentation",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Biomedical Instrumentation",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-instrumentation", "ch-inst-1", "instrumentation"],
+    "titleAr": "مساق: القياسات الحيوية والأجهزة القياسية",
+    "titleEn": "Biomedical Instrumentation",
+    "descriptionAr": "بطاقات جاهزة لفصل خصائص أنظمة القياس الطبي والمعايرة والأخطاء (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c4-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-inst-1", "instrumentation"],
+        "kind": "basic",
+        "front": "ما الفرق بين الدقة (Accuracy) والضبط/التكرارية (Precision) في القياس الطبي؟",
+        "back": "Accuracy تقيس مدى قرب القراءة من القيمة الحقيقية، بينما Precision تقيس تقارب القراءات المتكررة من بعضها حتى لو كانت منزاحة عن القيمة الحقيقية."
+      },
+      {
+        "id": "card-c4-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-inst-1", "instrumentation"],
+        "kind": "cloze",
+        "text": "يُحسب الخطأ النسبي المئوي بالعلاقة: E_rel% = {{c1::(|x_measured - x_true| / |x_true|) × 100%}}."
+      },
+      {
+        "id": "card-c4-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-inst-1", "instrumentation"],
+        "kind": "basic",
+        "front": "ما المقصود بانحراف الصفر (Zero Drift) في الحساسات الحيوية؟",
+        "back": "تغيّر قراءة خرج الحساس ببطء مع الزمن أو الحرارة رغم بقاء الدخل الحقيقي صفراً."
+      },
+      {
+        "id": "card-c4-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-inst-1", "instrumentation"],
+        "kind": "basic",
+        "front": "ما هي الحساسية (Sensitivity) لنظام قياس؟",
+        "back": "نسبة التغير في الخرج إلى التغير في الدخل (ميل منحنى المعايرة ΔOut / ΔIn)."
+      },
+      {
+        "id": "card-c4-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-inst-1", "instrumentation"],
+        "kind": "cloze",
+        "text": "أصغر تغيّر في الدخل يستطيع الجهاز رصده وعرضه يُسمى {{c1::الدقة التفريقية (Resolution)}}."
+      },
+      {
+        "id": "card-c4-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-inst-1", "instrumentation"],
+        "kind": "basic",
+        "front": "لماذا نحتاج ممانعة دخل عالية جداً (≥ 10 MΩ) في مكبرات الإشارات الحيوية؟",
+        "back": "لتقليل التيار المسحوب من الأقطاب ومنع هبوط الجهد بسبب ممانعة تلامس الجلد مع القطب."
+      },
+      {
+        "id": "card-c4-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-inst-1", "instrumentation"],
+        "kind": "basic",
+        "front": "ما المقصود بالتخلفية (Hysteresis) في حساسات الضغط؟",
+        "back": "اختلاف قراءة الخرج عند نفس قيمة الدخل اعتماداً على ما إذا كان الضغط في حالة صعود أم هبوط."
+      },
+      {
+        "id": "card-c4-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-inst-1", "instrumentation"],
+        "kind": "cloze",
+        "text": "تُعرف نسبة رفض الإشارة المشتركة بالديسيبل بالمعادلة: CMRR_dB = {{c1::20 log10(|Ad / Acm|)}}."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-electronics",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Medical Electronics",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-electronics", "ch-elec-1", "electronics"],
+    "titleAr": "مساق: الإلكترونيات الطبية (المكبرات والمرشحات)",
+    "titleEn": "Medical Electronics",
+    "descriptionAr": "بطاقات جاهزة لفصل المكبرات التفاضلية ومرشحات RC وتكييف الإشارات (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c5-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-elec-1", "electronics"],
+        "kind": "cloze",
+        "text": "تردد القطع (-3 dB) لمرشح RC من الدرجة الأولى يُعطى بالعلاقة: f_c = {{c1::1 / (2π R C)}}."
+      },
+      {
+        "id": "card-c5-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-elec-1", "electronics"],
+        "kind": "basic",
+        "front": "كم يساوي معدل التوهين لمرشح تمرير منخفض RC من الدرجة الأولى بعد تردد القطع؟",
+        "back": "20 dB لكل عقد ترددي (-20 dB/decade) أو -6 dB لكل أوكتاف."
+      },
+      {
+        "id": "card-c5-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-elec-1", "electronics"],
+        "kind": "basic",
+        "front": "لماذا يُستخدم مكبر القياس ثلاثي المضخمات (3-Op-Amp Instrumentation Amplifier) في ECG؟",
+        "back": "لأنه يوفر ممانعة دخل عالية جداً، وCMRR مرتفعة، وسهولة ضبط الكسب بمقاومة واحدة RG."
+      },
+      {
+        "id": "card-c5-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-elec-1", "electronics"],
+        "kind": "cloze",
+        "text": "دائرة {{c1::Driven Right Leg (DRL)}} تُرجع نسخة معكوسة من جهد النمط المشترك إلى الساق اليمنى لرفع CMRR وكبت تشويش 50/60 Hz."
+      },
+      {
+        "id": "card-c5-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-elec-1", "electronics"],
+        "kind": "basic",
+        "front": "ما وظيفة مرشح التمرير العالي (High-Pass Filter عند 0.05 أو 0.5 Hz) في سلسلة ECG؟",
+        "back": "إزالة انزياح جهد القطب المستمر (DC Offset) وتذبذب خط الأساس الناتج عن التنفس."
+      },
+      {
+        "id": "card-c5-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-elec-1", "electronics"],
+        "kind": "basic",
+        "front": "ما وظيفة مرشح التوقف الحزمي (Notch Filter) عند 50 Hz أو 60 Hz؟",
+        "back": "إزالة تداخل شبكة الكهرباء، مع الانتباه أنه قد يشوّه قليلاً مركّب QRS إذا لم يكن ضيق الحزمة."
+      },
+      {
+        "id": "card-c5-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-elec-1", "electronics"],
+        "kind": "cloze",
+        "text": "عند تردد القطع f_c، ينخفض جهد خرج مرشح RC إلى {{c1::70.7% (1/√2)}} من جهد الدخل وتصبح زاوية الطور {{c2::45°}}."
+      },
+      {
+        "id": "card-c5-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-elec-1", "electronics"],
+        "kind": "basic",
+        "front": "لماذا تُضاف ثنائيات حماية (Protection Diodes) ومقاومات حد تيار عند مدخل ECG؟",
+        "back": "لحماية مكبر القياس من نبضة جهاز الصدمات الكهربائية (Defibrillator) التي تصل لعدة كيلوفولت."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-anatomy",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Anatomy & Physiology",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-anatomy", "ch-anat-1", "anatomy"],
+    "titleAr": "مساق: التشريح وعلم وظائف الأعضاء",
+    "titleEn": "Anatomy & Physiology",
+    "descriptionAr": "بطاقات جاهزة لفصل نظام التوصيل الكهربائي للقلب والتنفس والجهد الحيوي (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c6-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-anat-1", "anatomy"],
+        "kind": "basic",
+        "front": "ما هو المنظّم الطبيعي لضربات القلب (Natural Pacemaker)؟",
+        "back": "العقدة الجيبية الأذينية (SA Node) في الأذين الأيمن، وتولّد عادة 60–100 نبضة/دقيقة."
+      },
+      {
+        "id": "card-c6-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-anat-1", "anatomy"],
+        "kind": "cloze",
+        "text": "في مخطط ECG، تمثّل موجة {{c1::P}} إزالة استقطاب الأذينين، ومركّب {{c2::QRS}} إزالة استقطاب البطينين، وموجة {{c3::T}} استعادة استقطاب البطينين."
+      },
+      {
+        "id": "card-c6-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-anat-1", "anatomy"],
+        "kind": "basic",
+        "front": "ما أهمية التأخير الفسيولوجي في العقدة الأذينية البطينية (AV Node)؟",
+        "back": "يمنح الأذينين وقتاً كافياً للانقباض وضخ الدم إلى البطينين قبل بدء انقباض البطينين."
+      },
+      {
+        "id": "card-c6-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-anat-1", "anatomy"],
+        "kind": "cloze",
+        "text": "جهد الراحة الغشائي (Resting Membrane Potential) لخلية عضلة القلب يساوي تقريباً {{c1::-90 mV}}."
+      },
+      {
+        "id": "card-c6-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-anat-1", "anatomy"],
+        "kind": "basic",
+        "front": "ما المقصود بالنتاج القلبي (Cardiac Output)؟",
+        "back": "حجم الدم الذي يضخه القلب في الدقيقة الواحدة: CO = HR × Stroke Volume (تقريباً 5 لتر/دقيقة في الراحة)."
+      },
+      {
+        "id": "card-c6-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-anat-1", "anatomy"],
+        "kind": "basic",
+        "front": "أي أيونات مسؤولة أساساً عن الصعود السريع في جهد الفعل (Depolarization)؟",
+        "back": "دخول أيونات الصوديوم (Na+) السريع إلى داخل الخلية عبر قنوات الصوديوم."
+      },
+      {
+        "id": "card-c6-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-anat-1", "anatomy"],
+        "kind": "cloze",
+        "text": "التبادل الغازي بين الهواء والدم يحدث عبر غشاء {{c1::الحويصلات الهوائية (Alveoli)}} بالانتشار البسيط."
+      },
+      {
+        "id": "card-c6-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-anat-1", "anatomy"],
+        "kind": "basic",
+        "front": "ما هو المدى الطبيعي لمعدل التنفس (RR) لدى البالغين في حالة الراحة؟",
+        "back": "12 إلى 20 نفساً في الدقيقة."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-dsp",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Digital Signal Processing",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-dsp", "ch-dsp-1", "dsp"],
+    "titleAr": "مساق: معالجة الإشارات الرقمية الحيوية (DSP)",
+    "titleEn": "Digital Signal Processing",
+    "descriptionAr": "بطاقات جاهزة لفصل أخذ العينات ومبرهنة نايكويست وADC والترشيح الرقمي (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c7-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dsp-1", "dsp"],
+        "kind": "cloze",
+        "text": "لتجنب التعرج الترددي (Aliasing) وفق مبرهنة نايكويست، يجب أن يكون تردد أخذ العينات f_s أكبر من {{c1::2 × f_max}}."
+      },
+      {
+        "id": "card-c7-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dsp-1", "dsp"],
+        "kind": "basic",
+        "front": "ما وظيفة مرشح منع التعرج (Anti-Aliasing Filter) قبل محول ADC؟",
+        "back": "مرشح تمرير منخفض تناظري يزيل الترددات الأعلى من f_s/2 قبل أخذ العينات."
+      },
+      {
+        "id": "card-c7-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dsp-1", "dsp"],
+        "kind": "cloze",
+        "text": "أصغر خطوة جهد (LSB) لمحول ADC بدقة N بت وجهد مرجعي V_ref تُعطى بالعلاقة: LSB = {{c1::V_ref / 2^N}}."
+      },
+      {
+        "id": "card-c7-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dsp-1", "dsp"],
+        "kind": "basic",
+        "front": "ما هي العلاقة التقريبية لنسبة الإشارة إلى ضوضاء التكميم (SQNR) لمحول ADC بدقة N بت؟",
+        "back": "SQNR ≈ 6.02 × N + 1.76 dB (كل بت إضافي يضيف حوالي 6 dB)."
+      },
+      {
+        "id": "card-c7-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dsp-1", "dsp"],
+        "kind": "basic",
+        "front": "ما الفرق الرئيسي بين مرشحات FIR و IIR الرقمية في تحليل ECG؟",
+        "back": "مرشحات FIR مستقرة دائماً ويمكن تصميمها بطور خطي (Linear Phase) يحفظ شكل موجة ECG، بينما IIR أقل رتبة لكنها غير خطية الطور."
+      },
+      {
+        "id": "card-c7-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dsp-1", "dsp"],
+        "kind": "cloze",
+        "text": "تُستخدم خوارزمية {{c1::Pan-Tompkins}} بشكل واسع لكشف قمم {{c2::QRS}} في إشارة تخطيط القلب الرقمية."
+      },
+      {
+        "id": "card-c7-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dsp-1", "dsp"],
+        "kind": "basic",
+        "front": "لماذا نحتاج إلى تحويل فورييه السريع (FFT) في الإشارات الحيوية؟",
+        "back": "لتحويل الإشارة من المجال الزمني إلى المجال الترددي وتحليل طيف EEG أو كشف ضوضاء 50/60 Hz."
+      },
+      {
+        "id": "card-c7-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-dsp-1", "dsp"],
+        "kind": "basic",
+        "front": "إذا كان أعلى تردد مفيد في ECG تشخيصي هو 150 Hz، فما أقل معدل أخذ عينات نظري وعملي؟",
+        "back": "النظري أكبر من 300 Hz، والعملي الشائع في الأجهزة الطبية 500 Hz إلى 1000 Hz."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-imaging",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Medical Imaging",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-imaging", "ch-img-1", "imaging"],
+    "titleAr": "مساق: التصوير الطبي (X-Ray, CT, MRI, US)",
+    "titleEn": "Medical Imaging",
+    "descriptionAr": "بطاقات جاهزة لفصل مبادئ الأشعة السينية والتصوير المقطعي والرنين المغناطيسي (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c8-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-img-1", "imaging"],
+        "kind": "basic",
+        "front": "ما مبدأ توليد الأشعة السينية داخل أنبوب الأشعة؟",
+        "back": "تسريع إلكترونات من المهبط نحو المصعد (التنغستن) بجهد عالٍ (40–150 kV) فتنتج أشعة كبح (Bremsstrahlung) وأشعة مميزة."
+      },
+      {
+        "id": "card-c8-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-img-1", "imaging"],
+        "kind": "cloze",
+        "text": "في التصوير المقطعي (CT)، تُقاس كثافة الأنسجة بوحدة {{c1::هاونسفيلد (Hounsfield Unit — HU)}} حيث يساوي الماء {{c2::0 HU}} والهواء -1000 HU."
+      },
+      {
+        "id": "card-c8-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-img-1", "imaging"],
+        "kind": "basic",
+        "front": "لماذا يُعد التصوير بالرنين المغناطيسي (MRI) أكثر أماناً إشعاعياً من CT؟",
+        "back": "لأنه لا يستخدم أشعة مؤينة بل يعتمد على مجال مغناطيسي قوي وموجات راديوية (RF) لإثارة بروتونات الهيدروجين."
+      },
+      {
+        "id": "card-c8-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-img-1", "imaging"],
+        "kind": "cloze",
+        "text": "يعتمد تردد الرنين (تردد لارمور) في MRI على شدة المجال المغناطيسي بالعلاقة: f = {{c1::γ · B0}}."
+      },
+      {
+        "id": "card-c8-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-img-1", "imaging"],
+        "kind": "basic",
+        "front": "ما وظيفة ملفات التدرج (Gradient Coils) في جهاز MRI؟",
+        "back": "إحداث تدرج مكاني طفيف في المجال المغناطيسي لتحديد موضع الشريحة والمحورين X و Y (الترميز المكاني)."
+      },
+      {
+        "id": "card-c8-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-img-1", "imaging"],
+        "kind": "basic",
+        "front": "ما مبدأ عمل التصوير بالموجات فوق الصوتية (Ultrasound)؟",
+        "back": "إرسال نبضات صوتية عالية التردد (2–15 MHz) عبر بلورات كهرضغطية وحساب عمق الأنسجة من زمن عودة الصدى."
+      },
+      {
+        "id": "card-c8-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-img-1", "imaging"],
+        "kind": "cloze",
+        "text": "يُستخدم الجل الطبي في فحص Ultrasound لطرد {{c1::الهواء}} ومطابقة {{c2::الممانعة الصوتية}} بين المجس والجلد."
+      },
+      {
+        "id": "card-c8-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-img-1", "imaging"],
+        "kind": "basic",
+        "front": "ما أخطر مصدر خطر ميكانيكي في غرفة MRI؟",
+        "back": "تأثير القذيفة (Projectile Effect) للأجسام المغناطيسية الحديدية التي تُسحب بقوة هائلة نحو المغناطيس الدائم التشغيل."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-embedded",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Embedded Systems",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-embedded", "ch-emb-1", "embedded"],
+    "titleAr": "مساق: الأنظمة المدمجة الطبية (Arduino & ESP32)",
+    "titleEn": "Embedded Systems",
+    "descriptionAr": "بطاقات جاهزة لفصل المتحكمات الدقيقة وADC والمقاطعات الزمنية في النماذج الطبية (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c9-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-emb-1", "embedded"],
+        "kind": "basic",
+        "front": "لماذا يُفضَّل استخدام المؤقتات العتادية (Hardware Timers) بدلاً من delay() لأخذ عينات ECG؟",
+        "back": "لضمان فترة أخذ عينات ثابتة ودقيقة دون انحراف (Jitter) ودون تعطيل بقية مهام المعالج."
+      },
+      {
+        "id": "card-c9-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-emb-1", "embedded"],
+        "kind": "cloze",
+        "text": "دقة محول ADC الداخلي في Arduino Uno هي {{c1::10 بت (1024 مستوى)}} بينما في ESP32 تصل إلى {{c2::12 بت (4096 مستوى)}}."
+      },
+      {
+        "id": "card-c9-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-emb-1", "embedded"],
+        "kind": "basic",
+        "front": "ما البروتوكول الشائع لتوصيل حساس MAX30102 (SpO2/HR) بالمتحكم الدقيق؟",
+        "back": "بروتوكول I2C عبر خطين فقط: SDA (البيانات) و SCL (الساعة)."
+      },
+      {
+        "id": "card-c9-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-emb-1", "embedded"],
+        "kind": "basic",
+        "front": "لماذا يُمنع تشغيل نموذج ECG منزلي (مثل AD8232 + Arduino) من شاحن حائط متصل بالشبكة أثناء وصله بالإنسان؟",
+        "back": "بسبب غياب العزل الجلفاني الطبي IEC 60601؛ يجب تغذيته ببطارية معزولة تماماً عن الشبكة واللابتوب المشحون."
+      },
+      {
+        "id": "card-c9-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-emb-1", "embedded"],
+        "kind": "cloze",
+        "text": "بروتوكول {{c1::SPI}} أسرع من I2C ويستخدم عادةً مع شاشات العرض ومحوّلات ADC الطبية عالية الدقة مثل ADS1298."
+      },
+      {
+        "id": "card-c9-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-emb-1", "embedded"],
+        "kind": "basic",
+        "front": "ما وظيفة مؤقت المراقبة (Watchdog Timer) في الأنظمة المدمجة الطبية؟",
+        "back": "إعادة تشغيل المتحكم تلقائياً إذا تجمّد البرنامج أو دخل في حلقة لا نهائية لضمان استمرارية المراقبة."
+      },
+      {
+        "id": "card-c9-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-emb-1", "embedded"],
+        "kind": "basic",
+        "front": "ما المقصود بـ PWM في التحكم بمضخات السوائل أو السخانات الطبية؟",
+        "back": "تعديل عرض النبضة (Pulse Width Modulation) للتحكم في متوسط القدرة أو سرعة المحرك بدقة وكفاءة عالية."
+      },
+      {
+        "id": "card-c9-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-emb-1", "embedded"],
+        "kind": "cloze",
+        "text": "في لغة C للمتحكمات، يجب تعريف المتغيرات المشتركة مع دالة المقاطعة (ISR) بالكلمة المفتاحية {{c1::volatile}}."
+      }
+    ]
+  },
+  {
+    "id": "deck-course-sensors",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Course Deck Draft — Biomedical Sensors",
+        "license": "OWN"
+      }
+    ],
+    "tags": ["course-sensors", "ch-sens-1", "sensors"],
+    "titleAr": "مساق: الحساسات الطبية الحيوية",
+    "titleEn": "Biomedical Sensors",
+    "descriptionAr": "بطاقات جاهزة لفصل المحولات البصرية والضغطية والحرارية والكهرضغطية (8 بطاقات).",
+    "cards": [
+      {
+        "id": "card-c10-1",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-sens-1", "sensors"],
+        "kind": "basic",
+        "front": "ما وظيفة المحوّل الحيوي (Biomedical Transducer)؟",
+        "back": "تحويل كمية فيزيائية أو كيميائية حيوية (ضغط، حرارة، ضوء، جهد أيوني) إلى إشارة كهربائية قابلة للقياس."
+      },
+      {
+        "id": "card-c10-2",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-sens-1", "sensors"],
+        "kind": "cloze",
+        "text": "تُصنع أقطاب تخطيط القلب الشائعة من {{c1::الفضة / كلوريد الفضة (Ag/AgCl)}} لأنها غير مستقطبة وتقلل ضوضاء الحركة."
+      },
+      {
+        "id": "card-c10-3",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-sens-1", "sensors"],
+        "kind": "basic",
+        "front": "كيف يعمل مقياس الانفعال (Strain Gauge) داخل حساس الضغط الشرياني المباشر (IBP)؟",
+        "back": "تغيّر الضغط يثني غشاءً رقيقاً فيتغير طول ومقاومة المقاومات الموصولة بقنطرة ويتستون، منتجاً جهداً يتناسب مع الضغط."
+      },
+      {
+        "id": "card-c10-4",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-sens-1", "sensors"],
+        "kind": "cloze",
+        "text": "المقاومة الحرارية من نوع {{c1::NTC Thermistor}} تنخفض مقاومتها الكهربائية كلما {{c2::ارتفعت}} درجة الحرارة."
+      },
+      {
+        "id": "card-c10-5",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-sens-1", "sensors"],
+        "kind": "basic",
+        "front": "ما المقصود بالتأثير الكهرضغطي (Piezoelectric Effect) في مجسات الأمواج فوق الصوتية؟",
+        "back": "توليد جهد كهربائي عند تعرض البلورة لضغط ميكانيكي (استقبال الصدى)، واهتزاز البلورة عند تطبيق جهد متناوب عليها (إرسال النبضة)."
+      },
+      {
+        "id": "card-c10-6",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-sens-1", "sensors"],
+        "kind": "basic",
+        "front": "كيف يقيس الثنائي الضوئي (Photodiode) في مجس SpO2 إشارة النبض؟",
+        "back": "يحوّل شدة الضوء المار عبر الإصبع إلى تيار ضوئي يتذبذب طردياً مع تغيّر حجم الدم الشرياني النابض (AC/DC)."
+      },
+      {
+        "id": "card-c10-7",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-sens-1", "sensors"],
+        "kind": "cloze",
+        "text": "لقياس تدفق الهواء في جهاز التنفس الصناعي تُستخدم حساسات فرق الضغط عبر مقاومة هوائية ({{c1::Pneumotachograph}}) أو سلك ساخن (Hot-Wire)."
+      },
+      {
+        "id": "card-c10-8",
+        "version": 1,
+        "reviewStatus": "ai-draft",
+        "sources": [
+          {
+            "title": "Nabda Course Deck Draft",
+            "license": "OWN"
+          }
+        ],
+        "tags": ["ch-sens-1", "sensors"],
+        "kind": "basic",
+        "front": "ما الفرق بين الحساس الفعّال (Active) والحساس الخامل (Passive)؟",
+        "back": "الفعّال يولّد جهداً كهربائياً بنفسه (مثل البلورة الكهرضغطية والمزدوجة الحرارية)، أما الخامل فيحتاج مصدر تغذية خارجي (مثل الثيرمستور ومقياس الانفعال)."
+      }
+    ]
+  }
+]

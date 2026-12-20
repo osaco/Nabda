@@ -16,6 +16,7 @@ export interface MonitorParams {
   sys: number; // mmHg
   dia: number; // mmHg
   fault: MonitorFault;
+  mainsFreqHz?: 50 | 60;
 }
 
 export interface MonitorSample {
@@ -32,6 +33,7 @@ export const DEFAULT_MONITOR_PARAMS: MonitorParams = {
   sys: 120,
   dia: 80,
   fault: 'none',
+  mainsFreqHz: 50,
 };
 
 export const RHYTHM_PRESETS: Record<EcgRhythm, { hr: number; spo2: number; rr: number }> = {
@@ -88,6 +90,23 @@ export function computeMap(sys: number, dia: number): number {
 /**
  * Pure deterministic ECG Lead II sample at time `tSec` (seconds).
  */
+export const PULSE_TRANSIT_TIME_SEC = 0.2;
+export const SIM_SAMPLE_RATE_HZ = 500;
+
+export function warpCardiacTime(tSec: number, rhythm: EcgRhythm): number {
+  if (rhythm !== 'afib') return tSec;
+  // Max |d(mod)/dt| = 2*pi*(0.65*0.07 + 1.15*0.04) ~= 0.575 => d(warpedT)/dt >= 0.425 > 0.2 everywhere
+  return (
+    tSec +
+    0.07 * Math.sin(2 * Math.PI * 0.65 * tSec) +
+    0.04 * Math.sin(2 * Math.PI * 1.15 * tSec)
+  );
+}
+
+function frac(x: number): number {
+  return ((x % 1) + 1) % 1;
+}
+
 export function sampleEcg(tSec: number, params: MonitorParams): number {
   if (params.fault === 'lead-off') {
     return 0;
@@ -106,14 +125,8 @@ export function sampleEcg(tSec: number, params: MonitorParams): number {
     const safeHr = Math.max(25, Math.min(240, params.hr));
     const period = 60 / safeHr;
 
-    // For AFib, modulate phase irregularly and omit P wave with fibrillatory baseline
-    let phase: number;
-    if (params.rhythm === 'afib') {
-      const warpedT = tSec + 0.14 * Math.sin(2 * Math.PI * 0.65 * tSec) + 0.08 * Math.sin(2 * Math.PI * 1.15 * tSec);
-      phase = ((warpedT % period) + period) % period / period;
-    } else {
-      phase = ((tSec % period) + period) % period / period;
-    }
+    const effectiveT = warpCardiacTime(tSec, params.rhythm);
+    const phase = frac(effectiveT / period);
 
     const pWave = params.rhythm === 'afib' ? 0 : gaussian(phase, 0.16, 0.028, 0.14);
     const qWave = gaussian(phase, 0.275, 0.009, -0.14);
@@ -129,7 +142,8 @@ export function sampleEcg(tSec: number, params: MonitorParams): number {
   }
 
   if (params.fault === 'mains-50hz') {
-    value += 0.24 * Math.sin(2 * Math.PI * 50 * tSec);
+    const mainsHz = params.mainsFreqHz ?? 50;
+    value += 0.24 * Math.sin(2 * Math.PI * mainsHz * tSec);
   } else if (params.fault === 'motion-artifact') {
     value += 0.35 * Math.sin(2 * Math.PI * 0.7 * tSec) + 0.18 * smoothNoise(tSec);
   }
@@ -148,9 +162,9 @@ export function samplePleth(tSec: number, params: MonitorParams): number {
 
   const safeHr = Math.max(25, Math.min(240, params.hr));
   const period = 60 / safeHr;
-  // Pulse wave arrives ~140 ms after R wave
-  const shiftedT = tSec - 0.14;
-  const phase = (((shiftedT % period) + period) % period) / period;
+  // Align systolic peak (phase 0.22) to arrive PULSE_TRANSIT_TIME_SEC (200 ms) after R peak (phase 0.30)
+  const effectiveT = warpCardiacTime(tSec, params.rhythm);
+  const phase = frac((effectiveT - 0.3 * period - PULSE_TRANSIT_TIME_SEC) / period + 0.22);
 
   // Systolic upstroke peak + dicrotic notch + diastolic runoff
   const systolic = gaussian(phase, 0.22, 0.085, 0.92);
@@ -185,5 +199,47 @@ export function sampleMonitor(tSec: number, params: MonitorParams): MonitorSampl
     ecg: sampleEcg(tSec, params),
     pleth: samplePleth(tSec, params),
     resp: sampleResp(tSec, params),
+  };
+}
+
+export interface ColumnEnvelope {
+  ecgMin: number;
+  ecgMax: number;
+  ecgLast: number;
+  plethLast: number;
+  respLast: number;
+}
+
+/**
+ * Decouples simulation from display FPS by sampling at a fixed virtual rate (default 500 Hz)
+ * and computing the min/max envelope per pixel column to prevent aliasing of R-waves and 50/60 Hz hum.
+ */
+export function sampleColumnEnvelope(
+  startSec: number,
+  endSec: number,
+  params: MonitorParams,
+  sampleRateHz = SIM_SAMPLE_RATE_HZ,
+): ColumnEnvelope {
+  const dt = 1 / sampleRateHz;
+  let ecgMin = Infinity;
+  let ecgMax = -Infinity;
+  let ecgLast = 0;
+
+  const steps = Math.max(1, Math.ceil((endSec - startSec) / dt));
+  const stepDt = (endSec - startSec) / steps;
+  for (let i = 1; i <= steps; i += 1) {
+    const t = startSec + i * stepDt;
+    const v = sampleEcg(t, params);
+    if (v < ecgMin) ecgMin = v;
+    if (v > ecgMax) ecgMax = v;
+    ecgLast = v;
+  }
+
+  return {
+    ecgMin,
+    ecgMax,
+    ecgLast,
+    plethLast: samplePleth(endSec, params),
+    respLast: sampleResp(endSec, params),
   };
 }

@@ -118,13 +118,46 @@ export function getHighestPriority(alarms: ActiveAlarm[]): AlarmPriority {
  * Plays a short educational approximation of IEC 60601-1-8 alarm tones via Web Audio API.
  * High priority: 3-note ascending/urgent pulse; Medium priority: 2-note chime.
  */
+let sharedAudioCtx: AudioContext | null = null;
+
+function getSharedAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
+  if (sharedAudioCtx && sharedAudioCtx.state !== 'closed') {
+    return sharedAudioCtx;
+  }
+  const AudioCtx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) return null;
+  try {
+    sharedAudioCtx = new AudioCtx();
+    return sharedAudioCtx;
+  } catch {
+    return null;
+  }
+}
+
+/** Resumes the shared AudioContext on the user's explicit audio-enable gesture. */
+export function resumeAlarmAudio(): void {
+  const ctx = getSharedAudioContext();
+  if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+    void ctx.resume().catch(() => {});
+  }
+}
+
+/** Test helper to reset singleton AudioContext between isolated test cases. */
+export function resetSharedAudioContextForTest(): void {
+  sharedAudioCtx = null;
+}
+
 export function playAlarmBurst(priority: Exclude<AlarmPriority, 'none'>): void {
-  if (typeof window === 'undefined') return;
-  const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!AudioCtx) return;
+  const ctx = getSharedAudioContext();
+  if (!ctx) return;
 
   try {
-    const ctx = new AudioCtx();
+    if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+      void ctx.resume().catch(() => {});
+    }
     const notes = priority === 'high' ? [523.25, 659.25, 783.99] : [440, 523.25];
     const now = ctx.currentTime;
 
@@ -141,10 +174,6 @@ export function playAlarmBurst(priority: Exclude<AlarmPriority, 'none'>): void {
       osc.start(now + idx * 0.16);
       osc.stop(now + idx * 0.16 + 0.14);
     });
-
-    window.setTimeout(() => {
-      void ctx.close();
-    }, 900);
   } catch {
     // Ignore autoplay or headless audio restrictions silently
   }

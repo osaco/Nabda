@@ -1,7 +1,9 @@
 import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
 import { Box, Layers } from 'lucide-react';
 import { ar } from '@/core/i18n/ar';
+import { useLocaleStore } from '@/core/i18n/locale';
 import { useLiteModeStore } from '@/core/litemode/store';
+import { Link } from 'react-router-dom';
 import { Badge } from '@/ui/Badge';
 import { BdiLtr } from '@/ui/BdiLtr';
 import { Button } from '@/ui/Button';
@@ -15,6 +17,7 @@ const ThreeViewport = lazy(() =>
 );
 
 export function Explorer3DPage() {
+  const locale = useLocaleStore((state) => state.locale);
   const liteMode = useLiteModeStore((s) => s.liteMode);
   const [modelId, setModelId] = useState<string>(EXPLORER_MODELS[0]!.id);
   const [manual3d, setManual3d] = useState<boolean>(false);
@@ -58,7 +61,7 @@ export function Explorer3DPage() {
               variant={m.id === model.id ? 'primary' : 'secondary'}
               onClick={() => handleModelChange(m.id)}
             >
-              {m.nameAr} (<BdiLtr>{m.nameEn}</BdiLtr>)
+              {locale === 'en' ? m.nameEn : <>{m.nameAr} (<BdiLtr>{m.nameEn}</BdiLtr>)</>}
             </Button>
           ))}
         </div>
@@ -93,13 +96,20 @@ export function Explorer3DPage() {
         </p>
       )}
 
+      <p className="rounded-xl border border-line bg-surface-alt px-3 py-2 text-xs leading-relaxed text-ink-muted">
+        {ar.explorer3d.modelNote}{' '}
+        <Link to="/attributions" className="font-semibold text-pulse underline underline-offset-2">
+          {ar.explorer3d.attributionLink}
+        </Link>
+      </p>
+
       <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
         <div className="space-y-3">
           {use3d ? (
             <Suspense
               fallback={
                 <div className="flex h-[280px] items-center justify-center rounded-2xl border border-line bg-[#060D14] text-sm text-ink-muted">
-                  ...
+                  {ar.explorer3d.loadingLabel}
                 </div>
               }
             >
@@ -139,6 +149,7 @@ export function Explorer3DPage() {
               >
                 {ar.explorer3d.explodedLabel}
               </Button>
+              <span className="w-full text-[11px] text-ink-muted">{ar.explorer3d.dragHint}</span>
             </Card>
           )}
         </div>
@@ -161,7 +172,7 @@ export function Explorer3DPage() {
                     : 'border-line bg-surface-alt text-ink-muted hover:text-ink'
                 }`}
               >
-                <span>{part.labelAr}</span>
+                <span>{locale === 'en' ? part.labelEn : part.labelAr}</span>
                 <span
                   className="h-3 w-3 shrink-0 rounded-full"
                   style={{ backgroundColor: part.color }}
@@ -173,12 +184,19 @@ export function Explorer3DPage() {
 
           <div className="rounded-xl border border-line bg-surface-alt p-3">
             <p className="text-xs text-accent">{ar.explorer3d.selectedPartLabel}</p>
-            <p className="mt-0.5 text-sm font-bold text-ink">{selectedPart.labelAr}</p>
-            <p className="text-xs text-ink-muted">
-              <BdiLtr>{selectedPart.labelEn}</BdiLtr>
+            <p className="mt-0.5 text-sm font-bold text-ink">
+              {locale === 'en' ? selectedPart.labelEn : selectedPart.labelAr}
             </p>
-            <p className="mt-2 text-xs text-ink-muted">{selectedPart.descAr}</p>
+            {locale === 'ar' && (
+              <p className="text-xs text-ink-muted"><BdiLtr>{selectedPart.labelEn}</BdiLtr></p>
+            )}
+            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+              {locale === 'en' ? selectedPart.descEn : selectedPart.descAr}
+            </p>
           </div>
+          <p className="text-[11px] leading-relaxed text-ink-muted">
+            {locale === 'en' ? model.summaryEn : model.summaryAr}
+          </p>
         </Card>
       </div>
     </div>

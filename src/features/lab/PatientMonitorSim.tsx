@@ -7,6 +7,7 @@ import {
   evaluateAlarms,
   getHighestPriority,
   playAlarmBurst,
+  resumeAlarmAudio,
   type AlarmLimits,
 } from '@/core/sim/alarms';
 import {
@@ -16,7 +17,8 @@ import {
   getDisplayedRr,
   getDisplayedSpo2,
   RHYTHM_PRESETS,
-  sampleMonitor,
+  sampleColumnEnvelope,
+  SIM_SAMPLE_RATE_HZ,
   type EcgRhythm,
   type MonitorFault,
   type MonitorParams,
@@ -25,6 +27,7 @@ import { Badge } from '@/ui/Badge';
 import { BdiLtr } from '@/ui/BdiLtr';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
+import { LabMicroTask } from './LabMicroTask';
 
 const RHYTHM_OPTIONS: Array<{ id: EcgRhythm; label: string }> = [
   { id: 'normal', label: 'جيبي طبيعي (NSR)' },
@@ -77,8 +80,13 @@ export function PatientMonitorSim() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const width = canvas.width;
-    const height = canvas.height;
+    const width = 640;
+    const height = 250;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     const targetFps = liteMode ? 30 : 60;
     const frameInterval = 1000 / targetFps;
     const sweepSpeedPxPerSec = 90;
@@ -89,12 +97,16 @@ export function PatientMonitorSim() {
     let cursorX = 0;
     let prevY = { ecg: height * 0.22, pleth: height * 0.56, resp: height * 0.84 };
 
-    const drawGrid = () => {
+    const drawGridStrip = (xStart: number, stripWidth: number) => {
+      const clampedX = Math.max(0, xStart);
+      const clampedW = Math.min(width - clampedX, stripWidth);
+      if (clampedW <= 0) return;
       ctx.fillStyle = '#03070B';
-      ctx.fillRect(0, 0, width, height);
+      ctx.fillRect(clampedX, 0, clampedW, height);
       ctx.strokeStyle = 'rgba(45, 212, 191, 0.08)';
       ctx.lineWidth = 1;
-      for (let x = 0; x < width; x += 30) {
+      const firstGridX = Math.ceil(clampedX / 30) * 30;
+      for (let x = firstGridX; x <= clampedX + clampedW; x += 30) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
         ctx.lineTo(x, height);
@@ -102,13 +114,13 @@ export function PatientMonitorSim() {
       }
       for (let y = 0; y < height; y += 30) {
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
+        ctx.moveTo(clampedX, y);
+        ctx.lineTo(clampedX + clampedW, y);
         ctx.stroke();
       }
     };
 
-    drawGrid();
+    drawGridStrip(0, width);
 
     const render = (now: number) => {
       rafId = window.requestAnimationFrame(render);
@@ -118,7 +130,7 @@ export function PatientMonitorSim() {
       }
 
       const elapsed = now - lastTimestamp;
-      if (elapsed < frameInterval) return;
+      if (elapsed < frameInterval - 1) return;
       lastTimestamp = now;
 
       const dtSec = Math.min(0.08, elapsed / 1000);
@@ -128,19 +140,21 @@ export function PatientMonitorSim() {
       const stepDx = dx / steps;
 
       for (let i = 0; i < steps; i += 1) {
+        const prevTime = simTimeSec;
         simTimeSec += stepDt;
         const nextX = cursorX + stepDx;
         const wrapped = nextX >= width;
         const drawX = wrapped ? nextX - width : nextX;
 
-        // Erase sweep bar ahead of cursor
-        ctx.fillStyle = '#03070B';
-        ctx.fillRect(drawX, 0, 14, height);
+        // Erase sweep bar ahead of cursor and restore grid lines inside strip
+        drawGridStrip(drawX, 14);
 
-        const sample = sampleMonitor(simTimeSec, paramsRef.current);
-        const ecgY = height * 0.24 - sample.ecg * 34;
-        const plethY = height * 0.62 - sample.pleth * 38;
-        const respY = height * 0.85 - sample.resp * 20;
+        const env = sampleColumnEnvelope(prevTime, simTimeSec, paramsRef.current, SIM_SAMPLE_RATE_HZ);
+        const ecgMinY = height * 0.24 - env.ecgMax * 34;
+        const ecgMaxY = height * 0.24 - env.ecgMin * 34;
+        const ecgY = height * 0.24 - env.ecgLast * 34;
+        const plethY = height * 0.62 - env.plethLast * 38;
+        const respY = height * 0.85 - env.respLast * 20;
 
         if (!wrapped) {
           ctx.lineWidth = 2;
@@ -148,6 +162,8 @@ export function PatientMonitorSim() {
           ctx.strokeStyle = '#22C55E';
           ctx.beginPath();
           ctx.moveTo(cursorX, prevY.ecg);
+          ctx.lineTo(drawX, ecgMinY);
+          ctx.lineTo(drawX, ecgMaxY);
           ctx.lineTo(drawX, ecgY);
           ctx.stroke();
 
@@ -196,6 +212,7 @@ export function PatientMonitorSim() {
       {/* Alarm status banner */}
       <div
         role="status"
+        aria-live="assertive"
         className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold ${
           highestPriority === 'high'
             ? 'border-danger/60 bg-danger/15 text-danger'
@@ -233,9 +250,14 @@ export function PatientMonitorSim() {
             ref={canvasRef}
             width={640}
             height={250}
+            role="img"
             className="h-[220px] w-full rounded-lg sm:h-[250px]"
-            aria-label="شاشة موجات مراقب المريض"
+            aria-label={ar.lab.monitorCanvasLabel}
+            aria-describedby="monitor-live-summary"
           />
+          <p id="monitor-live-summary" className="sr-only" aria-live="polite">
+            {`الإيقاع: ${params.rhythm}. نبض القلب: ${displayedHr ?? 'غير مقروء'} نبضة/دقيقة. تشبع الأكسجين: ${displayedSpo2 ?? 'غير مقروء'}%. معدل التنفس: ${displayedRr} نفس/دقيقة. الضغط: ${params.sys}/${params.dia} mmHg (MAP ${mapVal}). ${alarms.length > 0 ? `الإنذارات النشطة: ${alarms.map((a) => a.messageAr).join('، ')}` : ar.lab.noActiveAlarms}`}
+          </p>
         </div>
 
         {/* Numeric tiles */}
@@ -307,7 +329,13 @@ export function PatientMonitorSim() {
 
         <Button
           variant={soundEnabled ? 'primary' : 'secondary'}
-          onClick={() => setSoundEnabled((s) => !s)}
+          onClick={() => {
+            setSoundEnabled((s) => {
+              const next = !s;
+              if (next) resumeAlarmAudio();
+              return next;
+            });
+          }}
           aria-pressed={soundEnabled}
         >
           {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -371,6 +399,28 @@ export function PatientMonitorSim() {
               ))}
             </select>
           </div>
+
+          {params.fault === 'mains-50hz' && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface-alt px-3 py-2 text-xs">
+              <span className="font-semibold text-ink">{ar.lab.mainsFreqLabel}</span>
+              <div className="flex gap-1.5">
+                {([50, 60] as const).map((hz) => (
+                  <button
+                    key={hz}
+                    type="button"
+                    onClick={() => setParams((p) => ({ ...p, mainsFreqHz: hz }))}
+                    className={`rounded-lg px-2.5 py-1 font-bold ${
+                      (params.mainsFreqHz ?? 50) === hz
+                        ? 'bg-accent text-surface'
+                        : 'bg-surface text-ink-muted'
+                    }`}
+                  >
+                    <BdiLtr>{hz} Hz</BdiLtr>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </Card>
 
         <Card className="space-y-3">
@@ -459,6 +509,7 @@ export function PatientMonitorSim() {
           </div>
         </Card>
       </div>
+      <LabMicroTask task="monitor" />
     </div>
   );
 }

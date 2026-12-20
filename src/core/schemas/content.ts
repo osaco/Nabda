@@ -221,6 +221,7 @@ export const AttributionEntrySchema = z.object({
   url: z.string().url(),
   license: LicenseSchema,
   notesAr: z.string().optional(),
+  notesEn: z.string().optional(),
 });
 
 export const AttributionsFileSchema = z.object({

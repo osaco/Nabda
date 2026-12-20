@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  BookOpen,
   Download,
   Flame,
   Plus,
@@ -8,9 +9,12 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
+import courseDecksJson from '../../../content/decks/course-decks.json';
 import { db, ensureStudyStats, type StoredDeck, type StudyStats } from '@/core/db';
 import { ar } from '@/core/i18n/ar';
+import { useLocaleStore } from '@/core/i18n/locale';
 import { exportDeckFromDb, shareOrDownloadPack } from '@/core/pack';
+import type { Deck } from '@/core/schemas/content';
 import { exportCardsToCsv, parseCardsCsv } from '@/core/srs/csv';
 import { createInitialCardState, isDue, isLeech } from '@/core/srs/engine';
 import { Badge } from '@/ui/Badge';
@@ -26,6 +30,7 @@ interface DeckSummary {
 }
 
 export function FlashcardsPage() {
+  const locale = useLocaleStore((state) => state.locale);
   const [summaries, setSummaries] = useState<DeckSummary[]>([]);
   const [leechItems, setLeechItems] = useState<StudyItem[]>([]);
   const [stats, setStats] = useState<StudyStats | null>(null);
@@ -86,6 +91,44 @@ export function FlashcardsPage() {
     setReviewLimitInput(currentStats.dailyReviewLimit);
   }, []);
 
+  const handleSeedCourseDecks = async () => {
+    const decks = courseDecksJson as Deck[];
+    const now = Date.now();
+    let addedDecks = 0;
+    let addedCards = 0;
+    try {
+      await db.transaction('rw', [db.decks, db.cards], async () => {
+        for (const deck of decks) {
+          if (!(await db.decks.get(deck.id))) {
+            await db.decks.put({
+              id: deck.id,
+              titleAr: deck.titleAr,
+              titleEn: deck.titleEn,
+              descriptionAr: deck.descriptionAr,
+              source: 'builtin',
+              updatedAt: now,
+            });
+            addedDecks += 1;
+          }
+          for (const card of deck.cards) {
+            if (!(await db.cards.get(card.id))) {
+              await db.cards.put({ id: card.id, deckId: deck.id, card });
+              addedCards += 1;
+            }
+          }
+        }
+      });
+      await loadAll();
+      setNotice(
+        addedDecks + addedCards > 0
+          ? ar.flashcards.seedCourseDecksSuccess
+          : ar.flashcards.seedCourseDecksAlready,
+      );
+    } catch {
+      setNotice(ar.flashcards.seedCourseDecksError);
+    }
+  };
+
   useEffect(() => {
     void loadAll();
   }, [loadAll]);
@@ -119,7 +162,7 @@ export function FlashcardsPage() {
     }
 
     setActiveSession({
-      title: deck.titleAr,
+      title: locale === 'en' ? deck.titleEn ?? deck.titleAr : deck.titleAr,
       items: [...reviewQueue, ...newQueue],
     });
   };
@@ -246,6 +289,10 @@ export function FlashcardsPage() {
           <Settings2 className="h-4 w-4" aria-hidden="true" />
           <span>{ar.flashcards.dailyLimitsBtn}</span>
         </Button>
+        <Button variant="secondary" onClick={() => void handleSeedCourseDecks()}>
+          <BookOpen className="h-4 w-4" aria-hidden="true" />
+          <span>{ar.flashcards.seedCourseDecksBtn}</span>
+        </Button>
         <input
           ref={csvInputRef}
           type="file"
@@ -298,7 +345,12 @@ export function FlashcardsPage() {
             <Card key={deck.id} className="space-y-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold text-ink">{deck.titleAr}</h2>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-base font-bold text-ink">
+                      {locale === 'en' ? deck.titleEn ?? deck.titleAr : deck.titleAr}
+                    </h2>
+                    {deck.source === 'builtin' && <Badge variant="draft">{ar.legal.aiDraftBadge}</Badge>}
+                  </div>
                   {deck.descriptionAr && (
                     <p className="mt-0.5 text-xs text-ink-muted">{deck.descriptionAr}</p>
                   )}

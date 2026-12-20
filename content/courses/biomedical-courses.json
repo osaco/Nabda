@@ -3,8 +3,17 @@
     "id": "course-devices-1",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Original Course Draft — Medical Devices 1", "license": "OWN" }],
-    "tags": ["devices", "icu", "or"],
+    "sources": [
+      {
+        "title": "Nabda Original Course Draft — Medical Devices 1",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "devices",
+      "icu",
+      "or"
+    ],
     "titleAr": "الأجهزة الطبية 1",
     "titleEn": "Medical Devices 1",
     "chapters": [
@@ -21,10 +30,23 @@
               "تفسير دور مكبر القياس ونسبة CMRR في كبت ضوضاء 50 Hz.",
               "حساب معدل ضربات القلب من المسافة R-R عند سرعة 25 mm/s."
             ],
-            "keyTermIds": ["term-biopotential", "term-cmrr", "term-spo2", "term-nibp", "term-galvanic-isolation"],
-            "deviceIds": ["patient-monitor"],
-            "deckIds": ["deck-biomed-core"],
-            "questionSetIds": ["patient-monitor"]
+            "keyTermIds": [
+              "term-biopotential",
+              "term-cmrr",
+              "term-spo2",
+              "term-nibp",
+              "term-galvanic-isolation"
+            ],
+            "deviceIds": [
+              "patient-monitor"
+            ],
+            "deckIds": [
+              "deck-biomed-core",
+              "deck-course-devices-1"
+            ],
+            "questionSetIds": [
+              "patient-monitor"
+            ]
           },
           {
             "id": "les-esu-principles",
@@ -35,10 +57,22 @@
               "ربط كثافة التيار J = I / A بسلامة قطب العودة.",
               "المقارنة بين موجات Cut و Coag و Blend من حيث دورة العمل."
             ],
-            "keyTermIds": ["term-coagulation", "term-return-electrode", "term-current-density", "term-duty-cycle"],
-            "deviceIds": ["esu"],
-            "deckIds": ["deck-biomed-core"],
-            "questionSetIds": ["esu"]
+            "keyTermIds": [
+              "term-coagulation",
+              "term-return-electrode",
+              "term-current-density",
+              "term-duty-cycle"
+            ],
+            "deviceIds": [
+              "esu"
+            ],
+            "deckIds": [
+              "deck-biomed-core",
+              "deck-course-devices-1"
+            ],
+            "questionSetIds": [
+              "esu"
+            ]
           }
         ]
       }
@@ -48,8 +82,16 @@
     "id": "course-electrical-safety",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Original Course Draft — Electrical Safety", "license": "OWN" }],
-    "tags": ["safety", "electronics"],
+    "sources": [
+      {
+        "title": "Nabda Original Course Draft — Electrical Safety",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "safety",
+      "electronics"
+    ],
     "titleAr": "السلامة الكهربائية الطبية",
     "titleEn": "Electrical Safety in Medicine",
     "chapters": [
@@ -66,10 +108,24 @@
               "التمييز بين الأجزاء التطبيقية Type B و BF و CF.",
               "شرح أهمية قياس تيار التسرب ومقاومة التأريض الوقائي."
             ],
-            "keyTermIds": ["term-leakage-current", "term-microshock", "term-macroshock", "term-applied-part", "term-protective-earth"],
-            "deviceIds": ["patient-monitor", "esu"],
-            "deckIds": ["deck-biomed-core"],
-            "questionSetIds": ["safety"]
+            "keyTermIds": [
+              "term-leakage-current",
+              "term-microshock",
+              "term-macroshock",
+              "term-applied-part",
+              "term-protective-earth"
+            ],
+            "deviceIds": [
+              "patient-monitor",
+              "esu"
+            ],
+            "deckIds": [
+              "deck-biomed-core",
+              "deck-course-electrical-safety"
+            ],
+            "questionSetIds": [
+              "safety"
+            ]
           }
         ]
       }
@@ -79,8 +135,17 @@
     "id": "course-devices-2",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Course Outline", "license": "OWN" }],
-    "tags": ["devices", "ventilator", "dialysis"],
+    "sources": [
+      {
+        "title": "Nabda Course Outline",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "devices",
+      "ventilator",
+      "dialysis"
+    ],
     "titleAr": "الأجهزة الطبية 2",
     "titleEn": "Medical Devices 2",
     "chapters": [
@@ -92,10 +157,22 @@
             "id": "les-dev2-overview",
             "titleAr": "مقدمة في أجهزة دعم الحياة",
             "bodyMd": "يغطي هذا المساق أجهزة دعم الحياة الحرجة: **جهاز التنفس الصناعي**، **جهاز التخدير**، و**جهاز الغسيل الكلوي** مع التركيز على مسارات الغازات والسوائل وحساسات الأمان.",
-            "objectives": ["فهم مبدأ عمل أجهزة دعم الحياة الحرجة."],
-            "keyTermIds": ["term-tidal-volume", "term-peep", "term-dialyzer"],
-            "deviceIds": ["ventilator", "hemodialysis"],
-            "deckIds": ["deck-biomed-core"],
+            "objectives": [
+              "فهم مبدأ عمل أجهزة دعم الحياة الحرجة."
+            ],
+            "keyTermIds": [
+              "term-tidal-volume",
+              "term-peep",
+              "term-dialyzer"
+            ],
+            "deviceIds": [
+              "ventilator",
+              "hemodialysis"
+            ],
+            "deckIds": [
+              "deck-biomed-core",
+              "deck-course-devices-2"
+            ],
             "questionSetIds": []
           }
         ]
@@ -106,8 +183,16 @@
     "id": "course-instrumentation",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Course Outline", "license": "OWN" }],
-    "tags": ["instrumentation", "sensors"],
+    "sources": [
+      {
+        "title": "Nabda Course Outline",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "instrumentation",
+      "sensors"
+    ],
     "titleAr": "القياسات الحيوية والأجهزة القياسية",
     "titleEn": "Biomedical Instrumentation",
     "chapters": [
@@ -119,10 +204,20 @@
             "id": "les-inst-error",
             "titleAr": "الخطأ المطلق والنسبي والمعايرة",
             "bodyMd": "تُقاس دقة أي نظام قياس طبي عبر **الخطأ المطلق** و**الخطأ النسبي المئوي**:\n\n$$E_{\\text{abs}} = |x_{\\text{measured}} - x_{\\text{true}}|, \\quad E_{\\text{rel}}\\% = \\frac{E_{\\text{abs}}}{|x_{\\text{true}}|} \\times 100\\%$$",
-            "objectives": ["حساب الخطأ المطلق والنسبي وتفسير انحراف الحساس."],
-            "keyTermIds": ["term-calibration", "term-sensitivity", "term-drift"],
-            "deviceIds": ["patient-monitor"],
-            "deckIds": [],
+            "objectives": [
+              "حساب الخطأ المطلق والنسبي وتفسير انحراف الحساس."
+            ],
+            "keyTermIds": [
+              "term-calibration",
+              "term-sensitivity",
+              "term-drift"
+            ],
+            "deviceIds": [
+              "patient-monitor"
+            ],
+            "deckIds": [
+              "deck-course-instrumentation"
+            ],
             "questionSetIds": []
           }
         ]
@@ -133,8 +228,15 @@
     "id": "course-electronics",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Course Outline", "license": "OWN" }],
-    "tags": ["electronics"],
+    "sources": [
+      {
+        "title": "Nabda Course Outline",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "electronics"
+    ],
     "titleAr": "الإلكترونيات الطبية",
     "titleEn": "Medical Electronics",
     "chapters": [
@@ -146,11 +248,23 @@
             "id": "les-elec-rc",
             "titleAr": "مرشحات RC وتردد القطع",
             "bodyMd": "تُستخدم مرشحات RC في تكييف الإشارات الحيوية، ويُعطى تردد القطع بالعلاقة:\n\n$$f_c = \\frac{1}{2\\pi R C}$$",
-            "objectives": ["تصميم مرشح RC بسيط وحساب تردد القطع."],
-            "keyTermIds": ["term-low-pass-filter", "term-cutoff-frequency", "term-instrumentation-amplifier"],
-            "deviceIds": ["ecg"],
-            "deckIds": [],
-            "questionSetIds": ["dsp"]
+            "objectives": [
+              "تصميم مرشح RC بسيط وحساب تردد القطع."
+            ],
+            "keyTermIds": [
+              "term-low-pass-filter",
+              "term-cutoff-frequency",
+              "term-instrumentation-amplifier"
+            ],
+            "deviceIds": [
+              "ecg"
+            ],
+            "deckIds": [
+              "deck-course-electronics"
+            ],
+            "questionSetIds": [
+              "dsp"
+            ]
           }
         ]
       }
@@ -160,8 +274,15 @@
     "id": "course-anatomy",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Course Outline", "license": "OWN" }],
-    "tags": ["anatomy"],
+    "sources": [
+      {
+        "title": "Nabda Course Outline",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "anatomy"
+    ],
     "titleAr": "التشريح وعلم وظائف الأعضاء",
     "titleEn": "Anatomy & Physiology",
     "chapters": [
@@ -173,10 +294,19 @@
             "id": "les-anat-heart",
             "titleAr": "مصدر إشارة تخطيط القلب (SA / AV Node)",
             "bodyMd": "تنشأ النبضة الكهربائية الطبيعية في العقدة الجيبية الأذينية (**SA Node**) فتنتج موجة **P**، ثم تمر عبر العقدة الأذينية البطينية (**AV Node**) وحزمة هيس لتنتج مركب **QRS** يليه استعادة الاستقطاب البطيني في موجة **T**.",
-            "objectives": ["ربط موجات P-QRS-T بالأحداث الفسيولوجية للقلب."],
-            "keyTermIds": ["term-biopotential"],
-            "deviceIds": ["ecg", "patient-monitor"],
-            "deckIds": [],
+            "objectives": [
+              "ربط موجات P-QRS-T بالأحداث الفسيولوجية للقلب."
+            ],
+            "keyTermIds": [
+              "term-biopotential"
+            ],
+            "deviceIds": [
+              "ecg",
+              "patient-monitor"
+            ],
+            "deckIds": [
+              "deck-course-anatomy"
+            ],
             "questionSetIds": []
           }
         ]
@@ -187,8 +317,15 @@
     "id": "course-dsp",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Course Outline", "license": "OWN" }],
-    "tags": ["dsp"],
+    "sources": [
+      {
+        "title": "Nabda Course Outline",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dsp"
+    ],
     "titleAr": "معالجة الإشارات الرقمية الحيوية",
     "titleEn": "Digital Signal Processing",
     "chapters": [
@@ -200,11 +337,23 @@
             "id": "les-dsp-nyquist",
             "titleAr": "مبرهنة نايكويست ومحوّل ADC",
             "bodyMd": "لتجنب التعرج الترددي (**Aliasing**) يجب أن يحقق معدل أخذ العينات $f_s > 2 f_{\\max}$. وتُحسب أصغر خطوة جهد في محول ADC بدقة $N$ بت بالعلاقة:\n\n$$\\text{LSB} = \\frac{V_{\\text{ref}}}{2^N}$$",
-            "objectives": ["تطبيق شرط نايكويست وحساب دقة ADC."],
-            "keyTermIds": ["term-sampling-rate", "term-aliasing", "term-adc-resolution"],
-            "deviceIds": ["patient-monitor"],
-            "deckIds": [],
-            "questionSetIds": ["dsp"]
+            "objectives": [
+              "تطبيق شرط نايكويست وحساب دقة ADC."
+            ],
+            "keyTermIds": [
+              "term-sampling-rate",
+              "term-aliasing",
+              "term-adc-resolution"
+            ],
+            "deviceIds": [
+              "patient-monitor"
+            ],
+            "deckIds": [
+              "deck-course-dsp"
+            ],
+            "questionSetIds": [
+              "dsp"
+            ]
           }
         ]
       }
@@ -214,8 +363,16 @@
     "id": "course-imaging",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Course Outline", "license": "OWN" }],
-    "tags": ["imaging", "radiology"],
+    "sources": [
+      {
+        "title": "Nabda Course Outline",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "imaging",
+      "radiology"
+    ],
     "titleAr": "التصوير الطبي",
     "titleEn": "Medical Imaging",
     "chapters": [
@@ -227,10 +384,22 @@
             "id": "les-img-overview",
             "titleAr": "مقارنة تقنيات التصوير الطبي",
             "bodyMd": "تعتمد الأشعة السينية و **CT** على التوهين الإشعاعي، بينما يعتمد **MRI** على الرنين النووي المغناطيسي دون أشعة مؤينة، وتعتمد الموجات فوق الصوتية على الصدى الصوتي.",
-            "objectives": ["المقارنة بين مبادئ X-Ray و CT و MRI و Ultrasound."],
-            "keyTermIds": ["term-attenuation", "term-hounsfield-unit", "term-gradient-coil"],
-            "deviceIds": ["xray", "ct", "mri"],
-            "deckIds": [],
+            "objectives": [
+              "المقارنة بين مبادئ X-Ray و CT و MRI و Ultrasound."
+            ],
+            "keyTermIds": [
+              "term-attenuation",
+              "term-hounsfield-unit",
+              "term-gradient-coil"
+            ],
+            "deviceIds": [
+              "xray",
+              "ct",
+              "mri"
+            ],
+            "deckIds": [
+              "deck-course-imaging"
+            ],
             "questionSetIds": []
           }
         ]
@@ -241,8 +410,15 @@
     "id": "course-embedded",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Course Outline", "license": "OWN" }],
-    "tags": ["embedded"],
+    "sources": [
+      {
+        "title": "Nabda Course Outline",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "embedded"
+    ],
     "titleAr": "الأنظمة المدمجة الطبية",
     "titleEn": "Embedded Systems",
     "chapters": [
@@ -254,10 +430,19 @@
             "id": "les-emb-intro",
             "titleAr": "قراءة الحساسات عبر ADC والمقاطعات الزمنية",
             "bodyMd": "تعتمد النماذج الأولية الطبية على متحكمات مثل **Arduino** و **ESP32** لقراءة الإشارات التناظرية بمعدل عينات ثابت عبر المؤقتات الزمنية (Hardware Timers).",
-            "objectives": ["فهم دور المؤقتات الزمنية و ADC في الأنظمة المدمجة الطبية."],
-            "keyTermIds": ["term-sampling-rate", "term-adc-resolution"],
-            "deviceIds": ["patient-monitor"],
-            "deckIds": [],
+            "objectives": [
+              "فهم دور المؤقتات الزمنية و ADC في الأنظمة المدمجة الطبية."
+            ],
+            "keyTermIds": [
+              "term-sampling-rate",
+              "term-adc-resolution"
+            ],
+            "deviceIds": [
+              "patient-monitor"
+            ],
+            "deckIds": [
+              "deck-course-embedded"
+            ],
             "questionSetIds": []
           }
         ]
@@ -268,8 +453,15 @@
     "id": "course-sensors",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Course Outline", "license": "OWN" }],
-    "tags": ["sensors"],
+    "sources": [
+      {
+        "title": "Nabda Course Outline",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "sensors"
+    ],
     "titleAr": "الحساسات الطبية الحيوية",
     "titleEn": "Biomedical Sensors",
     "chapters": [
@@ -281,10 +473,21 @@
             "id": "les-sens-intro",
             "titleAr": "الحساسات البصرية والضغطية والكهرضغطية",
             "bodyMd": "تحوّل الحساسات الحيوية الظواهر الفيزيائية (الضغط، التدفق، الامتصاص الضوئي، الجهد الأيوني) إلى إشارات كهربائية قابلة للمعالجة.",
-            "objectives": ["التمييز بين أنواع المحولات المستخدمة في الأجهزة الطبية."],
-            "keyTermIds": ["term-transducer", "term-photodiode", "term-piezoelectric"],
-            "deviceIds": ["patient-monitor", "ultrasound-therapy"],
-            "deckIds": [],
+            "objectives": [
+              "التمييز بين أنواع المحولات المستخدمة في الأجهزة الطبية."
+            ],
+            "keyTermIds": [
+              "term-transducer",
+              "term-photodiode",
+              "term-piezoelectric"
+            ],
+            "deviceIds": [
+              "patient-monitor",
+              "ultrasound-therapy"
+            ],
+            "deckIds": [
+              "deck-course-sensors"
+            ],
             "questionSetIds": []
           }
         ]
