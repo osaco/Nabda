@@ -14,12 +14,12 @@ import {
 const CONTENT_ROOT = path.resolve(process.cwd(), 'content');
 
 const DIRECTORY_SCHEMAS: Record<string, z.ZodTypeAny> = {
-  courses: CourseSchema,
-  devices: DeviceSchema,
-  decks: DeckSchema,
+  courses: z.union([CourseSchema, z.array(CourseSchema)]),
+  devices: z.union([DeviceSchema, z.array(DeviceSchema)]),
+  decks: z.union([DeckSchema, z.array(DeckSchema)]),
   questions: z.union([QuestionSchema, z.array(QuestionSchema)]),
   terms: z.union([TermSchema, z.array(TermSchema)]),
-  scenarios: ScenarioSchema,
+  scenarios: z.union([ScenarioSchema, z.array(ScenarioSchema)]),
 };
 
 function validateJsonFile(filePath: string, schema: z.ZodTypeAny): string | null {
@@ -51,7 +51,6 @@ function main(): void {
   const errors: string[] = [];
   let checkedCount = 0;
 
-  // 1. Validate ATTRIBUTIONS.json (mandatory)
   const attrPath = path.join(CONTENT_ROOT, 'ATTRIBUTIONS.json');
   if (!fs.existsSync(attrPath)) {
     errors.push('Missing required file: content/ATTRIBUTIONS.json');
@@ -61,7 +60,6 @@ function main(): void {
     if (err) errors.push(err);
   }
 
-  // 2. Validate all JSON files in content subdirectories
   for (const [dirName, schema] of Object.entries(DIRECTORY_SCHEMAS)) {
     const dirPath = path.join(CONTENT_ROOT, dirName);
     if (!fs.existsSync(dirPath)) continue;

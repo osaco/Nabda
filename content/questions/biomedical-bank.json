@@ -1,0 +1,230 @@
+[
+  {
+    "id": "q-pm-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["patient-monitor", "ecg"],
+    "type": "mcq",
+    "stem": "ما الوظيفة الأساسية لدائرة الساق اليمنى المُقادة (DRL) في شاشة مراقبة المريض؟",
+    "options": [
+      {
+        "text": "خفض تداخل إشارة الطور المشترك (50/60 Hz) وتحسين سلامة المريض",
+        "rationale": "صحيح: تعيد دائرة DRL إشارة الطور المشترك معكوسةً عبر مقاومة حد تيار فتكبت طنين الشبكة وتقلل خطر التيار العالي."
+      },
+      {
+        "text": "تغذية مجس SpO2 بالتيار المستمر",
+        "rationale": "خطأ: مجس SpO2 يعمل بدائرة بصرية مستقلة معزولة ولا علاقة له بدائرة DRL."
+      },
+      {
+        "text": "تضخيم إشارة ضغط الكفة في وحدة NIBP",
+        "rationale": "خطأ: وحدة NIBP تستخدم حساس ضغط بيزومقاوم مستقل عن دائرة تخطيط القلب."
+      },
+      {
+        "text": "شحن البطارية الداخلية للجهاز",
+        "rationale": "خطأ: شحن البطارية من مسؤولية وحدة التغذية الطبية (Medical PSU)."
+      }
+    ],
+    "answer": 0,
+    "explanation": "دائرة الساق اليمنى المقادة (Driven Right Leg) هي تغذية راجعة سالبة للطور المشترك تخفض جهد 50/60 Hz على جسم المريض بدلاً من توصيله مباشرة بالأرض.",
+    "topicTags": ["patient-monitor", "ecg", "electronics"]
+  },
+  {
+    "id": "q-pm-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["patient-monitor", "spo2"],
+    "type": "mcq",
+    "stem": "أي طولين موجيين يُستخدمان عادةً في مقياس التأكسج النبضي (SpO2)؟",
+    "options": [
+      {
+        "text": "الأحمر (660 nm) وتحت الأحمر (940 nm)",
+        "rationale": "صحيح: يمتص الهيموغلوبين غير المؤكسج الضوء الأحمر أكثر، بينما يمتص المؤكسج تحت الأحمر أكثر."
+      },
+      {
+        "text": "الأزرق (450 nm) والأخضر (530 nm)",
+        "rationale": "خطأ: الضوء الأخضر يُستخدم في بعض ساعات المعصم لقياس النبض فقط وليس القياس السريري المعياري لـ SpO2."
+      },
+      {
+        "text": "فوق البنفسجي (280 nm) والأشعة السينية",
+        "rationale": "خطأ: هذه الأطوال الموجية مؤينة أو ضارة ولا تُستخدم في مجسات SpO2."
+      },
+      {
+        "text": "موجات راديوية بتردد 500 kHz",
+        "rationale": "خطأ: التردد الراديوي يُستخدم في الكي الجراحي ESU وليس في القياس البصري لـ SpO2."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يعتمد مقياس SpO2 على نسبة امتصاص الضوء الأحمر (660 nm) وتحت الأحمر (940 nm) عبر الإصبع لحساب نسبة تشبع الأكسجين.",
+    "topicTags": ["patient-monitor", "spo2", "optics"]
+  },
+  {
+    "id": "q-pm-3",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["patient-monitor", "ecg"],
+    "type": "numeric",
+    "stem": "إذا كانت المسافة بين قمتي R متتاليتين على تخطيط قلب بسرعة 25 mm/s تساوي 4 مربعات كبيرة، فكم يبلغ معدل ضربات القلب (bpm)؟",
+    "answer": 75,
+    "tolerance": 1,
+    "unit": "bpm",
+    "explanation": "عند سرعة 25 mm/s يكون معدل ضربات القلب = 300 ÷ عدد المربعات الكبيرة = 300 ÷ 4 = 75 نبضة في الدقيقة.",
+    "topicTags": ["patient-monitor", "ecg", "calculations"]
+  },
+  {
+    "id": "q-pm-4",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["patient-monitor", "nibp"],
+    "type": "tf",
+    "stem": "اختيار كفة ضغط (NIBP Cuff) أصغر من المقاس المناسب لذراع المريض يؤدي عادةً إلى قراءة ضغط دم أعلى من القيمة الحقيقية.",
+    "answer": true,
+    "explanation": "صحيح: الكفة الضيقة تحتاج ضغطاً أعلى لإغلاق الشريان العضدي مما يسبب ارتفاعاً كاذباً في قراءة الضغط.",
+    "topicTags": ["patient-monitor", "nibp"]
+  },
+  {
+    "id": "q-esu-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["esu", "or"],
+    "type": "mcq",
+    "stem": "لماذا يستخدم جهاز الكي الجراحي (ESU) تياراً بتردد راديوي (> 300 kHz) بدلاً من تردد الشبكة (50 Hz)؟",
+    "options": [
+      {
+        "text": "لتجنب التحفيز العصبي والعضلي والرجفان القلبي مع توليد حرارة موضعية",
+        "rationale": "صحيح: عند الترددات فوق 100 kHz لا تستجيب الأغشية الخلوية العصبية والعضلية بالاستقطاب، فيبقى الأثر الحراري فقط."
+      },
+      {
+        "text": "لزيادة الصدمة العضلية أثناء الجراحة",
+        "rationale": "خطأ: التحفيز العضلي أثناء الجراحة خطر جداً ويجب تجنبه تماماً."
+      },
+      {
+        "text": "لتقليل سعر سلك القلم الجراحي فقط",
+        "rationale": "خطأ: السبب فسيولوجي وفيزيائي متعلق باستجابة الخلايا القابلة للاستثارة."
+      },
+      {
+        "text": "لأن الترددات العالية لا تسخّن الأنسجة",
+        "rationale": "خطأ: الترددات الراديوية تسخّن الأنسجة بفعالية عبر تسخين جول P = I²R."
+      }
+    ],
+    "answer": 0,
+    "explanation": "التيار عالي التردد (> 300 kHz) يعكس اتجاهه بسرعة تفوق قدرة الأيونات على إحداث جهد فعل عصبي أو عضلي، مما يسمح بالقطع والتخثير بأمان.",
+    "topicTags": ["esu", "safety", "or"]
+  },
+  {
+    "id": "q-esu-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["esu", "safety"],
+    "type": "numeric",
+    "stem": "إذا مر تيار كي جراحي مقداره 0.5 A عبر طرف قطب مساحته 0.05 cm²، فما كثافة التيار J بوحدة A/cm²؟",
+    "answer": 10,
+    "tolerance": 0.2,
+    "unit": "A/cm²",
+    "explanation": "كثافة التيار J = I / A = 0.5 / 0.05 = 10 A/cm². وكلما صغرت مساحة التلامس ارتفعت كثافة التيار والحرارة المتولدة.",
+    "topicTags": ["esu", "calculations"]
+  },
+  {
+    "id": "q-esu-3",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["esu", "or"],
+    "type": "tf",
+    "stem": "يحتاج وضع الكي ثنائي القطب (Bipolar) إلى تركيب لوح عودة (Return Electrode) على فخذ المريض.",
+    "answer": false,
+    "explanation": "خطأ: في الوضع ثنائي القطب يمر التيار بين طرفي الملقط الجراحي فقط ولا يعبر جسم المريض، لذا لا يُستخدم لوح عودة.",
+    "topicTags": ["esu", "or"]
+  },
+  {
+    "id": "q-safety-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["safety", "patient-monitor"],
+    "type": "mcq",
+    "stem": "أي تصنيف للأجزاء التطبيقية (Applied Parts) يوفر أعلى مستوى عزل لحماية المريض عند الاتصال المباشر بالقلب (الوقاية من Microshock)؟",
+    "options": [
+      {
+        "text": "Type CF (Cardiac Floating)",
+        "rationale": "صحيح: أجزاء Type CF معزولة عائماً بأشد حدود مسموحة لتيار التسرب للاستخدام القلبي المباشر."
+      },
+      {
+        "text": "Type B (Body)",
+        "rationale": "خطأ: Type B غير مخصص للاتصال المباشر بالقلب وقد يكون مرجعياً للأرض."
+      },
+      {
+        "text": "Type BF (Body Floating)",
+        "rationale": "خطأ: Type BF معزول للجسم لكنه غير مخصص للاتصال القلبي المباشر مثل CF."
+      },
+      {
+        "text": "Class I بدون عزل",
+        "rationale": "خطأ: Class I يصف حماية مصدر التغذية بالتأريض الوقائي وليس تصنيف الجزء التطبيقي القلبي."
+      }
+    ],
+    "answer": 0,
+    "explanation": "الأجزاء التطبيقية من النوع CF (Cardiac Floating) توفر أعلى عزل وأدنى حد مسموح لتيار التسرب لحماية القلب من الصدمة المجهرية.",
+    "topicTags": ["safety", "patient-monitor"]
+  },
+  {
+    "id": "q-dsp-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["dsp", "electronics"],
+    "type": "numeric",
+    "stem": "احسب تردد القطع fc لمرشح RC بتمرير منخفض مقاومته 10 kΩ ومكثفه 1 µF (بوحدة Hz، لأقرب رقم عشري).",
+    "answer": 15.9,
+    "tolerance": 0.3,
+    "unit": "Hz",
+    "explanation": "fc = 1 / (2 × π × R × C) = 1 / (2 × 3.1416 × 10000 × 1e-6) ≈ 15.92 Hz.",
+    "topicTags": ["dsp", "electronics", "calculations"]
+  },
+  {
+    "id": "q-hotspot-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["patient-monitor", "ecg"],
+    "type": "hotspot",
+    "stem": "في المخطط الكتلي لشاشة مراقبة المريض، اضغط على المرحلة المسؤولة عن حماية الجهاز من صدمة إزالة الرجفان ومنع الصدمة المجهرية:",
+    "options": [
+      { "text": "المجسات والأقطاب", "rationale": "تلتقط الإشارة من المريض لكنها لا توفر العزل الجلفاني الداخلي." },
+      { "text": "الحماية والعزل الجلفاني", "rationale": "صحيح: هذه المرحلة تحمي الدوائر من جهد إزالة الرجفان وتعزل المريض جلفانياً." },
+      { "text": "التكييف التناظري (AFE)", "rationale": "تضخّم الإشارة وترشّحها بعد مرحلة الحماية." },
+      { "text": "الشاشة والإنذارات", "rationale": "تعرض النتائج الرقمية والموجات بعد المعالجة." }
+    ],
+    "answer": "الحماية والعزل الجلفاني",
+    "explanation": "مرحلة الحماية والعزل تقع مباشرة بعد مدخل الأقطاب لحماية الدوائر الأمامية من نبضات إزالة الرجفان وحماية المريض من تيار التسرب.",
+    "topicTags": ["patient-monitor", "safety"]
+  },
+  {
+    "id": "q-oral-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["esu", "safety"],
+    "type": "oral",
+    "stem": "اشرح شفهياً (كما في مقابلة فنية أو امتحان عملي): كيف تمنع دائرة مراقبة قطب العودة (REM) في جهاز ESU حدوث حروق عند موضع اللوح المتعادل؟",
+    "answer": "تستخدم لوحاً مقسوماً إلى نصفين وتمرر تيار فحص ضعيفاً غير مؤذٍ لقياس ممانعة التلامس بين النصفين عبر جلد المريض؛ إذا انفصل جزء من اللوح ترتفع الممانعة عن العتبة المسموحة فيطلق الجهاز إنذاراً ويوقف خرج التردد الراديوي فوراً قبل ارتفاع كثافة التيار J = I/A.",
+    "explanation": "اللوح المقسوم (Split Pad) يسمح بقياس جودة الالتصاق الفعلي بالجلد وليس فقط استمرارية السلك.",
+    "topicTags": ["esu", "safety"]
+  },
+  {
+    "id": "q-oral-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
+    "tags": ["patient-monitor", "troubleshooting"],
+    "type": "oral",
+    "stem": "اشرح شفهياً: ما الخطوات المنهجية الأولى لتتبع عطل غياب قراءة SpO2 على شاشة مراقبة تعمل بشكل طبيعي؟",
+    "answer": "1) فحص المجس الخارجي والتأكد من إضاءة الـ LED الأحمر وتجربته على إصبع سليم. 2) استبدال كابل التمديد لاختبار انقطاع الأسلاك. 3) فحص دبابيس الموصل. 4) التحقق من إعدادات الشاشة (تفعيل قناة SpO2). 5) أخيراً الاشتباه بوحدة SpO2 الداخلية.",
+    "explanation": "تبدأ الصيانة المنهجية دائماً من الأجزاء الخارجية الأكثر عرضة للتلف (المجس والكابل) قبل فتح الجهاز.",
+    "topicTags": ["patient-monitor", "troubleshooting"]
+  }
+]
