@@ -27,10 +27,10 @@
 - [x] **3.4 Troubleshooting Challenges (5 scenarios)**
 
 ## Phase 4 — 3D Explorer + Circuit Simulator (lite) + Projects
-- [x] **4.1 3D Explorer (lazy three.js)** مع بديل 2D SVG تلقائي في وضع التوفير أو غياب WebGL وتفكيك تفاعلي لمراقب المريض وجهاز الكي ESU.
-- [x] **4.2 Circuit Simulator (lite)**: دوائر بارامترية (RC LPF, RC HPF, 50 Hz Notch, Op-Amp) مع منزلقات ومخطط Bode وموجات دخل/خرج.
-- [x] **4.3 Arduino/ESP32 Projects**: 3 مشاريع طلابية عملية بمخططات توصيل SVG وقائمة قطع BOM وكود مصدري جاهز للنسخ.
+- [x] **4.1 3D Explorer (lazy three.js + 2D SVG fallback)**
+- [x] **4.2 Circuit Simulator (lite)**
+- [x] **4.3 Arduino/ESP32 Projects**
 
-## Phase 5 — Optional Growth
-- [ ] **5.1 Capacitor APK Build (Free CI)** للمشاركة بين الهواتف بدون إنترنت.
-- [ ] **5.2 Optional Sync / Community Packs / `.apkg` Import**.
+## Phase 5 — Deployment & Android APK Packaging
+- [x] **5.1 Capacitor APK Build (Free GitHub Actions CI)**: ملف `capacitor.config.ts` وسير عمل `.github/workflows/build-apk.yml` لتوليد ملف APK مجاني للمشاركة بين الهواتف بدون إنترنت.
+- [x] **5.2 Automated GitHub Pages Deploy & Cloudflare Guide**: سير عمل `.github/workflows/deploy-pages.yml` ودليل `docs/DEPLOY.md`.

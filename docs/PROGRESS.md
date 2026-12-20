@@ -1,13 +1,16 @@
 # التقدم الحالي — مشروع «نبضة» (Nabda)
 
-- **المرحلة الحالية**: Phase 4 — 3D Explorer + Circuit Simulator + Arduino/ESP32 Projects (**مكتملة** ✅)
-- **آخر مهمة مكتملة**: 4.3 Arduino/ESP32 Projects + Tests & Production Verification
-- **المهمة التالية (NEXT)**: Phase 5 — Optional Growth (Capacitor APK Build CI / Optional Community Packs)
+- **المرحلة الحالية**: Phase 5 — Deployment & Android APK Packaging (**جميع المراحل 0–5 مكتملة** ✅)
+- **آخر مهمة مكتملة**: 5.1 & 5.2 Capacitor Android APK CI + GitHub Pages Deploy + `docs/DEPLOY.md`
+- **الخطوة التالية**: نشر التطبيق على Cloudflare Pages أو GitHub Pages، وتشغيل Workflow بناء الـ APK، وبدء مراجعة المحتوى (`reviewStatus: "ai-draft"` -> `"reviewed"`) من أساتذة/طلبة الهندسة الطبية.
 
-## ما أُنجز في المرحلة الرابعة
-1. **العارض ثلاثي الأبعاد (`Explorer3DPage`)**: تحميل كسول لمكتبة `three.js` مع بديل **2D SVG** تفاعلي تلقائي في وضع التوفير أو عند غياب WebGL، ونماذج إجرائية (Procedural) لجهازي مراقب المريض وESU مع وضع التفكيك (Exploded View) وتدوير النموذج وشرح الأجزاء الداخلية.
-2. **محاكي الدوائر الخفيف (`CircuitsPage`)**: 4 دوائر حيوية تفاعلية (RC LPF، RC HPF، 50 Hz Notch، Non-Inverting Op-Amp) مع مخطط SVG ومخطط الاستجابة الترددية (Bode) ورسم موجات الدخل والخرج.
-3. **مشاريع Arduino وESP32 (`ProjectsPage`)**: 3 مشاريع طلابية عملية (مستشعر نبض PPG، مقياس حرارة NTC مع إنذار، مضخة حقن تعليمية بمحرك خطوي) مع قائمة قطع BOM ومخطط توصيل SVG وكود مصدري قابل للنسخ.
+## ملخص المراحل المكتملة (0–5)
+- **Phase 0**: البنية التحتية، خط Tajawal ذاتي الاستضافة، الهوية الطبية الداكنة (OLED)، RTL، وضع التوفير، Dexie DB، Zod، Workbox PWA.
+- **Phase 1**: البطاقات التعليمية (SRS + إخفاء الصور + CSV)، قاموس المصطلحات (70 مصطلحاً + نطق + اختبار يومي)، حزم `.nabda`، مركز التنزيلات، الرئيسية.
+- **Phase 2**: مكتبة الأجهزة (7 أقسام، مراقب المريض وESU كاملان بـ 10 تبويبات ومخطط SVG + 12 جهازاً مخططاً)، بنك الأسئلة (5 أنماط + امتحان تجريبي + ربط SRS)، 10 مساقات جامعية مع KaTeX كسول.
+- **Phase 3**: المختبر الافتراضي (محاكي مراقب المريض + محاكي ESU مع محلل الكي وإنذار REM)، 10 حاسبات هندسية بخطوات عربية ورسوم SVG، ومحرك تتبع الأعطال (5 سيناريوهات).
+- **Phase 4**: العارض ثلاثي الأبعاد (`lazy three.js` مع بديل 2D SVG تلقائي في وضع التوفير)، محاكي الدوائر الحيوية مع Bode، و3 مشاريع Arduino/ESP32.
+- **Phase 5**: إعداد Capacitor + سير عمل مجاني لبناء Android APK + سير عمل نشر GitHub Pages + دليل `docs/DEPLOY.md`.
 
 ## أوامر التشغيل والاختبار
 ```bash
