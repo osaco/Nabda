@@ -1,0 +1,133 @@
+{
+  "id": "deck-biomed-core",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "sources": [
+    {
+      "title": "Nabda Biomedical Core Deck Draft",
+      "license": "OWN"
+    }
+  ],
+  "tags": ["biomedical", "core", "safety", "ecg", "esu"],
+  "titleAr": "أساسيات الهندسة الطبية والأجهزة",
+  "titleEn": "Biomedical Engineering Core",
+  "descriptionAr": "بطاقات تأسيسية في السلامة الكهربائية، تخطيط القلب، شاشات المراقبة، والكي الجراحي.",
+  "cards": [
+    {
+      "id": "card-core-1",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["ecg", "basics"],
+      "kind": "basic",
+      "front": "ما هي السرعة القياسية لورق تخطيط القلب الكهربائي (ECG)؟",
+      "back": "25 mm/s (وكل مربع كبير يساوي 0.2 ثانية، والمربع الصغير 0.04 ثانية)."
+    },
+    {
+      "id": "card-core-2",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["ecg", "calc"],
+      "kind": "cloze",
+      "text": "عند سرعة ورق 25 mm/s، يُحسب معدل ضربات القلب بقسمة {{c1::300}} على عدد المربعات الكبيرة بين قمتي R-R."
+    },
+    {
+      "id": "card-core-3",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["safety", "electronics"],
+      "kind": "basic",
+      "front": "ما الفرق الجوهري بين الصدمة الكبرى (Macroshock) والصدمة المجهرية (Microshock)؟",
+      "back": "الصدمة الكبرى تمر عبر الجلد السليم وتحتاج تيارات بالملي أمبير، بينما الصدمة المجهرية تمر مباشرة إلى عضلة القلب (عبر قسطرة أو قطب داخلي) وتكون خطيرة عند عشرات الميكروأمبير."
+    },
+    {
+      "id": "card-core-4",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["esu", "physics"],
+      "kind": "cloze",
+      "text": "في جهاز الكي الجراحي (ESU)، ترتبط خطورة الحروق عند قطب العودة بكثافة التيار المعطاة بالعلاقة {{c1::J = I / A}}؛ فكلما صغرت مساحة التلامس A زادت كثافة التيار."
+    },
+    {
+      "id": "card-core-5",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["esu", "or"],
+      "kind": "basic",
+      "front": "ما الفرق بين موجتي القطع (Cut) والتخثير (Coag) في جهاز ESU؟",
+      "back": "موجة القطع مستمرة (دورة عمل 100%) وبمعامل قمة منخفض، بينما موجة التخثير متقطعة (دورة عمل منخفضة) وبمعامل قمة مرتفع لتوليد حرارة تخثر الأنسجة."
+    },
+    {
+      "id": "card-core-6",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["icu", "spo2"],
+      "kind": "basic",
+      "front": "ما الطولان الموجيان المستخدمان عادةً في مجس قياس تشبع الأكسجين (SpO2)؟",
+      "back": "الضوء الأحمر (حوالي 660 nm) والأشعة تحت الحمراء (حوالي 940 nm) للتمييز بين الهيموغلوبين المؤكسج وغير المؤكسج."
+    },
+    {
+      "id": "card-core-7",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["electronics", "cmrr"],
+      "kind": "cloze",
+      "text": "للتقليل من تداخل شبكة الكهرباء (50 Hz) في دائرة ECG، يجب استخدام مكبر قياس يتمتع بقيمة {{c1::CMRR}} مرتفعة."
+    },
+    {
+      "id": "card-core-8",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["dsp", "filters"],
+      "kind": "basic",
+      "front": "ما وظيفة مرشح التمرير العالي (0.5 Hz) في مسار إشارة ECG؟",
+      "back": "إزالة انجراف خط الأساس (Baseline Wander) الناتج عن التنفس وحركة الأقطاب دون تشويه مركب QRS."
+    },
+    {
+      "id": "card-core-9",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["esu", "or"],
+      "kind": "basic",
+      "front": "لماذا لا يحتاج وضع الكي ثنائي القطب (Bipolar) إلى لوح عودة (Return Electrode)؟",
+      "back": "لأن التيار يمر مباشرة بين طرفي الملقط الجراحي عبر النسيج الممسوك فقط، ولا يعبر جسم المريض."
+    },
+    {
+      "id": "card-core-10",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["maintenance", "troubleshooting"],
+      "kind": "basic",
+      "front": "عند ورود بلاغ «شاشة المراقبة تعمل لكن قراءة SpO2 مختفية»، ما أول خطوة منطقية في الفحص؟",
+      "back": "فحص المجس الخارجي وتوصيلته والكابل (أكثر أسباب الأعطال شيوعاً) قبل الاشتباه بالوحدة الداخلية أو اللوحة الأم."
+    },
+    {
+      "id": "card-core-11",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["electronics", "filters"],
+      "kind": "cloze",
+      "text": "تردد القطع لمرشح RC بسيط يُحسب بالعلاقة {{c1::fc = 1 / (2 * pi * R * C)}}."
+    },
+    {
+      "id": "card-core-12",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
+      "tags": ["dsp", "adc"],
+      "kind": "basic",
+      "front": "ما عدد مستويات التكميم في محوّل تناظري رقمي (ADC) بدقة 12 بت؟",
+      "back": "4096 مستوى (2^12)، وقيمة أقل بت (LSB) تساوي Vref / 4096."
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "description": "نبضة — تعلّم الهندسة الطبية، حتى بدون إنترنت",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:content && tsc -b && vite build",
+    "build": "npm run validate:content && npm run build:packs && tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -14,7 +14,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:content": "tsx scripts/validate-content.ts"
+    "validate:content": "tsx scripts/validate-content.ts",
+    "build:packs": "tsx scripts/build-packs.ts"
   },
   "dependencies": {
     "dexie": "^4.0.11",

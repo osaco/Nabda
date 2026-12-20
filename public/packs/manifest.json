@@ -1,0 +1,20 @@
+{
+  "updatedAt": "2026-12-20T12:58:07.697Z",
+  "packs": [
+    {
+      "id": "biomedical-core-v1",
+      "titleAr": "الحزمة التأسيسية: البطاقات والقاموس الطبي (70 مصطلحاً)",
+      "version": 1,
+      "sizeBytes": 15922,
+      "sha256": "366b54bec08d2caa6030892a76a5c95b5dfd44501f2c180bb8fe946bd410b038",
+      "contents": [
+        "data/decks.json",
+        "data/terms.json"
+      ],
+      "minAppVersion": "0.1.0",
+      "createdAt": "2026-12-20T12:58:07.697Z",
+      "url": "./packs/biomedical-core-v1.nabda",
+      "descriptionAr": "تتضمن 70 مصطلحاً هندسياً طبياً مع أمثلة سياقية ومجموعة بطاقات تأسيسية في الأجهزة والسلامة."
+    }
+  ]
+}
