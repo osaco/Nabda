@@ -3,8 +3,16 @@
     "id": "q-pm-1",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["patient-monitor", "ecg"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "patient-monitor",
+      "ecg"
+    ],
     "type": "mcq",
     "stem": "ما الوظيفة الأساسية لدائرة الساق اليمنى المُقادة (DRL) في شاشة مراقبة المريض؟",
     "options": [
@@ -27,14 +35,26 @@
     ],
     "answer": 0,
     "explanation": "دائرة الساق اليمنى المقادة (Driven Right Leg) هي تغذية راجعة سالبة للطور المشترك تخفض جهد 50/60 Hz على جسم المريض بدلاً من توصيله مباشرة بالأرض.",
-    "topicTags": ["patient-monitor", "ecg", "electronics"]
+    "topicTags": [
+      "patient-monitor",
+      "ecg",
+      "electronics"
+    ]
   },
   {
     "id": "q-pm-2",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["patient-monitor", "spo2"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "patient-monitor",
+      "spo2"
+    ],
     "type": "mcq",
     "stem": "أي طولين موجيين يُستخدمان عادةً في مقياس التأكسج النبضي (SpO2)؟",
     "options": [
@@ -57,40 +77,75 @@
     ],
     "answer": 0,
     "explanation": "يعتمد مقياس SpO2 على نسبة امتصاص الضوء الأحمر (660 nm) وتحت الأحمر (940 nm) عبر الإصبع لحساب نسبة تشبع الأكسجين.",
-    "topicTags": ["patient-monitor", "spo2", "optics"]
+    "topicTags": [
+      "patient-monitor",
+      "spo2",
+      "optics"
+    ]
   },
   {
     "id": "q-pm-3",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["patient-monitor", "ecg"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "patient-monitor",
+      "ecg"
+    ],
     "type": "numeric",
     "stem": "إذا كانت المسافة بين قمتي R متتاليتين على تخطيط قلب بسرعة 25 mm/s تساوي 4 مربعات كبيرة، فكم يبلغ معدل ضربات القلب (bpm)؟",
     "answer": 75,
     "tolerance": 1,
     "unit": "bpm",
     "explanation": "عند سرعة 25 mm/s يكون معدل ضربات القلب = 300 ÷ عدد المربعات الكبيرة = 300 ÷ 4 = 75 نبضة في الدقيقة.",
-    "topicTags": ["patient-monitor", "ecg", "calculations"]
+    "topicTags": [
+      "patient-monitor",
+      "ecg",
+      "calculations"
+    ]
   },
   {
     "id": "q-pm-4",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["patient-monitor", "nibp"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "patient-monitor",
+      "nibp"
+    ],
     "type": "tf",
     "stem": "اختيار كفة ضغط (NIBP Cuff) أصغر من المقاس المناسب لذراع المريض يؤدي عادةً إلى قراءة ضغط دم أعلى من القيمة الحقيقية.",
     "answer": true,
     "explanation": "صحيح: الكفة الضيقة تحتاج ضغطاً أعلى لإغلاق الشريان العضدي مما يسبب ارتفاعاً كاذباً في قراءة الضغط.",
-    "topicTags": ["patient-monitor", "nibp"]
+    "topicTags": [
+      "patient-monitor",
+      "nibp"
+    ]
   },
   {
     "id": "q-esu-1",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["esu", "or"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "esu",
+      "or"
+    ],
     "type": "mcq",
     "stem": "لماذا يستخدم جهاز الكي الجراحي (ESU) تياراً بتردد راديوي (> 300 kHz) بدلاً من تردد الشبكة (50 Hz)؟",
     "options": [
@@ -113,40 +168,74 @@
     ],
     "answer": 0,
     "explanation": "التيار عالي التردد (> 300 kHz) يعكس اتجاهه بسرعة تفوق قدرة الأيونات على إحداث جهد فعل عصبي أو عضلي، مما يسمح بالقطع والتخثير بأمان.",
-    "topicTags": ["esu", "safety", "or"]
+    "topicTags": [
+      "esu",
+      "safety",
+      "or"
+    ]
   },
   {
     "id": "q-esu-2",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["esu", "safety"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "esu",
+      "safety"
+    ],
     "type": "numeric",
     "stem": "إذا مر تيار كي جراحي مقداره 0.5 A عبر طرف قطب مساحته 0.05 cm²، فما كثافة التيار J بوحدة A/cm²؟",
     "answer": 10,
     "tolerance": 0.2,
     "unit": "A/cm²",
     "explanation": "كثافة التيار J = I / A = 0.5 / 0.05 = 10 A/cm². وكلما صغرت مساحة التلامس ارتفعت كثافة التيار والحرارة المتولدة.",
-    "topicTags": ["esu", "calculations"]
+    "topicTags": [
+      "esu",
+      "calculations"
+    ]
   },
   {
     "id": "q-esu-3",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["esu", "or"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "esu",
+      "or"
+    ],
     "type": "tf",
     "stem": "يحتاج وضع الكي ثنائي القطب (Bipolar) إلى تركيب لوح عودة (Return Electrode) على فخذ المريض.",
     "answer": false,
     "explanation": "خطأ: في الوضع ثنائي القطب يمر التيار بين طرفي الملقط الجراحي فقط ولا يعبر جسم المريض، لذا لا يُستخدم لوح عودة.",
-    "topicTags": ["esu", "or"]
+    "topicTags": [
+      "esu",
+      "or"
+    ]
   },
   {
     "id": "q-safety-1",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["safety", "patient-monitor"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "safety",
+      "patient-monitor"
+    ],
     "type": "mcq",
     "stem": "أي تصنيف للأجزاء التطبيقية (Applied Parts) يوفر أعلى مستوى عزل لحماية المريض عند الاتصال المباشر بالقلب (الوقاية من Microshock)؟",
     "options": [
@@ -169,62 +258,921 @@
     ],
     "answer": 0,
     "explanation": "الأجزاء التطبيقية من النوع CF (Cardiac Floating) توفر أعلى عزل وأدنى حد مسموح لتيار التسرب لحماية القلب من الصدمة المجهرية.",
-    "topicTags": ["safety", "patient-monitor"]
+    "topicTags": [
+      "safety",
+      "patient-monitor"
+    ]
   },
   {
     "id": "q-dsp-1",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["dsp", "electronics"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dsp",
+      "electronics"
+    ],
     "type": "numeric",
     "stem": "احسب تردد القطع fc لمرشح RC بتمرير منخفض مقاومته 10 kΩ ومكثفه 1 µF (بوحدة Hz، لأقرب رقم عشري).",
     "answer": 15.9,
     "tolerance": 0.3,
     "unit": "Hz",
     "explanation": "fc = 1 / (2 × π × R × C) = 1 / (2 × 3.1416 × 10000 × 1e-6) ≈ 15.92 Hz.",
-    "topicTags": ["dsp", "electronics", "calculations"]
+    "topicTags": [
+      "dsp",
+      "electronics",
+      "calculations"
+    ]
   },
   {
     "id": "q-hotspot-1",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["patient-monitor", "ecg"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "patient-monitor",
+      "ecg"
+    ],
     "type": "hotspot",
     "stem": "في المخطط الكتلي لشاشة مراقبة المريض، اضغط على المرحلة المسؤولة عن حماية الجهاز من صدمة إزالة الرجفان ومنع الصدمة المجهرية:",
     "options": [
-      { "text": "المجسات والأقطاب", "rationale": "تلتقط الإشارة من المريض لكنها لا توفر العزل الجلفاني الداخلي." },
-      { "text": "الحماية والعزل الجلفاني", "rationale": "صحيح: هذه المرحلة تحمي الدوائر من جهد إزالة الرجفان وتعزل المريض جلفانياً." },
-      { "text": "التكييف التناظري (AFE)", "rationale": "تضخّم الإشارة وترشّحها بعد مرحلة الحماية." },
-      { "text": "الشاشة والإنذارات", "rationale": "تعرض النتائج الرقمية والموجات بعد المعالجة." }
+      {
+        "text": "المجسات والأقطاب",
+        "rationale": "تلتقط الإشارة من المريض لكنها لا توفر العزل الجلفاني الداخلي."
+      },
+      {
+        "text": "الحماية والعزل الجلفاني",
+        "rationale": "صحيح: هذه المرحلة تحمي الدوائر من جهد إزالة الرجفان وتعزل المريض جلفانياً."
+      },
+      {
+        "text": "التكييف التناظري (AFE)",
+        "rationale": "تضخّم الإشارة وترشّحها بعد مرحلة الحماية."
+      },
+      {
+        "text": "الشاشة والإنذارات",
+        "rationale": "تعرض النتائج الرقمية والموجات بعد المعالجة."
+      }
     ],
     "answer": "الحماية والعزل الجلفاني",
     "explanation": "مرحلة الحماية والعزل تقع مباشرة بعد مدخل الأقطاب لحماية الدوائر الأمامية من نبضات إزالة الرجفان وحماية المريض من تيار التسرب.",
-    "topicTags": ["patient-monitor", "safety"]
+    "topicTags": [
+      "patient-monitor",
+      "safety"
+    ]
   },
   {
     "id": "q-oral-1",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["esu", "safety"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "esu",
+      "safety"
+    ],
     "type": "oral",
     "stem": "اشرح شفهياً (كما في مقابلة فنية أو امتحان عملي): كيف تمنع دائرة مراقبة قطب العودة (REM) في جهاز ESU حدوث حروق عند موضع اللوح المتعادل؟",
     "answer": "تستخدم لوحاً مقسوماً إلى نصفين وتمرر تيار فحص ضعيفاً غير مؤذٍ لقياس ممانعة التلامس بين النصفين عبر جلد المريض؛ إذا انفصل جزء من اللوح ترتفع الممانعة عن العتبة المسموحة فيطلق الجهاز إنذاراً ويوقف خرج التردد الراديوي فوراً قبل ارتفاع كثافة التيار J = I/A.",
     "explanation": "اللوح المقسوم (Split Pad) يسمح بقياس جودة الالتصاق الفعلي بالجلد وليس فقط استمرارية السلك.",
-    "topicTags": ["esu", "safety"]
+    "topicTags": [
+      "esu",
+      "safety"
+    ]
   },
   {
     "id": "q-oral-2",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Question Bank Draft", "license": "OWN" }],
-    "tags": ["patient-monitor", "troubleshooting"],
+    "sources": [
+      {
+        "title": "Nabda Question Bank Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "patient-monitor",
+      "troubleshooting"
+    ],
     "type": "oral",
     "stem": "اشرح شفهياً: ما الخطوات المنهجية الأولى لتتبع عطل غياب قراءة SpO2 على شاشة مراقبة تعمل بشكل طبيعي؟",
     "answer": "1) فحص المجس الخارجي والتأكد من إضاءة الـ LED الأحمر وتجربته على إصبع سليم. 2) استبدال كابل التمديد لاختبار انقطاع الأسلاك. 3) فحص دبابيس الموصل. 4) التحقق من إعدادات الشاشة (تفعيل قناة SpO2). 5) أخيراً الاشتباه بوحدة SpO2 الداخلية.",
     "explanation": "تبدأ الصيانة المنهجية دائماً من الأجزاء الخارجية الأكثر عرضة للتلف (المجس والكابل) قبل فتح الجهاز.",
-    "topicTags": ["patient-monitor", "troubleshooting"]
+    "topicTags": [
+      "patient-monitor",
+      "troubleshooting"
+    ]
+  },
+  {
+    "id": "q-webster-ecg-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "ecg",
+      "biopotentials",
+      "electrodes"
+    ],
+    "type": "mcq",
+    "stem": "لماذا تُفضّل أقطاب الفضة/كلوريد الفضة (Ag/AgCl) في قياس الإشارات الحيوية مثل ECG وEEG؟",
+    "options": [
+      {
+        "text": "لأنها أقطاب شبه غير مستقطبة (Non-polarizable) ذات جهد نصف خلية مستقر وضجيج حركة منخفض",
+        "rationale": "صحيح: طبقة AgCl تسمح بتبادل أيونات الكلوريد بحرية فتقلل جهد الاستقطاب والانجراف."
+      },
+      {
+        "text": "لأنها تمنع مرور أي تيار كهربائي تماماً عبر الجلد",
+        "rationale": "خطأ: الأقطاب المثالية غير المستقطبة تسمح بتدفق التيار دون تغيير كبير في جهدها."
+      },
+      {
+        "text": "لأن مقاومتها الكهربائية تساوي صفراً مطلقاً في كل الترددات",
+        "rationale": "خطأ: تبقى هناك ممانعة تماس بين الجلد والإلكتروليت لكنها أقل وأكثر استقراراً."
+      },
+      {
+        "text": "لأنها لا تحتاج إلى أي هلام موصل (Electrolyte Gel) إطلاقاً",
+        "rationale": "خطأ: تُستخدم عادةً مع جل غني بأيونات Cl⁻ لتحقيق تلامس منخفض الممانعة."
+      }
+    ],
+    "answer": 0,
+    "explanation": "وفق مرجع Webster (Medical Instrumentation)، تقترب أقطاب Ag/AgCl من سلوك القطب غير المستقطب مما يقلل تشويش الحركة (Motion Artifact) ويثبّت خط الأساس.",
+    "topicTags": [
+      "ecg",
+      "sensors",
+      "biopotentials"
+    ]
+  },
+  {
+    "id": "q-webster-ecg-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "ecg",
+      "einthoven"
+    ],
+    "type": "numeric",
+    "stem": "حسب قانون مثلث أينتهوفن (Einthoven's Law: Lead II = Lead I + Lead III)، إذا كانت قمة R في Lead I تساوي 0.4 mV وفي Lead III تساوي 0.8 mV، فكم تساوي في Lead II بوحدة mV؟",
+    "answer": 1.2,
+    "tolerance": 0.05,
+    "unit": "mV",
+    "explanation": "بموجب قانون كيرشوف للجهد في مثلث أينتهوفن: Lead II = Lead I + Lead III = 0.4 + 0.8 = 1.2 mV.",
+    "topicTags": [
+      "ecg",
+      "calculations",
+      "biopotentials"
+    ]
+  },
+  {
+    "id": "q-webster-ecg-3",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "ecg",
+      "filters"
+    ],
+    "type": "mcq",
+    "stem": "ما النطاق الترددي القياسي لتخطيط القلب التشخيصي (Diagnostic ECG) مقارنةً بوضع المراقبة (Monitoring Mode)؟",
+    "options": [
+      {
+        "text": "التشخيصي 0.05–150 Hz، والمراقبة 0.5–40 Hz",
+        "rationale": "صحيح: التردد المنخفض 0.05 Hz ضروري لعدم تشويه قطعة ST في التشخيص، بينما 0.5–40 Hz يقلل التشويش في المراقبة المستمرة."
+      },
+      {
+        "text": "التشخيصي 50–500 Hz، والمراقبة 0–10 Hz",
+        "rationale": "خطأ: هذه النطاقات تحذف مركبات ECG الأساسية وتمرر ضجيج الشبكة."
+      },
+      {
+        "text": "كلاهما يعمل على نطاق 10–1000 Hz",
+        "rationale": "خطأ: الترددات فوق 150 Hz تضيف ضجيجاً عضلياً دون فائدة لتخطيط ECG القياسي."
+      },
+      {
+        "text": "التشخيصي 1–20 Hz فقط",
+        "rationale": "خطأ: قطع الترددات فوق 20 Hz يشوه مركب QRS الحاد."
+      }
+    ],
+    "answer": 0,
+    "explanation": "تؤكد مراجع الأجهزة الطبية (Webster) أن خفض حد القطع السفلي إلى 0.05 Hz في الوضع التشخيصي ضروري للحفاظ على دقة ارتفاع أو انخفاض قطعة ST.",
+    "topicTags": [
+      "ecg",
+      "dsp",
+      "electronics"
+    ]
+  },
+  {
+    "id": "q-webster-amp-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "electronics",
+      "in-amp",
+      "cmrr"
+    ],
+    "type": "numeric",
+    "stem": "مضخم أجهزة (Instrumentation Amplifier) ربحه التفاضلي Ad = 1000 وربحه للإشارة المشتركة Acm = 0.01. احسب قيمة CMRR بوحدة dB:",
+    "answer": 100,
+    "tolerance": 0.5,
+    "unit": "dB",
+    "explanation": "CMRR(dB) = 20 × log10(Ad / Acm) = 20 × log10(1000 / 0.01) = 20 × log10(10^5) = 100 dB.",
+    "topicTags": [
+      "electronics",
+      "calculations"
+    ]
+  },
+  {
+    "id": "q-webster-ibp-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "sensors",
+      "ibp",
+      "wheatstone"
+    ],
+    "type": "mcq",
+    "stem": "ما نوع الدائرة الكهربائية المستخدمة داخل معظم محولات ضغط الدم الغازي (Invasive Blood Pressure Transducers) لتحويل انحناء الغشاء إلى إشارة جهد؟",
+    "options": [
+      {
+        "text": "جسر ويتستون (Wheatstone Bridge) بمقاومات انفعال بيزومقاومة",
+        "rationale": "صحيح: يضاعف الحساسية ويعوّض تأثير تغيّر درجة الحرارة عبر أذرع الجسر المتماثلة."
+      },
+      {
+        "text": "دائرة رنين متوازية LC بتردد 2.4 GHz",
+        "rationale": "خطأ: دوائر الترددات العالية جداً ليست آلية قياس الضغط الشرياني المعيارية."
+      },
+      {
+        "text": "ثنائي باعث للضوء LED مع خلية شمسية",
+        "rationale": "خطأ: هذا مبدأ قياس بصري (مثل SpO2) وليس محول ضغط سائل غازي."
+      },
+      {
+        "text": "محول خافض للجهد بتردد 50 Hz",
+        "rationale": "خطأ: لا يُستخدم المحول الكهربائي لقياس الضغط الهيدروستاتيكي."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يستخدم محول IBP غشاءً مرناً متصلاً بمقاومات انفعال سيليكونية مرتبة في جسر ويتستون (Wheatstone Bridge) للحصول على جهد خرج خطي متناسب مع الضغط.",
+    "topicTags": [
+      "sensors",
+      "patient-monitor"
+    ]
+  },
+  {
+    "id": "q-webster-safety-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      },
+      {
+        "title": "IEC 60601-1 & WHO Medical Devices Technical Principles (Educational Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "safety",
+      "microshock"
+    ],
+    "type": "mcq",
+    "stem": "لماذا يكون خطر الصدمة المجهرية (Microshock) أكبر بكثير من الصدمة الكلية (Macroshock) لدى مريض لديه قسطرة قلبية؟",
+    "options": [
+      {
+        "text": "لأن القسطرة تتجاوز مقاومة الجلد وتوصل التيار مباشرة لعضلة القلب بمساحة صغيرة جداً، فيكفي تيار بحدود ~100 µA لإحداث رجفان بطيني",
+        "rationale": "صحيح: عند تجاوز الجلد تتركز كثافة التيار مباشرة على القلب، لذلك يحدد معيار IEC 60601-1 تيار التسرب لأجزاء CF عند 10 µA في الحالة الطبيعية."
+      },
+      {
+        "text": "لأن الجلد يضخم التيار الكهربائي قبل وصوله للقلب",
+        "rationale": "خطأ: الجلد الجاف يعمل كعازل عالي المقاومة (عشرات الكيلو أوم) يحمي الجسم."
+      },
+      {
+        "text": "لأن الصدمة المجهرية تحدث فقط مع التيار المستمر DC",
+        "rationale": "خطأ: تيار الشبكة المتردد 50/60 Hz هو الأخطر في إحداث الرجفان البطيني."
+      },
+      {
+        "text": "لأن القسطرة ترفع مقاومة الدم إلى عدة ميجا أوم",
+        "rationale": "خطأ: الدم والمحاليل الملحية موصلات جيدة للكهرباء."
+      }
+    ],
+    "answer": 0,
+    "explanation": "وفق مرجع Webster ومعيار IEC 60601-1، يمتلك الجلد مقاومة عالية تحمي من الصدمة الكلية، بينما وجود مسار موصل مباشر إلى القلب يجعل تيارات دقيقة جداً كافية لإحداث رجفان بطيني.",
+    "topicTags": [
+      "safety"
+    ]
+  },
+  {
+    "id": "q-webster-safety-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "IEC 60601-1 & WHO Medical Devices Technical Principles (Educational Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "safety",
+      "iec60601"
+    ],
+    "type": "tf",
+    "stem": "الأجهزة الطبية المصنفة Class II (ذات العزل المزدوج أو المقوّى) تعتمد على سلك التأريض الوقائي (Protective Earth) كوسيلة حماية أساسية ضد الصدمة الكهربائية.",
+    "answer": false,
+    "explanation": "خطأ: أجهزة Class II تعتمد على العزل المزدوج أو المقوّى (Double/Reinforced Insulation) ولا تعتمد على سلك التأريض الوقائي، بعكس أجهزة Class I.",
+    "topicTags": [
+      "safety"
+    ]
+  },
+  {
+    "id": "q-khandpur-vent-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (Textbook Reference)",
+        "license": "OWN"
+      },
+      {
+        "title": "IEC 60601-1 & WHO Medical Devices Technical Principles (Educational Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "ventilator",
+      "icu"
+    ],
+    "type": "mcq",
+    "stem": "ما الهدف الفسيولوجي الرئيسي من تطبيق ضغط نهاية الزفير الموجب (PEEP) في جهاز التنفس الصناعي؟",
+    "options": [
+      {
+        "text": "إبقاء الحويصلات الرئوية مفتوحة في نهاية الزفير لمنع انخماصها وتحسين تبادل الأكسجين",
+        "rationale": "صحيح: يحافظ PEEP على حجم متبقٍ وظيفي (FRC) ويمنع انهيار الحويصلات (Atelectasis)."
+      },
+      {
+        "text": "إيقاف عملية الشهيق بشكل كامل",
+        "rationale": "خطأ: PEEP يعمل في نهاية طور الزفير ولا يمنع الشهيق."
+      },
+      {
+        "text": "تبريد هواء الشهيق قبل دخوله للرئتين",
+        "rationale": "خطأ: هواء الشهيق يُدفّأ ويُرطّب في المرطب وليس العكس."
+      },
+      {
+        "text": "تقليل نسبة الأكسجين FiO2 إلى صفر",
+        "rationale": "خطأ: PEEP ضغط ميكانيكي مستقل عن نسبة الأكسجين FiO2."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يحافظ ضغط PEEP على ضغط موجب فوق الضغط الجوي داخل مجرى الهواء بنهاية الزفير لمنع انخماص الحويصلات وتحسين الأكسجة.",
+    "topicTags": [
+      "ventilator",
+      "icu"
+    ]
+  },
+  {
+    "id": "q-khandpur-vent-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "ventilator",
+      "icu"
+    ],
+    "type": "tf",
+    "stem": "في نمط التهوية المتحكم بالحجم (VCV)، يبقى الحجم المدي (Tidal Volume) ثابتاً بينما يتغيّر ضغط مجرى الهواء تبعاً لمطاوعة الرئة ومقاومة المجاري التنفسية.",
+    "answer": true,
+    "explanation": "صحيح: في نمط VCV المتغير المستقل هو الحجم (Volume)، وإذا انخفضت مطاوعة الرئة أو حدث انسداد في الأنبوب يرتفع الضغط الذروي (PIP).",
+    "topicTags": [
+      "ventilator",
+      "icu"
+    ]
+  },
+  {
+    "id": "q-khandpur-defib-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (Textbook Reference)",
+        "license": "OWN"
+      },
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "defibrillator",
+      "calculations"
+    ],
+    "type": "numeric",
+    "stem": "جهاز صدمة كهربائية يحتوي على مكثف سعته 40 µF شُحن إلى جهد 3000 V. احسب الطاقة المخزّنة في المكثف بوحدة الجول (J):",
+    "answer": 180,
+    "tolerance": 2,
+    "unit": "J",
+    "explanation": "E = 0.5 × C × V² = 0.5 × (40 × 10⁻⁶) × (3000)² = 0.5 × 40×10⁻⁶ × 9×10⁶ = 180 J.",
+    "topicTags": [
+      "defibrillator",
+      "calculations"
+    ]
+  },
+  {
+    "id": "q-khandpur-defib-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "defibrillator",
+      "cardiology"
+    ],
+    "type": "mcq",
+    "stem": "في وضع تقويم النظم المتزامن (Synchronized Cardioversion)، مع أي موجة من تخطيط القلب يتزامن إطلاق الصدمة الكهربائية؟",
+    "options": [
+      {
+        "text": "قمة موجة R (مركب QRS)",
+        "rationale": "صحيح: التزامن مع موجة R يتجنب الفترة الحرجة (Vulnerable Period) على موجة T التي قد تحفز رجفاناً بطينياً."
+      },
+      {
+        "text": "ذروة موجة T",
+        "rationale": "خطأ: إطلاق الصدمة على موجة T خطر جداً وقد يسبب رجفاناً بطينياً (R-on-T)."
+      },
+      {
+        "text": "موجة P فقط",
+        "rationale": "خطأ: موجة P صغيرة السعة ولا تمثل إزالة استقطاب البطينين."
+      },
+      {
+        "text": "لا يوجد تزامن مع أي موجة",
+        "rationale": "خطأ: عدم التزامن يُستخدم فقط في الرجفان البطيني (Defibrillation) حيث لا توجد موجات R منتظمة."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يتزامن الجهاز مع قمة موجة R لتفادي تفريغ الصدمة أثناء إعادة استقطاب البطينين (موجة T) في حالات التسارع الأذيني أو البطيني المنتظم.",
+    "topicTags": [
+      "defibrillator",
+      "cardiology"
+    ]
+  },
+  {
+    "id": "q-khandpur-dialysis-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dialysis",
+      "safety"
+    ],
+    "type": "mcq",
+    "stem": "ما المبدأ الهندسي الشائع في كاشف فقاعات الهواء (Air Bubble Detector) على الخط الوريدي في جهاز الغسيل الكلوي؟",
+    "options": [
+      {
+        "text": "حساس موجات فوق صوتية (Ultrasonic) يرصد هبوط انتقال الموجة الصوتية عند مرور الهواء بدلاً من الدم",
+        "rationale": "صحيح: الممانعة الصوتية للهواء مختلفة جداً عن الدم فيتوقف انتقال الموجة ويغلق المشبك الوريدي فوراً."
+      },
+      {
+        "text": "قياس درجة حرارة الدم فقط",
+        "rationale": "خطأ: الحرارة لا تكشف فقاعات الهواء الدقيقة."
+      },
+      {
+        "text": "قياس وزن كيس المحلول",
+        "rationale": "خطأ: الوزن يُستخدم لمراقبة سحب السوائل (UF) وليس فقاعات الهواء."
+      },
+      {
+        "text": "مقياس ضغط جوي خارجي",
+        "rationale": "خطأ: الضغط الجوي لا يكشف وجود هواء داخل الأنبوب الوريدي."
+      }
+    ],
+    "answer": 0,
+    "explanation": "تستخدم أجهزة الغسيل الكلوي كاشفاً فوق صوتي (Ultrasonic Air Detector) يغلق المشبك الوريدي ويوقف مضخة الدم فوراً لمنع الانصمام الهوائي (Air Embolism).",
+    "topicTags": [
+      "dialysis",
+      "safety"
+    ]
+  },
+  {
+    "id": "q-bushberg-xray-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "xray"
+    ],
+    "type": "mcq",
+    "stem": "في أنبوب الأشعة السينية (X-Ray Tube)، ما أثر زيادة جهد الأنبوب (kVp) بشكل رئيسي؟",
+    "options": [
+      {
+        "text": "زيادة الطاقة القصوى وقدرة اختراق فوتونات الأشعة السينية (Beam Quality)",
+        "rationale": "صحيح: يحدد kVp الطاقة الحركية القصوى للإلكترونات وبالتالي جودة واختراق الحزمة."
+      },
+      {
+        "text": "تغيير عدد الفوتونات فقط دون أي تغيير في طاقتها القصوى",
+        "rationale": "خطأ: هذا هو تأثير mAs (التيار × الزمن) وليس kVp."
+      },
+      {
+        "text": "إلغاء الحاجة إلى هدف التنغستن داخل الأنبوب",
+        "rationale": "خطأ: هدف التنغستن أساسي لإنتاج أشعة الكبح (Bremsstrahlung)."
+      },
+      {
+        "text": "تحويل الأشعة السينية إلى موجات فوق صوتية",
+        "rationale": "خطأ: الأشعة السينية إشعاع كهرومغناطيسي مؤين."
+      }
+    ],
+    "answer": 0,
+    "explanation": "وفق مرجع Bushberg (The Essential Physics of Medical Imaging)، يتحكم kVp بطاقة الحزمة وقدرة الاختراق (Beam Quality)، بينما يتحكم mAs بكمية الفوتونات (Beam Quantity).",
+    "topicTags": [
+      "radiology",
+      "imaging"
+    ]
+  },
+  {
+    "id": "q-bushberg-ct-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "ct"
+    ],
+    "type": "numeric",
+    "stem": "على مقياس وحدات هاونسفيلد (Hounsfield Units — HU) في التصوير المقطعي CT، ما القيمة المعيارية المخصصة للماء النقي؟",
+    "answer": 0,
+    "tolerance": 0,
+    "unit": "HU",
+    "explanation": "في مقياس هاونسفيلد القياسي: الماء = 0 HU، الهواء = −1000 HU، والعظم الكثيف ≈ +1000 HU.",
+    "topicTags": [
+      "radiology",
+      "imaging"
+    ]
+  },
+  {
+    "id": "q-bushberg-mri-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "mri",
+      "calculations"
+    ],
+    "type": "numeric",
+    "stem": "احسب تردد لارمور (Larmor Frequency) لبروتون الهيدروجين في جهاز رنين مغناطيسي بقوة مجال 1.5 T علماً أن النسبة الجيرومغناطيسية γ/2π ≈ 42.58 MHz/T (بوحدة MHz، لأقرب رقم عشري):",
+    "answer": 63.9,
+    "tolerance": 0.3,
+    "unit": "MHz",
+    "explanation": "f0 = (γ/2π) × B0 = 42.58 × 1.5 = 63.87 MHz ≈ 63.9 MHz.",
+    "topicTags": [
+      "radiology",
+      "imaging",
+      "calculations"
+    ]
+  },
+  {
+    "id": "q-bushberg-mri-2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "mri",
+      "safety"
+    ],
+    "type": "tf",
+    "stem": "يبقى المجال المغناطيسي الرئيسي (B0) في أجهزة MRI فائقة التوصيل فعّالاً دائماً (Always On) حتى عندما لا يكون الجهاز في وضع التصوير.",
+    "answer": true,
+    "explanation": "صحيح: المغناطيس فائق التوصيل يعمل بتيار دائم في الهيليوم السائل ولا يُطفأ إلا في حالات الطوارئ (Quench)، لذا يمنع إدخال أي معادن مغناطيسية حديدية (Ferromagnetic) للغرفة نهائياً.",
+    "topicTags": [
+      "radiology",
+      "safety"
+    ]
+  },
+  {
+    "id": "q-bushberg-us-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "ultrasound"
+    ],
+    "type": "mcq",
+    "stem": "ما الغرض الفيزيائي من وضع الهلام المائي (Coupling Gel) بين مجس الموجات فوق الصوتية (Ultrasound Probe) وجلد المريض؟",
+    "options": [
+      {
+        "text": "طرد الهواء وتقليل فرق الممانعة الصوتية (Acoustic Impedance Mismatch) لمنع انعكاس أكثر من 99% من الموجات عند السطح",
+        "rationale": "صحيح: الممانعة الصوتية للهواء منخفضة جداً مقارنةً بالجلد؛ الهلام يطابق الممانعة ويسمح بعبور الموجات للأنسجة."
+      },
+      {
+        "text": "توليد الأشعة السينية داخل المجس",
+        "rationale": "خطأ: الموجات فوق الصوتية ميكانيكية غير مؤينة ولا تنتج أشعة سينية."
+      },
+      {
+        "text": "تبريد المريض فقط دون أي أثر على جودة الصورة",
+        "rationale": "خطأ: بدون الهلام تكاد الصورة تختفي تماماً بسبب الانعكاس الكلي عند طبقة الهواء."
+      },
+      {
+        "text": "توصيل تيار كهربائي عالٍ من المجس إلى الجلد",
+        "rationale": "خطأ: المجس معزول كهربائياً والهلام مخصص للاقتران الصوتي فقط."
+      }
+    ],
+    "answer": 0,
+    "explanation": "معامل الانعكاس الصوتي بين الهواء والأنسجة الرخوة يقارب 99.9%، لذلك يُستخدم الهلام المائي لإزالة الفجوة الهوائية وتحسين نفاذ الموجات.",
+    "topicTags": [
+      "radiology",
+      "imaging"
+    ]
+  },
+  {
+    "id": "q-rangayyan-dsp-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Rangaraj M. Rangayyan — Biomedical Signal Analysis (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dsp",
+      "nyquist",
+      "calculations"
+    ],
+    "type": "numeric",
+    "stem": "إذا كانت إشارة تخطيط عضلات سطحي (sEMG) تحتوي على ترددات مفيدة حتى 500 Hz، فما الحد الأدنى النظري لمعدل أخذ العينات (Nyquist Rate) لتجنب التداخل الطيفي (Aliasing) بوحدة Hz؟",
+    "answer": 1000,
+    "tolerance": 1,
+    "unit": "Hz",
+    "explanation": "حسب مبرهنة نيكويست-شانون: fs ≥ 2 × fmax = 2 × 500 = 1000 Hz (وعملياً يُستخدم 1500–2000 Hz).",
+    "topicTags": [
+      "dsp",
+      "calculations"
+    ]
+  },
+  {
+    "id": "q-rangayyan-adc-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Rangaraj M. Rangayyan — Biomedical Signal Analysis (Textbook Reference)",
+        "license": "OWN"
+      },
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dsp",
+      "adc",
+      "calculations"
+    ],
+    "type": "numeric",
+    "stem": "محول رقمي تناظري ADC بدقة 10 بت وجهد مرجعي 5 V (5000 mV). كم تبلغ دقة الخطوة الواحدة (LSB) تقريباً بوحدة mV (لأقرب رقم عشري)؟",
+    "answer": 4.9,
+    "tolerance": 0.15,
+    "unit": "mV",
+    "explanation": "عدد المستويات 2¹⁰ = 1024، إذن LSB = 5000 / 1024 ≈ 4.88 mV ≈ 4.9 mV.",
+    "topicTags": [
+      "dsp",
+      "electronics",
+      "calculations"
+    ]
+  },
+  {
+    "id": "q-khandpur-infusion-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "infusion",
+      "calculations"
+    ],
+    "type": "numeric",
+    "stem": "مطلوب تسريب 600 mL من محلول ملحي خلال 4 ساعات باستخدام مضخة حقن (Infusion Pump). كم يجب ضبط معدل التدفق بوحدة mL/h؟",
+    "answer": 150,
+    "tolerance": 1,
+    "unit": "mL/h",
+    "explanation": "معدل التدفق = الحجم الكلي ÷ الزمن بالساعات = 600 ÷ 4 = 150 mL/h.",
+    "topicTags": [
+      "calculations",
+      "icu"
+    ]
+  },
+  {
+    "id": "q-webster-optics-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "optics",
+      "spo2",
+      "laboratory"
+    ],
+    "type": "mcq",
+    "stem": "حسب قانون بير-لامبرت (Beer-Lambert Law: A = ε · c · l)، ما العلاقة بين الامتصاصية الضوئية (Absorbance) وتركيز المادة الماصة (c)؟",
+    "options": [
+      {
+        "text": "علاقة طردية خطية ضمن النطاق المخفف",
+        "rationale": "صحيح: تتناسب الامتصاصية طردياً مع التركيز وطول المسار الضوئي ومعامل الامتصاص المولي."
+      },
+      {
+        "text": "علاقة عكسية تربيعية",
+        "rationale": "خطأ: العلاقة في قانون بير-لامبرت خطية وليست عكسية."
+      },
+      {
+        "text": "لا تتأثر الامتصاصية بطول المسار الضوئي l",
+        "rationale": "خطأ: الامتصاصية تتناسب طردياً مع طول المسار l أيضاً."
+      },
+      {
+        "text": "الامتصاصية تساوي دائماً 1 لكل التراكيز",
+        "rationale": "خطأ: تتغير الامتصاصية تبعاً للتركيز وطول الموجة."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يُعد قانون بير-لامبرت الأساس النظري لأجهزة قياس الأكسجة النبضية (SpO2) ومطياف الامتصاص الضوئي (Spectrophotometer) في المختبرات الطبية.",
+    "topicTags": [
+      "optics",
+      "spo2",
+      "laboratory"
+    ]
+  },
+  {
+    "id": "q-hotspot-vent-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "ventilator",
+      "icu"
+    ],
+    "type": "hotspot",
+    "stem": "في المخطط الكتلي لجهاز التنفس الصناعي، اختر الوحدة المسؤولة عن الحفاظ على ضغط موجب في نهاية الزفير لمنع انخماص الحويصلات:",
+    "options": [
+      {
+        "text": "مداخل الغاز والمنظمات",
+        "rationale": "تخفض ضغط الأسطوانات/الشبكة لكنها لا تتحكم بضغط الزفير."
+      },
+      {
+        "text": "الخلاط والصمامات التناسبية",
+        "rationale": "تمزج الغازات وتتحكم بتدفق الشهيق."
+      },
+      {
+        "text": "صمام الزفير وPEEP",
+        "rationale": "صحيح: صمام الزفير يتحكم بتفريغ الغاز ويبقي ضغط PEEP المضبوط."
+      },
+      {
+        "text": "المرطب الحراري",
+        "rationale": "يرطب ويدفئ غاز الشهيق فقط."
+      }
+    ],
+    "answer": "صمام الزفير وPEEP",
+    "explanation": "صمام الزفير النشط (Active Expiratory / PEEP Valve) يُغلق أثناء الشهيق ويفتح تدريجياً في الزفير حتى يصل الضغط لقيمة PEEP المضبوطة.",
+    "topicTags": [
+      "ventilator",
+      "icu"
+    ]
+  },
+  {
+    "id": "q-oral-defib-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (Textbook Reference)",
+        "license": "OWN"
+      },
+      {
+        "title": "John G. Webster — Medical Instrumentation: Application and Design (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "defibrillator",
+      "troubleshooting"
+    ],
+    "type": "oral",
+    "stem": "اشرح شفهياً: لماذا تتفوق أجهزة إزالة الرجفان ثنائية الطور (Biphasic) على الأجهزة القديمة أحادية الطور (Monophasic)؟",
+    "answer": "الموجة ثنائية الطور تعكس اتجاه التيار في منتصف النبضة عبر جسر H، مما يحقق إزالة رجفان فعالة بطاقة أقل (120–200 J مقابل 360 J)، وتيار ذروي أقل، وبالتالي ضرر أقل لعضلة القلب وحروق جلدية أقل، مع تعويض تلقائي لممانعة صدر المريض.",
+    "explanation": "تستخدم جميع أجهزة الصدمة الحديثة تقريباً موجات ثنائية الطور (Biphasic) لكفاءتها الأعلى وحجم مكثفاتها الأصغر.",
+    "topicTags": [
+      "defibrillator",
+      "cardiology"
+    ]
+  },
+  {
+    "id": "q-oral-mri-safety-1",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (Textbook Reference)",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "mri",
+      "safety"
+    ],
+    "type": "oral",
+    "stem": "اشرح شفهياً (مقابلة هندسة طبية): ما هي أهم 3 مخاطر فيزيائية يجب ضبطها عند صيانة أو العمل قرب جهاز الرنين المغناطيسي MRI؟",
+    "answer": "1) تأثير المقذوف (Projectile Effect) بسبب المجال المغناطيسي الدائم B0 الذي يجذب الأجسام الحديدية بقوة قاتلة. 2) التسخين الترددي (RF Heating / SAR) وحروق الحلقات الموصلة أو الكابلات غير المتوافقة مع MRI. 3) خطر الاختناق وانخفاض الأكسجين في حال تسرب غاز الهيليوم السائل (Quench) بالإضافة للضجيج الصوتي العالي من ملفات التدرج.",
+    "explanation": "تقوم سلامة غرف MRI على 4 مناطق (Zones I–IV) وفحص صارم لكل أداة أو جهاز قبل دخوله Zone IV.",
+    "topicTags": [
+      "radiology",
+      "safety"
+    ]
   }
 ]
