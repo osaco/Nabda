@@ -2,22 +2,17 @@
 
 ## Phase 0 — Foundation (الأساس والبنية التحتية)
 - [x] **0.1 Repo Scaffold & Tooling**: إنشاء هيكلية المشروع الكاملة، `package.json`، TypeScript Strict، ESLint، Prettier، Vitest، وملفات التوثيق (`AGENTS.md`, `PLAN.md`, `PROGRESS.md`, `DECISIONS.md`, `CONTENT_GUIDE.md`).
-  - *Acceptance*: `npm run typecheck` و `npm run lint` يعملان بدون أخطاء.
 - [x] **0.2 Font, Medical Theme, RTL & PWA Shell**: استضافة خط **Tajawal** محلياً (وزنان 400 و 700 بصيغة woff2 بحجم 38.5 KB ≤ 60 KB)، نظام ألوان طبي داكن OLED افتراضياً + وضع فاتح بتباين ≥ 4.5:1، إعداد RTL كامل، `vite-plugin-pwa` (Workbox) لتخزين App Shell فقط، أيقونات التطبيق، وملف `public/_headers` لـ Cloudflare Pages.
-  - *Acceptance*: التطبيق قابل للتثبيت كـ PWA، يعمل أوفلاين، حجم الخط ≤ 60 KB، ولا توجد أي روابط CDN خارجية.
-- [x] **0.3 Core Services (i18n, Lite Mode, Dexie DB, Storage)**: ملف الترجمة `src/core/i18n/ar.ts`، متجر وضع التوفير (مفعّل افتراضياً + شرح أول تشغيل + تبديل الثيم)، قاعدة بيانات IndexedDB عبر Dexie، وخدمة Storage API (`persist` و `estimate`).
-  - *Acceptance*: اختبارات الوحدة لمتجر وضع التوفير وقاعدة البيانات تمر بنجاح.
-- [x] **0.4 Content Schemas & Validation**: كتابة مخططات Zod لجميع كيانات المحتوى في `src/core/schemas/content.ts` + سكربت `scripts/validate-content.ts` + ملف `content/ATTRIBUTIONS.json`.
-  - *Acceptance*: `npm run validate:content` يفشل تلقائياً على أي ملف غير صالح ويمر على ملفات المشروع الصحيحة.
-- [x] **0.5 App Shell, UI Primitives, Attributions Page & CI**: مكونات UI الأساسية بأزرار لمس ≥ 48 px وخصائص Tailwind المنطقية فقط، تخطيط التطبيق مع شريط تنقل سفلي للموبايل، HashRouter، صفحة «المصادر والتراخيص»، ErrorBoundary، وملف GitHub Actions CI.
-  - *Acceptance*: RTL سليم على عرض 360 px، `typecheck + lint + validate:content + test + build` جميعها خضراء، وحجم JS الأولي 116.2 KB gzipped (≤ 150 KB).
+- [x] **0.3 Core Services (i18n, Lite Mode, Dexie DB, Storage)**: ملف الترجمة `src/core/i18n/ar.ts`، متجر وضع التوفير، قاعدة بيانات IndexedDB عبر Dexie، وخدمة Storage API.
+- [x] **0.4 Content Schemas & Validation**: مخططات Zod لجميع كيانات المحتوى في `src/core/schemas/content.ts` + سكربت `scripts/validate-content.ts` + `content/ATTRIBUTIONS.json`.
+- [x] **0.5 App Shell, UI Primitives, Attributions Page & CI**: مكونات UI الأساسية، تخطيط التطبيق RTL للموبايل، HashRouter، صفحة «المصادر والتراخيص»، ErrorBoundary، وملف GitHub Actions CI.
 
 ## Phase 1 — Flashcards + Medical English + Downloads
-- [ ] **1.1 SRS Engine (`core/srs`)**: خوارزمية التكرار المتباعد النقية مع ساعة قابلة للحقن واختبارات وحدة شاملة + كشف الكلمات الصعبة (Leeches).
-- [ ] **1.2 Flashcards CRUD & Study Session**: إنشاء/تعديل المجموعات والبطاقات (Basic, Cloze, Image Occlusion)، جلسة المراجعة بالأزرار الأربعة ومعاينة الفاصل الزمني، اختصارات لوحة المفاتيح، وتصدير/استيراد CSV.
-- [ ] **1.3 Medical English Glossary**: قاموس ≥ 60 مصطلحاً طبياً هندسياً مع بحث، نطق `speechSynthesis` صامت عند عدم التوفر، تحويل لبطاقات، واختبار يومي من 10 مصطلحات.
-- [ ] **1.4 `.nabda` Pack Builder & Downloads Center**: سكربت `scripts/build-packs.ts`، فحص SHA-256 و Zod و DOMPurify عند الاستيراد، مركز التنزيلات، التصدير والمشاركة عبر `navigator.share` أو التنزيل.
-- [ ] **1.5 Dashboard v1**: لوحة التحكم (البطاقات المستحقة، سلسلة الأيام، مساحة التخزين، التنزيلات المتاحة).
+- [x] **1.1 SRS Engine (`core/srs`)**: خوارزمية التكرار المتباعد النقية مع ساعة قابلة للحقن واختبارات وحدة شاملة + كشف الكلمات الصعبة (Leeches) + استيراد/تصدير CSV/TSV.
+- [x] **1.2 Flashcards CRUD & Study Session**: إنشاء/تعديل المجموعات والبطاقات (Basic, Cloze, Image Occlusion)، محرر وعارض إخفاء الصور بـ SVG وإحداثيات 0..1، جلسة المراجعة بالأزرار الأربعة ومعاينة الفاصل الزمني، اختصارات لوحة المفاتيح (`Space`, `1-4`)، والحدود اليومية القابلة للتعديل.
+- [x] **1.3 Medical English Glossary**: قاموس 70 مصطلحاً طبياً هندسياً مع بحث، تبديل الشرح AR/EN، نطق `speechSynthesis` صامت عند عدم التوفر، تحويل لبطاقات EN↔AR، واختبار يومي من 10 مصطلحات (MCQ + كتابة).
+- [x] **1.4 `.nabda` Pack Builder & Downloads Center**: سكربت `scripts/build-packs.ts` (حزمة `biomedical-core-v1.nabda` بحجم 15.9 KB)، فحص SHA-256 و Zod و DOMPurify عند الاستيراد، مركز التنزيلات بشريط تقدم، الاستيراد بالسحب والإفلات، والتصدير/المشاركة عبر `navigator.share` أو التنزيل مع حفظ تقدم SRS.
+- [x] **1.5 Dashboard v1**: لوحة التحكم بالبطاقات المستحقة، الكلمات الصعبة، سلسلة الأيام، الحزم المثبتة، مساحة التخزين، وزر بدء المراجعة المباشر.
 
 ## Phase 2 — Device Library + Question Bank + Courses
 - [ ] **2.1 Device Library Shell & Department Home**: تجميع الأجهزة حسب أقسام المستشفى + قالب صفحة الجهاز (10 تبويبات) + مخطط كتلي SVG تفاعلي.

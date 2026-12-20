@@ -13,7 +13,7 @@ import {
   scheduleReview,
 } from '@/core/srs/engine';
 import { exportCardsToCsv, parseCardsCsv } from '@/core/srs/csv';
-import type { Card } from '@/core/schemas/content';
+import type { Card, CardState } from '@/core/schemas/content';
 
 const T0 = 1_700_000_000_000;
 
@@ -76,7 +76,7 @@ describe('SRS Engine (pure, injectable clock)', () => {
     const next = scheduleReview(high, 'easy', T0);
     expect(next.intervalDays).toBe(MAX_INTERVAL_DAYS);
 
-    let state = {
+    let state: CardState = {
       ...createInitialCardState('c2', 'd1', T0),
       state: 'review' as const,
       reps: 2,

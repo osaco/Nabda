@@ -7,6 +7,7 @@ import {
   Cpu,
   Download,
   FileQuestion,
+  Flame,
   HardDrive,
   Languages,
   Layers,
@@ -14,23 +15,27 @@ import {
   Stethoscope,
   Wrench,
 } from 'lucide-react';
-import { ar } from '@/core/i18n/ar';
 import { db, ensureStudyStats } from '@/core/db';
+import { ar } from '@/core/i18n/ar';
+import { isDue, isLeech } from '@/core/srs/engine';
 import { formatBytes, getStorageEstimate } from '@/core/storage';
 import { Badge } from '@/ui/Badge';
-import { Card } from '@/ui/Card';
 import { BdiLtr } from '@/ui/BdiLtr';
+import { Card } from '@/ui/Card';
 
 interface DashboardMetrics {
   dueCards: number;
+  leechCards: number;
   streakDays: number;
   installedPacks: number;
+  totalDecks: number;
   storageUsed: string;
 }
 
 const QUICK_LINKS = [
   { to: '/flashcards', label: ar.nav.flashcards, icon: Layers },
   { to: '/english', label: ar.nav.english, icon: Languages },
+  { to: '/downloads', label: ar.nav.downloads, icon: Download },
   { to: '/devices', label: ar.nav.devices, icon: Stethoscope },
   { to: '/lab', label: ar.nav.lab, icon: Activity },
   { to: '/courses', label: ar.nav.courses, icon: BookOpen },
@@ -38,15 +43,16 @@ const QUICK_LINKS = [
   { to: '/calculators', label: ar.nav.calculators, icon: Calculator },
   { to: '/troubleshooting', label: ar.nav.troubleshooting, icon: Wrench },
   { to: '/circuits', label: ar.nav.circuits, icon: Cpu },
-  { to: '/downloads', label: ar.nav.downloads, icon: Download },
   { to: '/attributions', label: ar.nav.attributions, icon: Scale },
 ];
 
 export function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics>({
     dueCards: 0,
+    leechCards: 0,
     streakDays: 0,
     installedPacks: 0,
+    totalDecks: 0,
     storageUsed: '—',
   });
 
@@ -54,17 +60,32 @@ export function DashboardPage() {
     let active = true;
     async function load() {
       const now = Date.now();
-      const [stats, dueCount, packCount, estimate] = await Promise.all([
+      const [stats, cards, states, packCount, deckCount, estimate] = await Promise.all([
         ensureStudyStats(),
-        db.cardStates.where('due').belowOrEqual(now).count(),
+        db.cards.toArray(),
+        db.cardStates.toArray(),
         db.installedPacks.count(),
+        db.decks.count(),
         getStorageEstimate(),
       ]);
+
+      const stateMap = new Map(states.map((s) => [s.cardId, s]));
+      let dueCount = 0;
+      let leechCount = 0;
+
+      for (const c of cards) {
+        const st = stateMap.get(c.id);
+        if (!st || isDue(st, now)) dueCount += 1;
+        if (st && isLeech(st)) leechCount += 1;
+      }
+
       if (!active) return;
       setMetrics({
         dueCards: dueCount,
+        leechCards: leechCount,
         streakDays: stats.streakDays,
         installedPacks: packCount,
+        totalDecks: deckCount,
         storageUsed: formatBytes(estimate.usageBytes),
       });
     }
@@ -76,8 +97,8 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-5">
-      <section className="rounded-2xl border border-pulse/30 bg-surface-elevated p-5">
-        <div className="mb-2 flex items-center gap-2">
+      <section className="rounded-2xl border border-pulse/30 bg-surface-elevated p-5 space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge variant="pulse">
             <BdiLtr>PWA • Offline-First</BdiLtr>
           </Badge>
@@ -85,10 +106,33 @@ export function DashboardPage() {
             <BdiLtr>v{ar.app.version}</BdiLtr>
           </Badge>
         </div>
-        <h1 className="text-xl font-bold text-ink">{ar.dashboard.welcomeTitle}</h1>
-        <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-          {ar.dashboard.welcomeSubtitle}
-        </p>
+        <div>
+          <h1 className="text-xl font-bold text-ink">{ar.dashboard.welcomeTitle}</h1>
+          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+            {ar.dashboard.welcomeSubtitle}
+          </p>
+        </div>
+        <div>
+          {metrics.dueCards > 0 ? (
+            <Link
+              to="/flashcards"
+              className="inline-flex min-h-touch items-center gap-2 rounded-xl bg-pulse px-4 py-2.5 text-sm font-bold text-surface hover:bg-pulse-strong"
+            >
+              <Layers className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {ar.dashboard.startReviewCta} ({metrics.dueCards})
+              </span>
+            </Link>
+          ) : metrics.totalDecks === 0 ? (
+            <Link
+              to="/downloads"
+              className="inline-flex min-h-touch items-center gap-2 rounded-xl bg-pulse px-4 py-2.5 text-sm font-bold text-surface hover:bg-pulse-strong"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>{ar.dashboard.downloadStarterCta}</span>
+            </Link>
+          ) : null}
+        </div>
       </section>
 
       <section aria-label={ar.nav.dashboard} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -116,6 +160,19 @@ export function DashboardPage() {
           </p>
         </Card>
       </section>
+
+      {metrics.leechCards > 0 && (
+        <Link
+          to="/flashcards"
+          className="flex min-h-touch items-center justify-between rounded-xl border border-alarm-high/40 bg-alarm-high/10 px-4 py-3 text-sm font-bold text-alarm-high"
+        >
+          <span className="flex items-center gap-2">
+            <Flame className="h-4 w-4" aria-hidden="true" />
+            <span>{ar.dashboard.leechesLabel}</span>
+          </span>
+          <span>{metrics.leechCards}</span>
+        </Link>
+      )}
 
       <section className="space-y-3">
         <h2 className="text-base font-bold text-ink">{ar.dashboard.quickAccessTitle}</h2>

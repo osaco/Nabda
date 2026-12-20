@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { ar } from '@/core/i18n/ar';
 import type { Term } from '@/core/schemas/content';
@@ -44,7 +44,7 @@ export interface DailyTermQuizProps {
 }
 
 export function DailyTermQuiz({ terms }: DailyTermQuizProps) {
-  const [seed, setSeed] = useState(0);
+  const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
   const [typedInput, setTypedInput] = useState('');
@@ -53,12 +53,11 @@ export function DailyTermQuiz({ terms }: DailyTermQuizProps) {
   const [missed, setMissed] = useState<Term[]>([]);
   const [addedMissed, setAddedMissed] = useState(false);
 
-  const questions = useMemo(() => buildDailyQuiz(terms), [terms, seed]);
   const finished = started && index >= questions.length;
   const current = questions[index];
 
   const reset = () => {
-    setSeed((s) => s + 1);
+    setQuestions(buildDailyQuiz(terms));
     setStarted(true);
     setIndex(0);
     setTypedInput('');
@@ -120,7 +119,10 @@ export function DailyTermQuiz({ terms }: DailyTermQuizProps) {
   const handleCheckTyped = () => {
     const expectedClean = normalizeEn(current.term.en);
     const userClean = normalizeEn(typedInput);
-    const ok = userClean.length > 0 && (userClean === expectedClean || expectedClean.includes(userClean) && userClean.length >= 4);
+    const ok =
+      userClean.length > 0 &&
+      (userClean === expectedClean ||
+        (expectedClean.includes(userClean) && userClean.length >= 4));
     recordOutcome(ok, current.term.en);
   };
 
