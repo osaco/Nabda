@@ -54,14 +54,14 @@ describe('Phase 1 Integration — Flashcards & Medical English', () => {
     expect(savedState?.reps).toBe(1);
   });
 
-  it('loads 70 built-in medical terms, filters by query, and adds EN/AR cards to flashcards', async () => {
+  it('loads 110 built-in medical terms, filters by query, and adds EN/AR cards to flashcards', async () => {
     render(<EnglishPage />);
 
     const loadBtn = await screen.findByRole('button', { name: ar.english.loadBuiltInBtn });
     fireEvent.click(loadBtn);
 
     await waitFor(async () => {
-      expect(await db.terms.count()).toBe(70);
+      expect(await db.terms.count()).toBe(110);
     });
 
     const searchInput = screen.getByPlaceholderText(ar.english.searchPlaceholder);

@@ -1,0 +1,164 @@
+{
+  "id": "centrifuge",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "laboratory",
+    "centrifuge",
+    "rcf",
+    "motor"
+  ],
+  "nameAr": "جهاز الطرد المركزي",
+  "nameEn": "Laboratory Centrifuge",
+  "departmentId": "laboratory",
+  "summary": "جهاز مختبري أساسي يفصل مكونات العينات السائلة (مثل فصل البلازما والمصل عن خلايا الدم أو ترسيب البول) اعتماداً على اختلاف الكثافة عبر دوران عالي السرعة.",
+  "principle": "يدير محرك كهربائي (غالباً عديم الفرش Brushless DC أو حثي) دوّاراً متزناً يحمل أنابيب العينات بسرعة زاوية مضبوطة (RPM)، ما يولّد قوة طرد مركزي نسبية تُعطى بالعلاقة RCF = 1.118 × 10^-5 × r × (RPM)^2 (حيث r نصف القطر بالسنتيمتر). تترسب الجسيمات الأعلى كثافة نحو قاع الأنبوب بينما تبقى السوائل الأخف في الأعلى.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "ui-panel",
+        "labelAr": "لوحة الضبط والمؤقت",
+        "labelEn": "Control Panel (RPM/RCF/Time)",
+        "info": "تتيح ضبط السرعة أو RCF وزمن التشغيل ومعدل التسارع والكبح (Accel/Decel) ودرجة الحرارة في الموديلات المبردة."
+      },
+      {
+        "id": "motor-drive",
+        "labelAr": "المحرك ووحدة القيادة",
+        "labelEn": "Brushless Motor & Inverter",
+        "info": "محرك عالي السرعة يُقاد بمتحكم تردد/PWM لتحقيق تسارع سلس وكبح ديناميكي آمن."
+      },
+      {
+        "id": "rotor-chamber",
+        "labelAr": "الدوّار وحجرة الأمان",
+        "labelEn": "Rotor & Armored Chamber",
+        "info": "دوّار ثابت الزاوية أو متأرجح الدلاء داخل حجرة معدنية مقوّاة لاحتواء أي كسر للأنابيب."
+      },
+      {
+        "id": "speed-sensor",
+        "labelAr": "حساس السرعة (Tachometer)",
+        "labelEn": "Optical / Hall Speed Sensor",
+        "info": "يقيس سرعة الدوران الفعلية (RPM) ويغذي دائرة التحكم لتثبيت السرعة والتأكد من التوقف التام."
+      },
+      {
+        "id": "imbalance-sensor",
+        "labelAr": "حساس عدم الاتزان",
+        "labelEn": "Imbalance Switch / Accelerometer",
+        "info": "يرصد الاهتزاز الزائد عند عدم توازن الأنابيب المتقابلة ويوقف المحرك فوراً لحماية المحامل والمستخدم."
+      },
+      {
+        "id": "lid-interlock",
+        "labelAr": "قفل الغطاء الأماني",
+        "labelEn": "Safety Lid Interlock",
+        "info": "يمنع بدء الدوران والغطاء مفتوح، ويمنع فتح الغطاء كهربائياً حتى تصل السرعة إلى صفر RPM."
+      }
+    ],
+    "edges": [
+      {
+        "from": "ui-panel",
+        "to": "motor-drive",
+        "signal": "Target RPM / Timer"
+      },
+      {
+        "from": "motor-drive",
+        "to": "rotor-chamber",
+        "signal": "Shaft Torque"
+      },
+      {
+        "from": "rotor-chamber",
+        "to": "speed-sensor",
+        "signal": "Rotation Pulses"
+      },
+      {
+        "from": "rotor-chamber",
+        "to": "imbalance-sensor",
+        "signal": "Vibration"
+      },
+      {
+        "from": "speed-sensor",
+        "to": "lid-interlock",
+        "signal": "Zero-Speed Signal"
+      },
+      {
+        "from": "imbalance-sensor",
+        "to": "motor-drive",
+        "signal": "Emergency Stop"
+      }
+    ]
+  },
+  "sensors": [
+    "حساس سرعة بصري أو حساس هول (Hall-Effect Tachometer) لقياس RPM الفعلية.",
+    "حساس عدم اتزان ميكانيكي أو مقياس تسارع (Imbalance Sensor) لإيقاف التشغيل عند الاهتزاز.",
+    "مفاتيح حدية لقفل الغطاء (Lid Lock Microswitches) وحساس حرارة للحجرة في الأجهزة المبردة."
+  ],
+  "circuits": [
+    "دائرة قيادة محرك ثلاثي الطور / BLDC مع مقاومة كبح ديناميكي (Dynamic Braking Resistor).",
+    "دائرة قفل أمان كهرومغناطيسي (Solenoid Lid Lock Driver) مرتبطة بإشارة توقف الدوران.",
+    "وحدة تحكم بمعالج دقيق مع حماية من فرط التيار وفرط السرعة."
+  ],
+  "faults": [
+    {
+      "symptom": "توقف الجهاز فور بدء التسارع مع رسالة عدم اتزان (Imbalance Error)",
+      "causes": [
+        "عدم موازنة الأنابيب المتقابلة في الوزن والحجم أو عدم تساوي الأكمام (Buckets)",
+        "تآكل أو تشقق قواعد التثبيت المطاطية للمحرك (Motor Mount Grommets)",
+        "انحراف ضبط مفتاح عدم الاتزان أو تراكم أوساخ في مقعد الدوّار"
+      ],
+      "diagnosisSteps": [
+        "التحقق من تساوي أوزان الأنابيب المتقابلة وتشغيل الجهاز بدوّار فارغ ومتزن للاختبار",
+        "فحص محاور الدلاء المتأرجحة وتنظيفها وتزييتها بمادة معتمدة إن لزم",
+        "فحص ممتصات الاهتزاز المطاطية ومعايرة حساس عدم الاتزان"
+      ]
+    },
+    {
+      "symptom": "عدم انفتاح الغطاء بعد انتهاء الدورة أو عدم بدء الدوران رغم إغلاق الغطاء",
+      "causes": [
+        "عطل في ملف قفل الغطاء (Lid Latch Solenoid) أو مفتاح الإغلاق الميكروي",
+        "عدم وصول إشارة التوقف التام (Zero-Speed) من حساس السرعة",
+        "كسر ميكانيكي في لسان القفل"
+      ],
+      "diagnosisSteps": [
+        "التأكد من توقف الدوّار تماماً ثم استخدام سلك الفتح الطارئ اليدوي (Emergency Lid Release)",
+        "فحص استمرارية مفتاح الغطاء (Microswitch) وجهد التغذية الواصل لملف القفل",
+        "فحص إشارة حساس السرعة (Tachometer) أثناء الدوران البطيء باليد"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "تنظيف وتطهير الحجرة والدوّار والدلاء فوراً عند أي انسكاب للعينات ومنع التآكل",
+      "فحص الدوّار بصرياً بحثاً عن شقوق أو تآكل كيميائي واستبدال فحمات المحرك (في الموديلات ذات الفرش)",
+      "اختبار قفل الغطاء الأماني وحساس عدم الاتزان دورياً"
+    ],
+    "intervals": "تنظيف يومي/أسبوعي، صيانة وقائية ومعايرة سرعة ومؤقت كل 6–12 شهراً.",
+    "calibration": [
+      "التحقق من دقة سرعة الدوران (RPM) باستخدام مقياس سرعة ضوئي معاير (Optical Tachometer)",
+      "التحقق من دقة المؤقت الزمني وحرارة الحجرة (في أجهزة الطرد المبردة)",
+      "اختبار مقاومة التأريض الوقائي وتيار التسرب حسب IEC 61010-1"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Laboratory Equipment — Centrifuge Technical Guide (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation (Clinical Laboratory Equipment)",
+    "WHO Maintenance Manual for Laboratory Equipment",
+    "IEC 61010-2-020 (متطلبات السلامة لأجهزة الطرد المركزي المختبرية — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

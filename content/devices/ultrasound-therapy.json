@@ -1,0 +1,163 @@
+{
+  "id": "ultrasound-therapy",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "rehab",
+    "ultrasound",
+    "piezoelectric",
+    "therapy"
+  ],
+  "nameAr": "جهاز العلاج بالموجات فوق الصوتية",
+  "nameEn": "Ultrasound Therapy Unit",
+  "departmentId": "rehab",
+  "summary": "جهاز علاج طبيعي يبث موجات صوتية عالية التردد (عادةً 1 MHz للأنسجة العميقة أو 3 MHz للسطحية) لإحداث تسخين موضعي عميق وتأثيرات ميكانيكية تساعد في التئام الأوتار والعضلات وتخفيف التشنج.",
+  "principle": "يولّد مذبذب تردد عالٍ إشارة جيبية بتردد 1 أو 3 MHz تُضخَّم وتُطبَّق على بلورة كهرضغطية (Piezoelectric Crystal مثل PZT) داخل الرأس العلاجي (Applicator/Transducer). بفضل التأثير الكهرضغطي العكسي تهتز البلورة ميكانيكياً وتنتقل الموجات الصوتية عبر هلام اقتران مائي (Coupling Gel) يطرد الهواء الذي يعكس أكثر من 99% من الطاقة الصوتية. يمكن تشغيل الخرج بنمط مستمر للتأثير الحراري أو نبضي (Pulsed) للتأثير غير الحراري.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "control-ui",
+        "labelAr": "لوحة التحكم والمؤقت",
+        "labelEn": "Control Panel (Freq/Intensity/Duty)",
+        "info": "تضبط التردد (1 أو 3 MHz) والشدة (W/cm²) ودورة العمل (مستمر أو نبضي) وزمن الجلسة."
+      },
+      {
+        "id": "rf-osc",
+        "labelAr": "المذبذب ومكبر القدرة",
+        "labelEn": "1/3 MHz Oscillator & RF Amp",
+        "info": "يولّد إشارة التردد العالي بدقة رنينية ويضبط قدرتها حسب الشدة المختارة ومساحة الإشعاع الفعالة (ERA)."
+      },
+      {
+        "id": "matching-net",
+        "labelAr": "شبكة المواءمة والمراقبة",
+        "labelEn": "Impedance Matching & Contact Sense",
+        "info": "توائم ممانعة المكبر مع البلورة وتقيس الطاقة المنعكسة لكشف سوء التلامس مع جلد المريض."
+      },
+      {
+        "id": "transducer",
+        "labelAr": "الرأس العلاجي الكهرضغطي",
+        "labelEn": "Piezoelectric Transducer Head",
+        "info": "بلورة PZT ملتصقة بواجهة معدنية (ألمنيوم/تيتانيوم) تحوّل الإشارة الكهربائية إلى موجات فوق صوتية."
+      },
+      {
+        "id": "coupling",
+        "labelAr": "وسط الاقتران الصوتي",
+        "labelEn": "Acoustic Coupling Gel",
+        "info": "يزيل فجوة الهواء بين الرأس والجلد لتقليل الانعكاس الصوتي وضمان انتقال الطاقة للأنسجة."
+      },
+      {
+        "id": "safety-cut",
+        "labelAr": "حماية الحرارة والتلامس",
+        "labelEn": "Thermal & Contact Safety",
+        "info": "يخفض الخرج ويطلق تنبيهاً ويوقف المؤقت عند ضعف التلامس لمنع تلف البلورة أو حرق الواجهة."
+      }
+    ],
+    "edges": [
+      {
+        "from": "control-ui",
+        "to": "rf-osc",
+        "signal": "1/3 MHz & Duty Cycle"
+      },
+      {
+        "from": "rf-osc",
+        "to": "matching-net",
+        "signal": "RF Drive Power"
+      },
+      {
+        "from": "matching-net",
+        "to": "transducer",
+        "signal": "Matched Excitation"
+      },
+      {
+        "from": "transducer",
+        "to": "coupling",
+        "signal": "Acoustic Waves"
+      },
+      {
+        "from": "matching-net",
+        "to": "safety-cut",
+        "signal": "Reflected Power"
+      },
+      {
+        "from": "safety-cut",
+        "to": "control-ui",
+        "signal": "Poor Contact Alert"
+      }
+    ]
+  },
+  "sensors": [
+    "دائرة استشعار الطاقة المنعكسة أو الممانعة الكهربائية للرأس (Contact Sensing Circuit) لكشف غياب الاقتران.",
+    "حساس حرارة (Thermistor) داخل الرأس العلاجي لحماية المريض والبلورة من فرط السخونة.",
+    "دائرة قياس قدرة الخرج الكهربائية للتغذية الراجعة وتثبيت الشدة (W/cm²)."
+  ],
+  "circuits": [
+    "مذبذب بلوري مستقر التردد (1 MHz / 3 MHz) ومكبر قدرة تردد راديوي عالي الكفاءة (Class E/D/AB).",
+    "دائرة تعديل نبضي (Pulse Modulator) لضبط دورة العمل (مثل 10%، 20%، 50%، 100%).",
+    "محول مواءمة وعزل مع شبكة رنين مضبوطة خصيصاً لكل رأس علاجي."
+  ],
+  "faults": [
+    {
+      "symptom": "سخونة مفرطة في سطح الرأس العلاجي أو تفعيل مستمر لإنذار سوء التلامس رغم وجود الجل",
+      "causes": [
+        "تشقق البلورة الكهرضغطية أو انفصالها الجزئي عن الوجه المعدني نتيجة سقوط الرأس على الأرض",
+        "تقطع داخلي في الكابل المحوري المرن المتصل بالرأس العلاجي",
+        "فقدان معايرة المواءمة بين الرأس والوحدة الرئيسية"
+      ],
+      "diagnosisSteps": [
+        "فحص الرأس والكابل المحوري بصرياً بحثاً عن آثار صدمات أو التواء حاد",
+        "إجراء اختبار خرج القدرة الصوتية باستخدام ميزان القدرة الإشعاعية (Ultrasound Power Meter) المملوء بماء منزوع الغازات",
+        "تجربة رأس علاجي بديل متوافق لعزل العطل بين الرأس والوحدة الرئيسية"
+      ]
+    },
+    {
+      "symptom": "عدم وجود خرج صوتي إطلاقاً رغم إضاءة الشاشة وعمل المؤقت",
+      "causes": [
+        "تلف ترانزستور مرحلة الخرج في مكبر التردد العالي (RF Output Stage)",
+        "انقطاع موصل الرأس أو تلف البلورة الكهرضغطية بالكامل"
+      ],
+      "diagnosisSteps": [
+        "التحقق من وجود خرج قدرة فعلية على جهاز قياس القدرة فوق الصوتية (Ultrasound Wattmeter)",
+        "فحص استمرارية الكابل والموصل ومقاومة العزل",
+        "فحص جهد التغذية وإشارة القيادة الواصلة لمرحلة مكبر القدرة"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "تنظيف الرأس العلاجي من بقايا الجل بعد كل مريض دون استخدام مواد كاشطة أو تعقيم حراري",
+      "تخزين الرأس في حامله المخصص لتجنب سقوطه وتشقق البلورة الكهرضغطية",
+      "فحص الكابل المحوري ومعايرة القدرة الصوتية (Acoustic Output) بانتظام"
+    ],
+    "intervals": "تنظيف وفحص بصري يومي، ومعايرة قدرة صوتية وسلامة كهربائية كل 6–12 شهراً.",
+    "calibration": [
+      "قياس القدرة الصوتية الكلية (بالواط) عند مستويات شدة مختلفة باستخدام ميزان القوة الإشعاعية (Radiation Force Balance)",
+      "التحقق من دقة التردد (1/3 MHz) ودورة العمل في النمط النبضي ودقة المؤقت",
+      "اختبار كاشف سوء التلامس واختبار السلامة الكهربائية حسب IEC 60601-2-5"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Medical Devices — Physiotherapy Equipment Reference (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (Ultrasound & Acoustic Impedance)",
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation (Ultrasonic Therapy Units)",
+    "IEC 60601-2-5 (سلامة وأداء أجهزة العلاج بالموجات فوق الصوتية — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

@@ -64,13 +64,14 @@ async function main(): Promise<void> {
   }
 
   const sha256 = await computePayloadSha256(payloadFiles);
+  const totalCards = decks.reduce((sum, d) => sum + d.cards.length, 0);
   const packId = 'biomedical-core-v1';
   const fileName = `${packId}.nabda`;
 
   const draftManifest: PackManifest = {
     id: packId,
-    titleAr: 'الحزمة التأسيسية: البطاقات والقاموس الطبي (70 مصطلحاً)',
-    version: 1,
+    titleAr: `الحزمة التأسيسية: البطاقات (${totalCards}) والقاموس الطبي (${terms.length} مصطلحاً)`,
+    version: 2,
     sizeBytes: 0,
     sha256,
     contents: Object.keys(payloadFiles).sort(),
@@ -100,7 +101,7 @@ async function main(): Promise<void> {
       {
         ...finalManifest,
         url: `./packs/${fileName}`,
-        descriptionAr: 'تتضمن 70 مصطلحاً هندسياً طبياً مع أمثلة سياقية ومجموعة بطاقات تأسيسية في الأجهزة والسلامة.',
+        descriptionAr: `تتضمن ${terms.length} مصطلحاً هندسياً طبياً مع أمثلة سياقية و${totalCards} بطاقة تأسيسية في الأجهزة والسلامة والتصوير الطبي.`,
       },
     ],
   };

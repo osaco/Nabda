@@ -1,0 +1,164 @@
+{
+  "id": "ct",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "radiology",
+    "imaging",
+    "ct",
+    "xray"
+  ],
+  "nameAr": "جهاز التصوير المقطعي المحوسب",
+  "nameEn": "CT Scanner",
+  "departmentId": "radiology",
+  "summary": "نظام تصوير إشعاعي مقطعي يدور فيه أنبوب الأشعة السينية ومصفوفة كواشف رقمية بسرعة عالية حول المريض لإنتاج شرائح تفصيلية وإعادة بناء ثلاثية الأبعاد للأعضاء والعظام والأوعية.",
+  "principle": "يُطلق أنبوب الأشعة السينية حزمة مروحية (Fan/Cone Beam) تمر عبر جسم المريض أثناء دوران الجسر الحلقي (Gantry) بزاوية 360° بينما تتحرك الطاولة بخطوة أو بحركة حلزونية مستمرة (Helical/Spiral CT). تقيس مصفوفة الكواشف التوهين الإشعاعي عند مئات الزوايا، ويحوّل حاسوب إعادة البناء هذه الإسقاطات (Sinogram) إلى قيم رقمية بوحدة هاونسفيلد (HU) حيث الماء = 0 HU والهواء = -1000 HU.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "hv-gen",
+        "labelAr": "مولّد الجهد العالي",
+        "labelEn": "High-Voltage Generator",
+        "info": "يزوّد أنبوب الأشعة بجهد ثابت عالي التردد (80–140 kVp) وتيار أنبوب قابل للتعديل الآلي حسب سماكة المريض."
+      },
+      {
+        "id": "xray-tube",
+        "labelAr": "أنبوب الأشعة والمُجمِّع",
+        "labelEn": "X-Ray Tube & Collimator",
+        "info": "أنبوب عالي السعة الحرارية (MHU) مع مرشح فراشة (Bowtie Filter) ومُجمِّع يحدد سماكة الشريحة."
+      },
+      {
+        "id": "slip-ring",
+        "labelAr": "الحلقة الانزلاقية والـ Gantry",
+        "labelEn": "Slip Ring & Rotating Gantry",
+        "info": "تتيح دوراناً مستمراً بلا كابلات ملتفة مع نقل الطاقة الكهربائية وبيانات الكواشف بصرياً أو ترددياً."
+      },
+      {
+        "id": "das",
+        "labelAr": "مصفوفة الكواشف وDAS",
+        "labelEn": "Detector Array & DAS",
+        "info": "كواشف ومضية (Scintillator + Photodiode) تحول الأشعة لإشارات رقمية فائقة السرعة عبر نظام استحواذ البيانات."
+      },
+      {
+        "id": "patient-table",
+        "labelAr": "طاولة المريض المؤازرة",
+        "labelEn": "Motorized Patient Table",
+        "info": "تحرك المريض بدقة مليمترية متزامنة مع دوران الـ Gantry لتحديد معامل الخطوة (Pitch)."
+      },
+      {
+        "id": "recon-workstation",
+        "labelAr": "محطة إعادة البناء والعرض",
+        "labelEn": "Reconstruction & Operator Console",
+        "info": "تطبّق خوارزميات الإسقاط الخلفي المرشّح (FBP) أو التكرارية (Iterative Recon) وتضبط النافذة (Window/Level)."
+      }
+    ],
+    "edges": [
+      {
+        "from": "hv-gen",
+        "to": "xray-tube",
+        "signal": "80–140 kVp / mA"
+      },
+      {
+        "from": "slip-ring",
+        "to": "hv-gen",
+        "signal": "Power & Control"
+      },
+      {
+        "from": "xray-tube",
+        "to": "das",
+        "signal": "Attenuated X-Ray"
+      },
+      {
+        "from": "patient-table",
+        "to": "recon-workstation",
+        "signal": "Z-Position / Pitch"
+      },
+      {
+        "from": "das",
+        "to": "slip-ring",
+        "signal": "Digital Sinogram"
+      },
+      {
+        "from": "slip-ring",
+        "to": "recon-workstation",
+        "signal": "Optical Data Link"
+      }
+    ]
+  },
+  "sensors": [
+    "حساسات حرارة زيت تبريد أنبوب الأشعة السينية ومضخة المبادل الحراري.",
+    "مشفر موضعي زاوي (Angular Optical Encoder) لمزامنة زاوية دوران الـ Gantry مع قراءات DAS.",
+    "مشفرات موضع طاولة المريض وحساسات منع التصادم ومفاتيح الإيقاف الطارئ (Emergency Stop)."
+  ],
+  "circuits": [
+    "عاكس تردد عالٍ (High-Frequency Inverter) ومضاعف جهد داخل خزان الزيت المعزول.",
+    "دائرة نقل البيانات عالية السرعة عبر الحلقة الانزلاقية (Optical/RF Data Transmission).",
+    "دوائر تضخيم وتكامل وADC متعددة القنوات داخل وحدة استحواذ البيانات (DAS)."
+  ],
+  "faults": [
+    {
+      "symptom": "ظهور حلقات دائرية متحدة المركز في الصور المقطعية (Ring Artifact)",
+      "causes": [
+        "انحراف معايرة عنصر أو قناة واحدة في مصفوفة الكواشف (Detector Channel Gain Drift)",
+        "تلف في خلية كاشف أو قناة داخل وحدة DAS",
+        "تراكم غبار أو عائق على نافذة Mylar المقابلة للكواشف"
+      ],
+      "diagnosisSteps": [
+        "إجراء معايرة الهواء السريعة (Air Calibration / Fast Cal) وفق بروتوكول الجهاز",
+        "فحص نافذة الـ Gantry الداخلية وتنظيفها من أي بقع تباين (Contrast Media Spills)",
+        "فحص شبح الماء (Water Phantom) لتحديد ما إذا كانت الحلقة تختفي بعد المعايرة أم تتطلب استبدال وحدة كاشف"
+      ]
+    },
+    {
+      "symptom": "توقف التصوير مع رسالة ارتفاع حرارة الأنبوب (Tube Heat Limit / Cooling Delay)",
+      "causes": [
+        "انخفاض كفاءة مبادل التبريد الزيتي أو اتساخ مرشحات مراوح الـ Gantry",
+        "ارتفاع درجة حرارة غرفة التصوير عن الحد الموصى به (عادةً 18–24°C)",
+        "بدء تقادم أنبوب الأشعة أو حدوث قوس كهربائي متكرر (Tube Arcing)"
+      ],
+      "diagnosisSteps": [
+        "التحقق من درجة حرارة التكييف في غرفة الفحص وتنظيف مرشحات الهواء في الـ Gantry",
+        "مراجعة سجل قراءات حرارة الأنبوب ومضخة الزيت وسجل الأقواس الكهربائية (Arc Log)",
+        "تنفيذ إجراء تهيئة الأنبوب (Tube Warm-up) وفحص تدفق التبريد"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "إجراء تهيئة أنبوب الأشعة (Tube Warm-up) ومعايرة الهواء (Air Calibration) يومياً قبل بدء الفحوصات",
+      "تنظيف فراشي الحلقة الانزلاقية (Slip-Ring Brushes) ومرشحات التبريد وفحص الكابلات دورياً",
+      "فحص شبح الماء للتحقق من قيمة الماء (0 HU ± 4 HU) والضوضاء والتجانس أسبوعياً"
+    ],
+    "intervals": "تهيئة ومعايرة هواء يومية، فحص شبح الماء أسبوعياً، صيانة وقائية ربع سنوية، وفحص جرعة إشعاعية (CTDIvol) سنوياً.",
+    "calibration": [
+      "معايرة رقم هاونسفيلد للماء (0 HU) والهواء (-1000 HU) عبر شبح المعايرة",
+      "التحقق من دقة محاذاة أشعة الليزر (Laser Alignment) ودقة حركة طاولة المريض",
+      "قياس الجرعة الإشعاعية (CTDI) والتحقق من دقة kVp وسمك الشريحة بواسطة فيزيائي طبي"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Medical Imaging — CT Scanner Technical Guidance (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (Computed Tomography)",
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation",
+    "IEC 60601-2-44 (سلامة وأداء أجهزة التصوير المقطعي — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

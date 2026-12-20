@@ -1,0 +1,165 @@
+{
+  "id": "mri",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "radiology",
+    "imaging",
+    "mri",
+    "rf",
+    "safety"
+  ],
+  "nameAr": "جهاز التصوير بالرنين المغناطيسي",
+  "nameEn": "MRI Scanner",
+  "departmentId": "radiology",
+  "summary": "نظام تصوير طبي متقدم يعطي تبايناً فائقاً للأنسجة الرخوة (الدماغ، الحبل الشوكي، المفاصل، الأوعية) باستخدام مجال مغناطيسي ثابت قوي ونبضات تردد راديوي (RF) دون أي أشعة مؤينة.",
+  "principle": "يُصفّ المجال المغناطيسي القوي (B0، عادةً 1.5 T أو 3 T) عزوم بروتونات الهيدروجين في أنسجة الجسم، فتدور بتردد لارمور (f0 = γ·B0، حيث γ ≈ 42.58 MHz/T). تُرسل ملفات التردد الراديوي (RF Coils) نبضة عند هذا التردد لإمالة المغنطة، وعند توقفها تعود البروتونات لحالتها الأصلية (استرخاء T1 وT2) مُطلِقة إشارة كهرومغناطيسية ضعيفة تُلتقط وتُرمَّز مكانياً بملفات التدرّج (Gradient Coils) ثم يُعاد بناء الصورة بتحويل فورييه ثنائي الأبعاد (2D FFT).",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "main-magnet",
+        "labelAr": "المغناطيس فائق التوصيل",
+        "labelEn": "Superconducting Magnet (B0)",
+        "info": "يولّد مجالاً مغناطيسياً دائماً عالي التجانس مبرّداً بالهيليوم السائل؛ يبقى مفعّلاً طوال الوقت حتى عند إطفاء الحاسوب."
+      },
+      {
+        "id": "gradients",
+        "labelAr": "ملفات ومكبرات التدرّج",
+        "labelEn": "Gradient Coils (X, Y, Z)",
+        "info": "تضيف تدرجات خطية سريعة للمجال المغناطيسي لتحديد الشريحة والطور والتردد، وهي مصدر الصوت المرتفع أثناء الفحص."
+      },
+      {
+        "id": "rf-system",
+        "labelAr": "منظومة التردد الراديوي",
+        "labelEn": "RF Transmit / Receive Coils",
+        "info": "ترسل نبضات RF عالية القدرة للإثارة وتستقبل إشارات الصدى الضعيفة جداً (ميكروفولت) من الأنسجة."
+      },
+      {
+        "id": "cryo-chill",
+        "labelAr": "التبريد بالهيليوم وQuench Pipe",
+        "labelEn": "Cryogenics & Quench Vent",
+        "info": "مبرد رأسي (Cold Head) يعيد تكثيف الهيليوم مع أنبوب تصريف طارئ لغاز الهيليوم خارج المبنى عند حدوث Quench."
+      },
+      {
+        "id": "rf-cage",
+        "labelAr": "غرفة فاراداي المعزولة",
+        "labelEn": "RF Shielded Room (Faraday Cage)",
+        "info": "عزل نحاسي كامل للغرفة يمنع تداخل الإشارات الراديوية الخارجية مع إشارة MRI الضعيفة."
+      },
+      {
+        "id": "recon-console",
+        "labelAr": "معالج إعادة البناء والمحطة",
+        "labelEn": "Spectrometer & Recon Console",
+        "info": "يرقمن إشارات k-space ويجري تحويل فورييه العكسي لعرض صور T1/T2/FLAIR/DWI."
+      }
+    ],
+    "edges": [
+      {
+        "from": "recon-console",
+        "to": "gradients",
+        "signal": "Gradient Waveforms"
+      },
+      {
+        "from": "recon-console",
+        "to": "rf-system",
+        "signal": "RF Excitation Pulse"
+      },
+      {
+        "from": "main-magnet",
+        "to": "rf-system",
+        "signal": "Static B0 Alignment"
+      },
+      {
+        "from": "cryo-chill",
+        "to": "main-magnet",
+        "signal": "Liquid He Cooling"
+      },
+      {
+        "from": "rf-cage",
+        "to": "rf-system",
+        "signal": "EMI Shielding"
+      },
+      {
+        "from": "rf-system",
+        "to": "recon-console",
+        "signal": "MR Echo (k-space)"
+      }
+    ]
+  },
+  "sensors": [
+    "حساسات مستوى وضغط غاز الهيليوم السائل وحرارة المبرد الرأسي (Cold Head Temperature Sensors).",
+    "حساس نسبة الأكسجين داخل غرفة الفحص (O2 Depletion Monitor) للإنذار الفوري عند تسرب غاز الهيليوم.",
+    "حساسات مراقبة معدل الامتصاص النوعي (SAR Monitor) وطاقة التردد الراديوي المنعكسة لحماية المريض من التسخين."
+  ],
+  "circuits": [
+    "مكبرات قدرة التدرّج عالية التيار (Gradient Power Amplifiers) بمئات الأمبيرات وتبديل سريع.",
+    "مكبر إرسال RF عالي القدرة (RF Power Amplifier) ومكبر استقبال منخفض الضوضاء جداً (LNA).",
+    "دائرة فصل الإرسال عن الاستقبال (T/R Switch) ومرشحات الاختراق في لوحة اختراق غرفة فاراداي (Penetration Panel)."
+  ],
+  "faults": [
+    {
+      "symptom": "ظهور خطوط أو نمط سحّاب (Zipper Artifact) متكرر عبر صورة الرنين",
+      "causes": [
+        "عدم إحكام إغلاق باب غرفة فاراداي (تلف أو اتساخ أصابع التلامس النحاسية RF Door Fingerstock)",
+        "وجود جهاز إلكتروني أو مصباح LED غير متوافق يبث تداخلاً راديوياً داخل الغرفة",
+        "تسرب تردد راديوي عبر موجهات الموجة (Waveguides) أو كابلات مراقبة غير مفلترة"
+      ],
+      "diagnosisSteps": [
+        "فحص إحكام إغلاق باب غرفة الفحص وتنظيف شرائح التلامس النحاسية على الإطار",
+        "إطفاء أو إخراج أي أجهزة مراقبة/إضاءة مضافة حديثاً وإعادة فحص شبح الاختبار (Phantom)",
+        "إجراء اختبار ضوضاء التردد الراديوي (RF Noise Spike / Shielding Test)"
+      ]
+    },
+    {
+      "symptom": "انخفاض نسبة الإشارة إلى الضوضاء (Low SNR) أو فشل التعرف على ملف الاستقبال",
+      "causes": [
+        "تلف أو ارتخاء موصل ملف الاستقبال السطحي (Surface Coil Connector Pins)",
+        "عطل في مكبر LNA المدمج داخل الملف أو كابل الملف",
+        "انحراف تردد الضبط المركزي (Center Frequency / Shimming Drift)"
+      ],
+      "diagnosisSteps": [
+        "فحص دبابيس الموصل وتنظيفها بحذر وتجربة ملف بديل للتحقق من عزل العطل",
+        "تشغيل اختبار ضمان الجودة اليومي باستخدام شبح الاختبار (Phantom SNR & Uniformity Test)",
+        "مراجعة سجل أخطاء التوليف (Auto-Tune / Prescan Logs)"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "مراقبة يومية لمستوى الهيليوم السائل وضغط الوعاء المبرد وحرارة الماء المبرد (Chiller)",
+      "إجراء فحص شبح الاختبار (Daily QA Phantom) لقياس SNR والتجانس ودقة الأبعاد",
+      "فحص دوري لسلامة المنطقة الرابعة (Zone IV) وباب العزل الراديوي وحساس الأكسجين"
+    ],
+    "intervals": "مراقبة يومية للهيليوم وQA، صيانة وقائية ربع سنوية، واستبدال ممتص الهيليوم (Adsorber) حسب جدول المصنع.",
+    "calibration": [
+      "معايرة تجانس المجال (Shimming) وتردد لارمور المركزي وكسب الإرسال (RF Transmit Gain)",
+      "التحقق من خطية التدرّجات (Geometric Linearity) على شبح اختبار معتمد",
+      "فحص سلامة مسار أنبوب الـ Quench وعدم انسداده من الخارج"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Medical Imaging — MRI Technical Overview (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (MRI Physics & Safety)",
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation",
+    "IEC 60601-2-33 (سلامة أجهزة الرنين المغناطيسي — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

@@ -1,0 +1,164 @@
+{
+  "id": "cbc-analyzer",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "laboratory",
+    "cbc",
+    "coulter",
+    "hematology"
+  ],
+  "nameAr": "جهاز تحليل الدم الشامل",
+  "nameEn": "CBC Hematology Analyzer",
+  "departmentId": "laboratory",
+  "summary": "جهاز مختبري آلي يعدّ كريات الدم الحمراء (RBC) والبيضاء (WBC) والصفائح الدموية (PLT) ويقيس تركيز الهيموغلوبين (HGB) ومؤشرات الخلايا (MCV, MCH, MCHC) من عينة دم كاملة خلال دقيقة واحدة.",
+  "principle": "تُخفَّف عينة الدم بمحلول موصل (Diluent) وتُسحب عبر فتحة مجهرية (Aperture) يمر خلالها تيار كهربائي ثابت (مبدأ كولتر — Electrical Impedance). لأن خلايا الدم ضعيفة التوصيل، فإن مرور كل خلية يرفع المقاومة لحظياً فيولّد نبضة جهد يتناسب عددها مع عدد الخلايا ويتناسب ارتفاعها مع حجم الخلية. وبالتوازي تُحلَّل كريات الدم الحمراء بمادة محللة (Lyse) ويُقاس تركيز الهيموغلوبين طيفياً (Spectrophotometry) عند طول موجي يقارب 540 nm.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "sampler",
+        "labelAr": "وحدة السحب والتخفيف",
+        "labelEn": "Aspiration Probe & Diluter",
+        "info": "تسحب حجماً دقيقاً (بالميكرولتر) من عينة الدم EDTA وتخففها آلياً بمحلول التخفيف والـ Lyse."
+      },
+      {
+        "id": "fluidics",
+        "labelAr": "منظومة السوائل والصمامات",
+        "labelEn": "Fluidics, Syringes & Valves",
+        "info": "مضخات محقنية وصمامات ضاغطة (Pinch/Solenoid Valves) ومضخة تفريغ لنقل العينة والغسل."
+      },
+      {
+        "id": "coulter-bath",
+        "labelAr": "حجرة العد وفتحة كولتر",
+        "labelEn": "Counting Bath & Ruby Aperture",
+        "info": "فتحة ياقوتية دقيقة (نحو 70–100 µm) بين قطبين لتوليد نبضات المعاوقة الكهربائية عند مرور الخلايا."
+      },
+      {
+        "id": "hgb-photometer",
+        "labelAr": "مقياس الهيموغلوبين الضوئي",
+        "labelEn": "HGB Spectrophotometer",
+        "info": "مصدر LED (نحو 540 nm) وكاشف ضوئي يقيس الامتصاص الضوئي لحساب تركيز HGB حسب قانون بير-لامبرت."
+      },
+      {
+        "id": "pulse-dsp",
+        "labelAr": "مكبر ومحلل النبضات",
+        "labelEn": "Pulse Amp & Histogram DSP",
+        "info": "يرشّح النبضات ويفصل الخلايا حسب العتبة الحجمية (Thresholds) لإنشاء مخططات التوزيع (Histograms)."
+      },
+      {
+        "id": "ui-qc",
+        "labelAr": "وحدة العرض وضبط الجودة",
+        "labelEn": "Display, LIS & QC Manager",
+        "info": "تعرض النتائج وتنبيهات الخلايا غير الطبيعية وسجلات ضبط الجودة (Levey-Jennings) وتطبع التقرير."
+      }
+    ],
+    "edges": [
+      {
+        "from": "sampler",
+        "to": "fluidics",
+        "signal": "Metered Sample"
+      },
+      {
+        "from": "fluidics",
+        "to": "coulter-bath",
+        "signal": "Diluted Suspension"
+      },
+      {
+        "from": "fluidics",
+        "to": "hgb-photometer",
+        "signal": "Lysed Sample"
+      },
+      {
+        "from": "coulter-bath",
+        "to": "pulse-dsp",
+        "signal": "Impedance Pulses"
+      },
+      {
+        "from": "hgb-photometer",
+        "to": "pulse-dsp",
+        "signal": "Optical Absorbance"
+      },
+      {
+        "from": "pulse-dsp",
+        "to": "ui-qc",
+        "signal": "CBC Counts & Histograms"
+      }
+    ]
+  },
+  "sensors": [
+    "حساسات مستوى الكواشف والنفايات (Reagent & Waste Level Sensors) لمنع السحب الفارغ.",
+    "حساس تفريغ وضغط (Vacuum/Pressure Sensor) للتحقق من ثبات سرعة مرور السائل عبر فتحة العد.",
+    "كاشف ضوئي (Photodiode) لقياس امتصاص HGB وحساسات كشف الفقاعات في الأنابيب."
+  ],
+  "circuits": [
+    "مصدر تيار ثابت عالي الاستقرار لفتحة كولتر مع دائرة حرق كهربائي (Zap/Burn Circuit) لإزالة التجلطات الدقيقة.",
+    "مكبر نبضات منخفض الضوضاء ومقارنات عتبة (Threshold Discriminators) ومحوّل ADC سريع.",
+    "دوائر قيادة المحركات الخطوية للمحقنات وصمامات السوائل الكهرومغناطيسية."
+  ],
+  "faults": [
+    {
+      "symptom": "رسالة انسداد الفتحة (Aperture Clog) أو انخفاض حاد غير منطقي في عدّ RBC/PLT",
+      "causes": [
+        "تراكم جلطات دموية دقيقة أو بروتينات داخل فتحة العد الياقوتية",
+        "وجود فقاعات هواء في حجرة العد أو انسداد خط التفريغ",
+        "عدم تشغيل دورة التنظيف الأنزيمي (Enzymatic Cleaner) بانتظام"
+      ],
+      "diagnosisSteps": [
+        "تنفيذ إجراء إزالة الانسداد المدمج (Zap / Backflush) من قائمة الصيانة",
+        "إجراء دورة نقع وتنظيف بمحلول التنظيف المعتمد ثم فحص قراءة الخلفية (Background Check)",
+        "فحص ضغط التفريغ واستمرارية أنابيب الحجرة في حال استمرار الانسداد"
+      ]
+    },
+    {
+      "symptom": "فشل فحص الخلفية (High Background Count) لـ PLT أو WBC عند التشغيل",
+      "causes": [
+        "تلوث محلول التخفيف (Diluent) أو تكون فقاعات دقيقة في المسار",
+        "تداخل كهربائي أو ضعف تأريض الجهاز مما يولّد نبضات ضوضاء كاذبة",
+        "اتساخ حجرة العد أو وجود أملاح مترسبة على الأقطاب"
+      ],
+      "diagnosisSteps": [
+        "إعادة دورة الغسل (Prime / Rinse) والتحقق من تاريخ صلاحية الكواشف وخلو الأنابيب من الفقاعات",
+        "التحقق من جودة التأريض الكهربائي وعزل الجهاز عن مصادر التداخل (مثل أجهزة الطرد القريبة)",
+        "تنظيف حجرة العد وإعادة اختبار الخلفية حتى تنخفض القراءات ضمن الحدود المسموحة"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "إجراء فحص الخلفية (Background Check) يومياً قبل تحليل عينات المرضى",
+      "تشغيل دورة التنظيف والإغلاق (Shutdown / Enzymatic Clean) نهاية كل يوم عمل",
+      "فحص أنابيب الصمامات الضاغطة واستبدالها قبل تصلبها ومراقبة عينات ضبط الجودة (QC)"
+    ],
+    "intervals": "فحص خلفية وتنظيف يومي، تنظيف عميق أسبوعي، وصيانة وقائية واستبدال أنابيب وحلقات كل 6 أشهر.",
+    "calibration": [
+      "معايرة المعاملات (WBC, RBC, HGB, MCV, PLT) باستخدام مادة معايرة مرجعية معتمدة (Calibrator)",
+      "تشغيل عينات ضبط جودة ثلاثية المستويات (Low / Normal / High QC) ومراقبة مخطط Levey-Jennings",
+      "فحص دقة ضغط التفريغ وحجم محقنات التخفيف"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Laboratory Equipment — Hematology Analyzer Guidance (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation (Automated Cell Counters)",
+    "John G. Webster — Medical Instrumentation: Application and Design (Coulter Counter)",
+    "WHO Maintenance Manual for Laboratory Equipment"
+  ],
+  "status": "complete"
+}

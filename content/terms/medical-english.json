@@ -1709,5 +1709,985 @@
       "patient-monitor",
       "hemodialysis"
     ]
+  },
+  {
+    "id": "term-larmor-frequency",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "mri"
+    ],
+    "en": "Larmor Frequency",
+    "ar": "تردد لارمور",
+    "pos": "noun",
+    "definitionAr": "تردد الدوران البداري لبروتونات الهيدروجين داخل مجال مغناطيسي ثابت B0، وهو التردد اللازم لإثارة الرنين في MRI.",
+    "exampleEn": "At 1.5 Tesla, the Larmor frequency of hydrogen protons is approximately 63.9 MHz.",
+    "exampleAr": "عند شدة 1.5 تسلا يبلغ تردد لارمور لبروتونات الهيدروجين نحو 63.9 MHz.",
+    "relatedDeviceIds": [
+      "mri"
+    ]
+  },
+  {
+    "id": "term-sar",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "mri",
+      "safety"
+    ],
+    "en": "SAR (Specific Absorption Rate)",
+    "ar": "معدل الامتصاص النوعي",
+    "pos": "noun",
+    "definitionAr": "مقياس لمعدل امتصاص طاقة التردد الراديوي لكل كيلوغرام من أنسجة الجسم (W/kg) أثناء فحص MRI لتجنب تسخين المريض.",
+    "exampleEn": "The MRI console limits pulse sequences to keep SAR within safe thermal thresholds.",
+    "exampleAr": "تقوم وحدة تحكم الرنين بتقييد التسلسلات لإبقاء معدل الامتصاص النوعي ضمن الحدود الحرارية الآمنة.",
+    "relatedDeviceIds": [
+      "mri"
+    ]
+  },
+  {
+    "id": "term-faraday-cage",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "mri",
+      "safety"
+    ],
+    "en": "Faraday Cage",
+    "ar": "قفص فاراداي",
+    "pos": "noun",
+    "definitionAr": "غرفة معزولة كهرومغناطيسياً بصفائح نحاسية تحيط بجهاز MRI لمنع تداخل الموجات الراديوية الخارجية مع الإشارة الضعيفة.",
+    "exampleEn": "A worn door seal on the Faraday cage can introduce zipper artifacts in MRI images.",
+    "exampleAr": "تآكل عازل باب قفص فاراداي قد يُدخل تشوهات سحّابية (Zipper Artifacts) في صور الرنين.",
+    "relatedDeviceIds": [
+      "mri"
+    ]
+  },
+  {
+    "id": "term-shimming",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "mri"
+    ],
+    "en": "Shimming",
+    "ar": "ضبط تجانس المجال المغناطيسي",
+    "pos": "noun",
+    "definitionAr": "عملية تحسين تجانس المجال المغناطيسي الرئيسي B0 في جهاز MRI باستخدام صفائح معدنية أو ملفات كهربائية مساعدة.",
+    "exampleEn": "Poor magnetic shimming causes geometric distortion and failed fat suppression.",
+    "exampleAr": "ضعف ضبط تجانس المجال يسبب تشوهاً هندسياً وفشل إخماد إشارة الدهون.",
+    "relatedDeviceIds": [
+      "mri"
+    ]
+  },
+  {
+    "id": "term-slip-ring",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "ct"
+    ],
+    "en": "Slip Ring",
+    "ar": "الحلقة الانزلاقية",
+    "pos": "noun",
+    "definitionAr": "وصلة كهروميكانيكية حلقية في جهاز CT تتيح دوران أنبوب الأشعة والكواشف باستمرار 360 درجة دون التفاف الكابلات.",
+    "exampleEn": "Slip-ring technology enabled continuous helical CT scanning.",
+    "exampleAr": "أتاحت تقنية الحلقة الانزلاقية إجراء التصوير المقطعي الحلزوني المستمر.",
+    "relatedDeviceIds": [
+      "ct"
+    ]
+  },
+  {
+    "id": "term-pitch",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "ct"
+    ],
+    "en": "CT Pitch",
+    "ar": "معامل الخطوة المقطعي",
+    "pos": "noun",
+    "definitionAr": "النسبة بين مسافة حركة طاولة المريض في دورة كاملة للـ Gantry وبين عرض حزمة الأشعة في التصوير المقطعي الحلزوني.",
+    "exampleEn": "Increasing CT pitch lowers radiation dose but may slightly reduce spatial resolution.",
+    "exampleAr": "زيادة معامل الخطوة في CT تخفض الجرعة الإشعاعية لكنها قد تقلل الدقة المكانية قليلاً.",
+    "relatedDeviceIds": [
+      "ct"
+    ]
+  },
+  {
+    "id": "term-kvp",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "xray",
+      "ct"
+    ],
+    "en": "kVp (Peak Kilovoltage)",
+    "ar": "ذروة الجهد بالكيلوفولت",
+    "pos": "noun",
+    "definitionAr": "أعلى فرق جهد مطبّق بين المهبط والمصعد في أنبوب الأشعة السينية، ويحدد طاقة الفوتونات وقدرتها على الاختراق.",
+    "exampleEn": "Raising kVp increases X-ray beam penetration and reduces subject contrast.",
+    "exampleAr": "رفع قيمة kVp يزيد قدرة اختراق حزمة الأشعة السينية ويقلل التباين.",
+    "relatedDeviceIds": [
+      "xray",
+      "ct"
+    ]
+  },
+  {
+    "id": "term-mas",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "xray",
+      "ct"
+    ],
+    "en": "mAs (Milliampere-Seconds)",
+    "ar": "حاصل التيار والزمن",
+    "pos": "noun",
+    "definitionAr": "حاصل ضرب تيار أنبوب الأشعة (mA) في زمن التعرض بالثواني، ويحدد كمية الفوتونات والجرعة الإشعاعية.",
+    "exampleEn": "Doubling the mAs doubles the number of X-ray photons reaching the detector.",
+    "exampleAr": "مضاعفة قيمة mAs تضاعف عدد فوتونات الأشعة السينية الواصلة إلى الكاشف.",
+    "relatedDeviceIds": [
+      "xray",
+      "ct"
+    ]
+  },
+  {
+    "id": "term-hvl",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "xray",
+      "qa"
+    ],
+    "en": "HVL (Half-Value Layer)",
+    "ar": "سماكة الطبقة النصفية",
+    "pos": "noun",
+    "definitionAr": "سماكة المادة (عادةً الألمنيوم) اللازمة لخفض شدة حزمة الأشعة السينية إلى النصف، وتُستخدم لقياس جودة الترشيح.",
+    "exampleEn": "Measuring HVL verifies that X-ray beam filtration meets regulatory safety limits.",
+    "exampleAr": "قياس سماكة الطبقة النصفية يتحقق من مطابقة ترشيح حزمة الأشعة لمعايير السلامة.",
+    "relatedDeviceIds": [
+      "xray"
+    ]
+  },
+  {
+    "id": "term-aec",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "xray"
+    ],
+    "en": "AEC (Automatic Exposure Control)",
+    "ar": "التحكم الآلي بالتعرض",
+    "pos": "noun",
+    "definitionAr": "نظام يستخدم غرف تأين لقياس الإشعاع الواصل للكاشف وإنهاء التعرض تلقائياً فور بلوغ الكثافة المطلوبة.",
+    "exampleEn": "AEC prevents overexposure by terminating the X-ray shot at the preset detector dose.",
+    "exampleAr": "يمنع التحكم الآلي بالتعرض فرط الإشعاع عبر إيقاف التصوير عند بلوغ الجرعة المضبوطة على الكاشف.",
+    "relatedDeviceIds": [
+      "xray"
+    ]
+  },
+  {
+    "id": "term-rotating-anode",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "xray",
+      "ct"
+    ],
+    "en": "Rotating Anode",
+    "ar": "المصعد الدوّار",
+    "pos": "noun",
+    "definitionAr": "قرص تنغستن يدور بسرعة عالية داخل أنبوب الأشعة السينية لتوزيع الحرارة الناتجة عن تصادم الإلكترونات على مساحة أكبر.",
+    "exampleEn": "A seized rotating anode bearing causes rapid focal-spot melting.",
+    "exampleAr": "تصلب محمل المصعد الدوّار يؤدي إلى انصهار سريع للبؤرة الحرارية في الأنبوب.",
+    "relatedDeviceIds": [
+      "xray",
+      "ct"
+    ]
+  },
+  {
+    "id": "term-anti-scatter-grid",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "xray"
+    ],
+    "en": "Anti-Scatter Grid",
+    "ar": "الشبكة المانعة للتشتت",
+    "pos": "noun",
+    "definitionAr": "شرائح رصاصية دقيقة توضع أمام كاشف الأشعة السينية لامتصاص الفوتونات المشتتة وتحسين تباين الصورة.",
+    "exampleEn": "An upside-down anti-scatter grid causes severe grid cutoff on the radiograph.",
+    "exampleAr": "تركيب الشبكة المانعة للتشتت مقلوبةً يسبب قصاً شديداً للأشعة في الصورة.",
+    "relatedDeviceIds": [
+      "xray"
+    ]
+  },
+  {
+    "id": "term-acoustic-impedance",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "rehab",
+      "ultrasound",
+      "physics"
+    ],
+    "en": "Acoustic Impedance (Z)",
+    "ar": "الممانعة الصوتية",
+    "pos": "noun",
+    "definitionAr": "حاصل ضرب كثافة الوسط في سرعة الصوت فيه؛ يحدد الفارق فيها نسبة انعكاس الموجات فوق الصوتية عند السطوح الفاصلة.",
+    "exampleEn": "The large acoustic impedance mismatch between air and skin requires coupling gel.",
+    "exampleAr": "الفارق الكبير في الممانعة الصوتية بين الهواء والجلد يفرض استخدام هلام الاقتران.",
+    "relatedDeviceIds": [
+      "ultrasound-therapy"
+    ]
+  },
+  {
+    "id": "term-era",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "rehab",
+      "ultrasound"
+    ],
+    "en": "ERA (Effective Radiating Area)",
+    "ar": "مساحة الإشعاع الفعالة",
+    "pos": "noun",
+    "definitionAr": "المساحة الفعلية لسطح رأس الموجات فوق الصوتية التي تبث طاقة صوتية، وتُستخدم لحساب الشدة بواط/سم².",
+    "exampleEn": "Intensity in W/cm² equals total acoustic power divided by the transducer ERA.",
+    "exampleAr": "تساوي الشدة بوحدة W/cm² القدرة الصوتية الكلية مقسومةً على مساحة الإشعاع الفعالة.",
+    "relatedDeviceIds": [
+      "ultrasound-therapy"
+    ]
+  },
+  {
+    "id": "term-soda-lime",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "or",
+      "anesthesia"
+    ],
+    "en": "Soda Lime",
+    "ar": "جير الصودا",
+    "pos": "noun",
+    "definitionAr": "حبيبات كيميائية داخل علبة الامتصاص في جهاز التخدير تمتص CO2 من هواء الزفير ويتغير لونها عند التشبع.",
+    "exampleEn": "Exhausted soda lime leads to rising inspired CO2 on the capnograph.",
+    "exampleAr": "تشبّع جير الصودا يؤدي إلى ارتفاع ثاني أكسيد الكربون الشهيقي على جهاز الكابنوغراف.",
+    "relatedDeviceIds": [
+      "anesthesia-machine"
+    ]
+  },
+  {
+    "id": "term-agss",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "or",
+      "anesthesia",
+      "safety"
+    ],
+    "en": "AGSS (Anesthetic Gas Scavenging System)",
+    "ar": "نظام تصريف غازات التخدير",
+    "pos": "noun",
+    "definitionAr": "منظومة تسحب أبخرة التخدير الفائضة من دائرة التنفس وتطردها خارج غرفة العمليات لحماية الطاقم الطبي.",
+    "exampleEn": "Always verify AGSS suction flow before starting an inhalation anesthetic.",
+    "exampleAr": "تحقق دائماً من تدفق شفط نظام تصريف الغازات قبل بدء التخدير الاستنشاقي.",
+    "relatedDeviceIds": [
+      "anesthesia-machine"
+    ]
+  },
+  {
+    "id": "term-apl-valve",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "or",
+      "anesthesia"
+    ],
+    "en": "APL Valve (Adjustable Pressure-Limiting)",
+    "ar": "صمام تحديد الضغط القابل للضبط",
+    "pos": "noun",
+    "definitionAr": "صمام في دائرة التخدير يسمح بتفريغ الغاز الزائد وضبط أقصى ضغط مسموح في التهوية اليدوية لحماية الرئتين.",
+    "exampleEn": "Leaving the APL valve fully closed during manual ventilation risks barotrauma.",
+    "exampleAr": "ترك صمام APL مغلقاً بالكامل أثناء التهوية اليدوية يهدد بحدوث رضح ضغطي للرئة.",
+    "relatedDeviceIds": [
+      "anesthesia-machine"
+    ]
+  },
+  {
+    "id": "term-hypoxic-guard",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "or",
+      "anesthesia",
+      "safety"
+    ],
+    "en": "Hypoxic Guard",
+    "ar": "نظام منع نقص الأكسجين",
+    "pos": "noun",
+    "definitionAr": "آلية ميكانيكية أو إلكترونية في جهاز التخدير تربط تدفق N2O بـ O2 لضمان عدم هبوط نسبة الأكسجين تحت الحد الآمن.",
+    "exampleEn": "The hypoxic guard automatically reduces nitrous oxide if oxygen flow drops.",
+    "exampleAr": "يخفض نظام منع نقص الأكسجين تدفق أكسيد النيتروز تلقائياً عند انخفاض تدفق الأكسجين.",
+    "relatedDeviceIds": [
+      "anesthesia-machine"
+    ]
+  },
+  {
+    "id": "term-tmp",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dialysis"
+    ],
+    "en": "TMP (Transmembrane Pressure)",
+    "ar": "الضغط عبر الغشاء",
+    "pos": "noun",
+    "definitionAr": "فرق الضغط بين حجرة الدم وحجرة محلول الغسيل عبر غشاء مرشّح الغسيل الكلوي، وهو المحرك الأساسي لسحب السوائل.",
+    "exampleEn": "High TMP alarms may indicate clotting inside the hollow-fiber dialyzer.",
+    "exampleAr": "إنذارات ارتفاع الضغط عبر الغشاء قد تشير إلى تجلط داخل مرشح الألياف الجوفاء.",
+    "relatedDeviceIds": [
+      "hemodialysis"
+    ]
+  },
+  {
+    "id": "term-ro-water",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dialysis"
+    ],
+    "en": "RO Water (Reverse Osmosis Water)",
+    "ar": "ماء التناضح العكسي",
+    "pos": "noun",
+    "definitionAr": "ماء فائق النقاء خالٍ من الأملاح والمعادن الثقيلة والسموم البكتيرية يُستخدم لتحضير محلول الغسيل الكلوي.",
+    "exampleEn": "Hemodialysis machines mix RO water with acid and bicarbonate concentrates.",
+    "exampleAr": "تمزج أجهزة الغسيل الكلوي ماء التناضح العكسي مع مركزات الحمض والبيكربونات.",
+    "relatedDeviceIds": [
+      "hemodialysis"
+    ]
+  },
+  {
+    "id": "term-conductivity",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dialysis",
+      "sensors"
+    ],
+    "en": "Conductivity",
+    "ar": "الموصلية الكهربائية",
+    "pos": "noun",
+    "definitionAr": "قدرة المحلول على توصيل التيار الكهربائي (بوحدة mS/cm)، وتُقاس باستمرار في غسيل الكلى للتأكد من دقة تركيز الأملاح.",
+    "exampleEn": "Out-of-range dialysate conductivity immediately triggers the bypass valve.",
+    "exampleAr": "خروج موصلية محلول الغسيل عن النطاق يفعّل صمام التجاوز (Bypass) فوراً.",
+    "relatedDeviceIds": [
+      "hemodialysis"
+    ]
+  },
+  {
+    "id": "term-dialysate",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dialysis"
+    ],
+    "en": "Dialysate",
+    "ar": "محلول الغسيل الكلوي",
+    "pos": "noun",
+    "definitionAr": "محلول مائي متوازن الأملاح يُضخ في اتجاه معاكس للدم داخل مرشّح الغسيل لسحب السموم وتعديل توازن الشوارد.",
+    "exampleEn": "Dialysate temperature is tightly regulated near 37 °C to prevent hemolysis.",
+    "exampleAr": "تُضبط حرارة محلول الغسيل بدقة قرب 37 درجة مئوية لمنع انحلال الدم.",
+    "relatedDeviceIds": [
+      "hemodialysis"
+    ]
+  },
+  {
+    "id": "term-fio2",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "icu",
+      "ventilator",
+      "anesthesia"
+    ],
+    "en": "FiO2 (Fraction of Inspired Oxygen)",
+    "ar": "نسبة الأكسجين الشهيقي",
+    "pos": "noun",
+    "definitionAr": "النسبة المئوية للأكسجين في الغاز المستنشق، وتتراوح في أجهزة التنفس الصناعي بين 21% (هواء الغرفة) و100%.",
+    "exampleEn": "Calibrate the galvanic oxygen cell if measured FiO2 drifts from the setpoint.",
+    "exampleAr": "قم بمعايرة خلية الأكسجين الكيميائية إذا انحرفت قراءة FiO2 عن القيمة المضبوطة.",
+    "relatedDeviceIds": [
+      "ventilator",
+      "anesthesia-machine"
+    ]
+  },
+  {
+    "id": "term-pip",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "icu",
+      "ventilator"
+    ],
+    "en": "PIP (Peak Inspiratory Pressure)",
+    "ar": "ضغط الشهيق الذروي",
+    "pos": "noun",
+    "definitionAr": "أعلى ضغط يصل إليه مجرى الهواء في نهاية طور الشهيق أثناء التهوية الميكانيكية.",
+    "exampleEn": "A sudden rise in PIP often signals secretions or a kinked endotracheal tube.",
+    "exampleAr": "الارتفاع المفاجئ في ضغط الشهيق الذروي يشير غالباً إلى إفرازات أو التواء الأنبوب الرغامي.",
+    "relatedDeviceIds": [
+      "ventilator"
+    ]
+  },
+  {
+    "id": "term-compliance",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "icu",
+      "ventilator"
+    ],
+    "en": "Lung Compliance",
+    "ar": "مطاوعة الرئة",
+    "pos": "noun",
+    "definitionAr": "مقياس لمرونة الرئة وقابليتها للتمدد، وتُحسب بقسمة تغيّر الحجم على تغيّر الضغط (mL/cmH2O).",
+    "exampleEn": "Stiff lungs with low compliance require higher pressures to deliver the same tidal volume.",
+    "exampleAr": "الرئتان المتصلبتان ذاتا المطاوعة المنخفضة تتطلبان ضغطاً أعلى لإيصال نفس الحجم المدي.",
+    "relatedDeviceIds": [
+      "ventilator"
+    ]
+  },
+  {
+    "id": "term-cardioversion",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "cardiology",
+      "defibrillator"
+    ],
+    "en": "Synchronized Cardioversion",
+    "ar": "تقويم النظم المتزامن",
+    "pos": "noun",
+    "definitionAr": "توصيل صدمة كهربائية متزامنة مع قمة موجة R في ECG لعلاج اضطرابات النظم دون خطر الوقوع على موجة T.",
+    "exampleEn": "Enable SYNC mode on the defibrillator before performing elective cardioversion.",
+    "exampleAr": "فعّل وضع المزامنة (SYNC) على جهاز الصدمات قبل إجراء تقويم النظم الاختياري.",
+    "relatedDeviceIds": [
+      "defibrillator"
+    ]
+  },
+  {
+    "id": "term-aed",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "cardiology",
+      "defibrillator"
+    ],
+    "en": "AED (Automated External Defibrillator)",
+    "ar": "مزيل الرجفان الآلي الخارجي",
+    "pos": "noun",
+    "definitionAr": "جهاز صدمات محمول يحلّل نظم القلب تلقائياً ويوجه المسعف صوتياً لإعطاء صدمة عند رصد رجفان بطيني.",
+    "exampleEn": "Inspect AED battery status and electrode pad expiration dates every month.",
+    "exampleAr": "افحص حالة بطارية جهاز AED وتاريخ صلاحية أقطابه اللاصقة شهرياً.",
+    "relatedDeviceIds": [
+      "defibrillator"
+    ]
+  },
+  {
+    "id": "term-pacing",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "cardiology",
+      "defibrillator"
+    ],
+    "en": "Transcutaneous Pacing",
+    "ar": "التنظيم القلبي عبر الجلد",
+    "pos": "noun",
+    "definitionAr": "إرسال نبضات كهربائية منتظمة عبر أقطاب صدرية كبيرة لتحفيز انقباض القلب مؤقتاً في حالات بطء القلب الشديد.",
+    "exampleEn": "Monitor-defibrillators often include a transcutaneous pacing module for bradycardia.",
+    "exampleAr": "تتضمن أجهزة الصدمات المراقِبة غالباً وحدة تنظيم قلبي عبر الجلد لحالات تباطؤ النبض.",
+    "relatedDeviceIds": [
+      "defibrillator"
+    ]
+  },
+  {
+    "id": "term-aperture-clog",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "laboratory",
+      "cbc"
+    ],
+    "en": "Aperture Clog",
+    "ar": "انسداد فتحة العد",
+    "pos": "noun",
+    "definitionAr": "انسداد الفتحة المجهرية في جهاز تحليل الدم CBC بسبب جلطة دقيقة أو بروتينات مما يوقف أو يشوّه عد الخلايا.",
+    "exampleEn": "Run the zap and backflush cycle to clear an aperture clog in the CBC analyzer.",
+    "exampleAr": "شغّل دورة الحرق والغسل العكسي لإزالة انسداد فتحة العد في جهاز تحليل الدم.",
+    "relatedDeviceIds": [
+      "cbc-analyzer"
+    ]
+  },
+  {
+    "id": "term-reagent",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "laboratory",
+      "cbc"
+    ],
+    "en": "Reagent",
+    "ar": "كاشف مخبري",
+    "pos": "noun",
+    "definitionAr": "مادة كيميائية متخصصة (مثل Diluent أو Lyse) تُضاف لعينة الدم لإعدادها للتحليل الآلي في أجهزة المختبر.",
+    "exampleEn": "Check reagent levels and expiry dates before running daily CBC quality control.",
+    "exampleAr": "تحقق من مستويات الكواشف وتواريخ صلاحيتها قبل تشغيل ضبط الجودة اليومي لجهاز CBC.",
+    "relatedDeviceIds": [
+      "cbc-analyzer"
+    ]
+  },
+  {
+    "id": "term-levey-jennings",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "laboratory",
+      "qa"
+    ],
+    "en": "Levey-Jennings Chart",
+    "ar": "مخطط ليفي-جينينغز",
+    "pos": "noun",
+    "definitionAr": "مخطط إحصائي لضبط الجودة المختبرية يتتبع انحراف قراءات عينات المعايرة اليومية حول المتوسط (±1SD, ±2SD, ±3SD).",
+    "exampleEn": "A persistent trend on the Levey-Jennings chart indicates sensor drift requiring recalibration.",
+    "exampleAr": "وجود اتجاه مستمر على مخطط ليفي-جينينغز يدل على انجراف الحساس والحاجة لإعادة المعايرة.",
+    "relatedDeviceIds": [
+      "cbc-analyzer"
+    ]
+  },
+  {
+    "id": "term-tachometer",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "laboratory",
+      "centrifuge",
+      "calibration"
+    ],
+    "en": "Tachometer",
+    "ar": "مقياس سرعة الدوران",
+    "pos": "noun",
+    "definitionAr": "حساس أو أداة قياس بصرية/مغناطيسية تقيس سرعة دوران الدوّار بوحدة دورة في الدقيقة (RPM).",
+    "exampleEn": "Use a calibrated optical tachometer during centrifuge preventive maintenance.",
+    "exampleAr": "استخدم مقياس سرعة ضوئياً معايراً أثناء الصيانة الوقائية لجهاز الطرد المركزي.",
+    "relatedDeviceIds": [
+      "centrifuge"
+    ]
+  },
+  {
+    "id": "term-lid-interlock",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "laboratory",
+      "centrifuge",
+      "safety"
+    ],
+    "en": "Lid Interlock",
+    "ar": "قفل الغطاء الأماني",
+    "pos": "noun",
+    "definitionAr": "آلية أمان كهروميكانيكية تمنع تشغيل الطرد المركزي والغطاء مفتوح وتمنع فتحه قبل التوقف التام للدوّار.",
+    "exampleEn": "Never bypass the lid interlock; rotor kinetic energy can cause severe injury.",
+    "exampleAr": "لا تتجاوز قفل الغطاء الأماني أبداً؛ فالطاقة الحركية للدوّار قد تسبب إصابات خطيرة.",
+    "relatedDeviceIds": [
+      "centrifuge"
+    ]
+  },
+  {
+    "id": "term-charge-balanced",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "rehab",
+      "tens",
+      "safety"
+    ],
+    "en": "Charge-Balanced Pulse",
+    "ar": "نبضة متوازنة الشحنة",
+    "pos": "noun",
+    "definitionAr": "نبضة تحفيز كهربائي تتساوى فيها الشحنة الموجبة والسالبة (متوسط DC = صفر) لمنع التآكل والحروق الكيميائية تحت الأقطاب.",
+    "exampleEn": "TENS units use charge-balanced biphasic pulses to protect the patient's skin.",
+    "exampleAr": "تستخدم أجهزة TENS نبضات ثنائية الطور متوازنة الشحنة لحماية جلد المريض.",
+    "relatedDeviceIds": [
+      "tens"
+    ]
+  },
+  {
+    "id": "term-gate-control",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "rehab",
+      "tens"
+    ],
+    "en": "Gate Control Theory",
+    "ar": "نظرية البوابة العصبية",
+    "pos": "noun",
+    "definitionAr": "آلية فسيولوجية تفسر تسكين الألم عبر تحفيز ألياف حسية سريعة (A-beta) تمنع وصول إشارات الألم البطيئة للدماغ.",
+    "exampleEn": "Conventional high-frequency TENS relieves pain primarily via the gate control mechanism.",
+    "exampleAr": "يسكّن التحفيز التقليدي عالي التردد في TENS الألم أساساً عبر آلية نظرية البوابة.",
+    "relatedDeviceIds": [
+      "tens"
+    ]
+  },
+  {
+    "id": "term-nyquist-rate",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dsp",
+      "sampling"
+    ],
+    "en": "Nyquist Rate",
+    "ar": "معدل نايكويست",
+    "pos": "noun",
+    "definitionAr": "الحد الأدنى النظري لتردد أخذ العينات (ضعف أعلى تردد في الإشارة) اللازم لإعادة بناء الإشارة الرقمية دون تداخل طيفي.",
+    "exampleEn": "Sampling below the Nyquist rate introduces irreversible aliasing distortion.",
+    "exampleAr": "أخذ العينات بتردد أقل من معدل نايكويست يُدخل تشوهاً طيفياً غير قابل للعكس.",
+    "relatedDeviceIds": [
+      "ecg",
+      "patient-monitor"
+    ]
+  },
+  {
+    "id": "term-bandpass-filter",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dsp",
+      "electronics"
+    ],
+    "en": "Band-Pass Filter (BPF)",
+    "ar": "مرشح تمرير النطاق",
+    "pos": "noun",
+    "definitionAr": "مرشح إلكتروني أو رقمي يسمح بمرور الترددات الواقعة بين تردد قطع سفلي وعلوي ويوهّن ما عداهما.",
+    "exampleEn": "An EMG amplifier uses a band-pass filter from 20 Hz to 500 Hz.",
+    "exampleAr": "يستخدم مكبر تخطيط العضلات مرشح تمرير نطاق من 20 Hz إلى 500 Hz.",
+    "relatedDeviceIds": [
+      "ecg",
+      "patient-monitor"
+    ]
+  },
+  {
+    "id": "term-wheatstone-bridge",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "sensors",
+      "electronics"
+    ],
+    "en": "Wheatstone Bridge",
+    "ar": "قنطرة ويتستون",
+    "pos": "noun",
+    "definitionAr": "دائرة من أربع مقاومات تُستخدم لتحويل التغيّرات الطفيفة جداً في المقاومة (مثل مجس الضغط IBP) إلى فرق جهد قابل للتكبير.",
+    "exampleEn": "Zeroing an IBP transducer balances the Wheatstone bridge at atmospheric pressure.",
+    "exampleAr": "تصفير مجس ضغط الدم الغازي يوازن قنطرة ويتستون عند الضغط الجوي.",
+    "relatedDeviceIds": [
+      "patient-monitor"
+    ]
+  },
+  {
+    "id": "term-cmms",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "maintenance",
+      "qa"
+    ],
+    "en": "CMMS (Computerized Maintenance Management System)",
+    "ar": "نظام إدارة الصيانة المحوسب",
+    "pos": "noun",
+    "definitionAr": "برنامج يستخدمه قسم الهندسة الطبية لتتبع أصول الأجهزة وجدولة الصيانة الوقائية وتسجيل أوامر العمل والأعطال.",
+    "exampleEn": "Log every preventive maintenance check and part replacement in the hospital CMMS.",
+    "exampleAr": "سجّل كل فحص صيانة وقائية واستبدال قطعة غيار في نظام إدارة الصيانة المحوسب بالمستشفى.",
+    "relatedDeviceIds": [
+      "patient-monitor",
+      "ventilator"
+    ]
+  },
+  {
+    "id": "term-electrical-safety-analyzer",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Nabda Biomedical Glossary — Textbook-Grounded Draft",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "safety",
+      "maintenance",
+      "iec60601"
+    ],
+    "en": "Electrical Safety Analyzer (ESA)",
+    "ar": "محلل السلامة الكهربائية",
+    "pos": "noun",
+    "definitionAr": "جهاز اختبار معياري يقيس مقاومة التأريض الوقائي وتيارات التسرب للهيكل والمريض للتحقق من مطابقة IEC 60601-1.",
+    "exampleEn": "Run an electrical safety analyzer test after opening any mains-powered medical device.",
+    "exampleAr": "أجرِ اختبار محلل السلامة الكهربائية بعد فتح أي جهاز طبي يعمل على شبكة الكهرباء.",
+    "relatedDeviceIds": [
+      "patient-monitor",
+      "esu",
+      "defibrillator"
+    ]
   }
 ]

@@ -1,0 +1,164 @@
+{
+  "id": "xray",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "radiology",
+    "imaging",
+    "xray",
+    "dr"
+  ],
+  "nameAr": "جهاز الأشعة السينية",
+  "nameEn": "X-Ray System",
+  "departmentId": "radiology",
+  "summary": "نظام تصوير إشعاعي أساسي لتشخيص الكسور وأمراض الصدر والبطن عبر توليد حزمة أشعة سينية مضبوطة الجهد والتيار والزمن وتسجيلها على كاشف رقمي مسطح (DR) أو لوح فوسفوري (CR).",
+  "principle": "يسخّن تيار الفتيلة (Filament Current) مهبط الأنبوب لتحرير إلكترونات بالانبعاث الحراري، ثم يُسرّعها جهد عالٍ (40–150 kVp) نحو مصعد دوّار من التنغستن (Rotating Tungsten Anode) داخل غلاف مفرّغ. يتحول نحو 99% من الطاقة إلى حرارة ونحو 1% إلى أشعة سينية (انكباحية ومميزة). تمر الأشعة عبر مرشح ومُجمِّع (Collimator) وجسم المريض، وتُمتص بدرجات متفاوتة (العظام أكثر من الأنسجة الرخوة والهواء) لتكوين الصورة على الكاشف الرقمي.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "console",
+        "labelAr": "لوحة التحكم (kVp/mAs)",
+        "labelEn": "Operator Console",
+        "info": "يضبط عليها التقني الجهد (kVp) وحاصل التيار والزمن (mAs) أو يختار التعرض الآلي (AEC)."
+      },
+      {
+        "id": "hf-gen",
+        "labelAr": "مولّد الجهد العالي",
+        "labelEn": "High-Frequency HV Generator",
+        "info": "يحوّل تيار الشبكة إلى جهد عالٍ منخفض التموج مع دائرة تسخين الفتيلة وتحكم دقيق بزمن التعرض."
+      },
+      {
+        "id": "tube-head",
+        "labelAr": "أنبوب الأشعة والمصعد الدوّار",
+        "labelEn": "X-Ray Tube & Rotating Anode",
+        "info": "يولّد الأشعة السينية عبر صدم الإلكترونات بهدف التنغستن مع ملف ساكن (Stator) لتدوير المصعد وتوزيع الحرارة."
+      },
+      {
+        "id": "collimator",
+        "labelAr": "المُجمِّع والمرشح",
+        "labelEn": "Collimator & Filtration",
+        "info": "يحدد مجال الإشعاع باستخدام مصباح ضوئي متطابق ويُزيل الفوتونات منخفضة الطاقة بمرشح ألمنيوم."
+      },
+      {
+        "id": "grid-aec",
+        "labelAr": "الشبكة المانعة للتشتت وAEC",
+        "labelEn": "Anti-Scatter Grid & AEC",
+        "info": "تمتص الأشعة المشتتة لتحسين التباين، وتُنهي غرف التأين (AEC) التعرض تلقائياً عند بلوغ الجرعة المطلوبة."
+      },
+      {
+        "id": "dr-panel",
+        "labelAr": "الكاشف الرقمي المسطح",
+        "labelEn": "Flat-Panel Detector (DR)",
+        "info": "يحوّل الأشعة إلى صورة رقمية عالية الدقة تُرسل فوراً لمحطة العرض ونظام PACS."
+      }
+    ],
+    "edges": [
+      {
+        "from": "console",
+        "to": "hf-gen",
+        "signal": "kVp / mA / ms"
+      },
+      {
+        "from": "hf-gen",
+        "to": "tube-head",
+        "signal": "HV + Filament + Stator"
+      },
+      {
+        "from": "tube-head",
+        "to": "collimator",
+        "signal": "Primary X-Ray Beam"
+      },
+      {
+        "from": "collimator",
+        "to": "grid-aec",
+        "signal": "Collimated Beam"
+      },
+      {
+        "from": "grid-aec",
+        "to": "hf-gen",
+        "signal": "AEC Cutoff"
+      },
+      {
+        "from": "grid-aec",
+        "to": "dr-panel",
+        "signal": "Image Formation"
+      }
+    ]
+  },
+  "sensors": [
+    "غرف تأين التعرض الآلي (AEC Ionization Chambers) لقياس الجرعة الواصلة للكاشف وإيقاف التعرض تلقائياً.",
+    "مفتاح حراري (Thermal Switch) ومفتاح ضغط داخل غلاف الأنبوب المملوء بالزيت لمنع فرط التسخين.",
+    "حساسات الأقفال الكهرومغناطيسية ومستشعر تيار دوران المصعد (Rotor Stator Current Sensor)."
+  ],
+  "circuits": [
+    "محول جهد عالٍ وقنطرة تقويم داخل خزان زيت عازل مع مقسم جهد للتغذية الراجعة (kVp Feedback).",
+    "دائرة قيادة الفتيلة (Filament Inverter) المنظمة لتيار الأنبوب (mA).",
+    "دائرة بدء وتشغيل ملف المصعد الدوّار (Anode Rotor Starter & Brake Circuit)."
+  ],
+  "faults": [
+    {
+      "symptom": "عدم خروج أشعة عند الضغط على مفتاح التعرض مع خطأ (Rotor Fail / Prep Fault)",
+      "causes": [
+        "عطل في مكثف إزاحة الطور أو دائرة تشغيل المصعد الدوّار (Stator Board)",
+        "انقطاع في أحد أسلاك كابل ملف الساكن (Stator Cable) أو تلف محامل المصعد (Anode Bearings)",
+        "توقف زر التحضير (Prep Switch) في مقبض التعرض اليدوي"
+      ],
+      "diagnosisSteps": [
+        "الاستماع لصوت دوران المصعد عند الضغط نصف ضغطة (Prep) للتأكد من بدء الدوران",
+        "قياس مقاومة ملفات الساكن (Main وAuxiliary) وفحص مكثف البدء في لوحة Rotor",
+        "فحص استمرارية مفتاح التعرض ذي المرحلتين (Prep / Expose Handswitch)"
+      ]
+    },
+    {
+      "symptom": "تعتيم أو تباين ضعيف في الصورة أو عدم تطابق مجال الضوء مع مجال الأشعة",
+      "causes": [
+        "انحراف مرآة مصباح المُجمِّع (Collimator Mirror Misalignment) أو احتراق المصباح",
+        "انحراف معايرة kVp أو ضعف انبعاث الفتيلة مع تقادم الأنبوب",
+        "استخدام شبكة مانعة للتشتت (Grid) مقلوبة أو خارج المسافة البؤرية (SID)"
+      ],
+      "diagnosisSteps": [
+        "إجراء اختبار تطابق المجال الضوئي مع الإشعاعي باستخدام أداة الاختبار المعدنية (Collimator Test Tool)",
+        "قياس دقة kVp والزمن والخرج الإشعاعي بمقياس غير غازٍ (Non-Invasive X-Ray Multimeter)",
+        "التحقق من معايرة لوح الكاشف الرقمي (Dark/Gain Offset Calibration)"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "فحص الكابلات عالية الجهد ومفاتيح الأمان الميكانيكية والفرامل الكهرومغناطيسية شهرياً",
+      "فحص تطابق المجال الضوئي والإشعاعي للمُجمِّع ومعايرة الكاشف الرقمي دورياً",
+      "التحقق من سلامة التأريض الوقائي ومآزر الرصاص وحواجز الحماية الإشعاعية"
+    ],
+    "intervals": "فحص بصري وتشغيلي يومي، معايرة كاشف رقمي شهرية/ربع سنوية، وصيانة وقائية واختبار جودة إشعاعية كل 6–12 شهراً.",
+    "calibration": [
+      "قياس دقة الجهد (kVp) ضمن ±5% ودقة زمن التعرض وتكرارية الجرعة (Reproducibility)",
+      "قياس سماكة الطبقة النصفية (HVL) للتأكد من كفاية الترشيح الإجمالي",
+      "معايرة غرف AEC عبر سماكات مختلفة من ألواح المحاكاة (PMMA Phantoms)"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Technical Specifications for X-Ray Systems (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "Jerrold T. Bushberg et al. — The Essential Physics of Medical Imaging (X-Ray Production & Generators)",
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation",
+    "IEC 60601-2-54 (سلامة أجهزة الأشعة السينية للتصوير — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

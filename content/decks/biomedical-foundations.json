@@ -1,6 +1,6 @@
 {
   "id": "deck-biomed-core",
-  "version": 1,
+  "version": 2,
   "reviewStatus": "ai-draft",
   "sources": [
     {
@@ -8,17 +8,37 @@
       "license": "OWN"
     }
   ],
-  "tags": ["biomedical", "core", "safety", "ecg", "esu"],
+  "tags": [
+    "biomedical",
+    "core",
+    "safety",
+    "ecg",
+    "esu",
+    "ventilator",
+    "defibrillator",
+    "imaging",
+    "dialysis",
+    "laboratory",
+    "dsp"
+  ],
   "titleAr": "أساسيات الهندسة الطبية والأجهزة",
   "titleEn": "Biomedical Engineering Core",
-  "descriptionAr": "بطاقات تأسيسية في السلامة الكهربائية، تخطيط القلب، شاشات المراقبة، والكي الجراحي.",
+  "descriptionAr": "40 بطاقة جامعية تأسيسية تغطي السلامة الكهربائية، تخطيط القلب، التنفس الصناعي، الصدمات، التخدير، التصوير الطبي، الغسيل الكلوي، المختبر، ومعالجة الإشارات.",
   "cards": [
     {
       "id": "card-core-1",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["ecg", "basics"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ecg",
+        "basics"
+      ],
       "kind": "basic",
       "front": "ما هي السرعة القياسية لورق تخطيط القلب الكهربائي (ECG)؟",
       "back": "25 mm/s (وكل مربع كبير يساوي 0.2 ثانية، والمربع الصغير 0.04 ثانية)."
@@ -27,8 +47,16 @@
       "id": "card-core-2",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["ecg", "calc"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ecg",
+        "calc"
+      ],
       "kind": "cloze",
       "text": "عند سرعة ورق 25 mm/s، يُحسب معدل ضربات القلب بقسمة {{c1::300}} على عدد المربعات الكبيرة بين قمتي R-R."
     },
@@ -36,8 +64,16 @@
       "id": "card-core-3",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["safety", "electronics"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "safety",
+        "electronics"
+      ],
       "kind": "basic",
       "front": "ما الفرق الجوهري بين الصدمة الكبرى (Macroshock) والصدمة المجهرية (Microshock)؟",
       "back": "الصدمة الكبرى تمر عبر الجلد السليم وتحتاج تيارات بالملي أمبير، بينما الصدمة المجهرية تمر مباشرة إلى عضلة القلب (عبر قسطرة أو قطب داخلي) وتكون خطيرة عند عشرات الميكروأمبير."
@@ -46,8 +82,16 @@
       "id": "card-core-4",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["esu", "physics"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "esu",
+        "physics"
+      ],
       "kind": "cloze",
       "text": "في جهاز الكي الجراحي (ESU)، ترتبط خطورة الحروق عند قطب العودة بكثافة التيار المعطاة بالعلاقة {{c1::J = I / A}}؛ فكلما صغرت مساحة التلامس A زادت كثافة التيار."
     },
@@ -55,8 +99,16 @@
       "id": "card-core-5",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["esu", "or"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "esu",
+        "or"
+      ],
       "kind": "basic",
       "front": "ما الفرق بين موجتي القطع (Cut) والتخثير (Coag) في جهاز ESU؟",
       "back": "موجة القطع مستمرة (دورة عمل 100%) وبمعامل قمة منخفض، بينما موجة التخثير متقطعة (دورة عمل منخفضة) وبمعامل قمة مرتفع لتوليد حرارة تخثر الأنسجة."
@@ -65,8 +117,16 @@
       "id": "card-core-6",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["icu", "spo2"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "icu",
+        "spo2"
+      ],
       "kind": "basic",
       "front": "ما الطولان الموجيان المستخدمان عادةً في مجس قياس تشبع الأكسجين (SpO2)؟",
       "back": "الضوء الأحمر (حوالي 660 nm) والأشعة تحت الحمراء (حوالي 940 nm) للتمييز بين الهيموغلوبين المؤكسج وغير المؤكسج."
@@ -75,8 +135,16 @@
       "id": "card-core-7",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["electronics", "cmrr"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "electronics",
+        "cmrr"
+      ],
       "kind": "cloze",
       "text": "للتقليل من تداخل شبكة الكهرباء (50 Hz) في دائرة ECG، يجب استخدام مكبر قياس يتمتع بقيمة {{c1::CMRR}} مرتفعة."
     },
@@ -84,8 +152,16 @@
       "id": "card-core-8",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["dsp", "filters"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "dsp",
+        "filters"
+      ],
       "kind": "basic",
       "front": "ما وظيفة مرشح التمرير العالي (0.5 Hz) في مسار إشارة ECG؟",
       "back": "إزالة انجراف خط الأساس (Baseline Wander) الناتج عن التنفس وحركة الأقطاب دون تشويه مركب QRS."
@@ -94,8 +170,16 @@
       "id": "card-core-9",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["esu", "or"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "esu",
+        "or"
+      ],
       "kind": "basic",
       "front": "لماذا لا يحتاج وضع الكي ثنائي القطب (Bipolar) إلى لوح عودة (Return Electrode)؟",
       "back": "لأن التيار يمر مباشرة بين طرفي الملقط الجراحي عبر النسيج الممسوك فقط، ولا يعبر جسم المريض."
@@ -104,8 +188,16 @@
       "id": "card-core-10",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["maintenance", "troubleshooting"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "maintenance",
+        "troubleshooting"
+      ],
       "kind": "basic",
       "front": "عند ورود بلاغ «شاشة المراقبة تعمل لكن قراءة SpO2 مختفية»، ما أول خطوة منطقية في الفحص؟",
       "back": "فحص المجس الخارجي وتوصيلته والكابل (أكثر أسباب الأعطال شيوعاً) قبل الاشتباه بالوحدة الداخلية أو اللوحة الأم."
@@ -114,8 +206,16 @@
       "id": "card-core-11",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["electronics", "filters"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "electronics",
+        "filters"
+      ],
       "kind": "cloze",
       "text": "تردد القطع لمرشح RC بسيط يُحسب بالعلاقة {{c1::fc = 1 / (2 * pi * R * C)}}."
     },
@@ -123,11 +223,514 @@
       "id": "card-core-12",
       "version": 1,
       "reviewStatus": "ai-draft",
-      "sources": [{ "title": "Nabda Draft", "license": "OWN" }],
-      "tags": ["dsp", "adc"],
+      "sources": [
+        {
+          "title": "Nabda Draft",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "dsp",
+        "adc"
+      ],
       "kind": "basic",
       "front": "ما عدد مستويات التكميم في محوّل تناظري رقمي (ADC) بدقة 12 بت؟",
       "back": "4096 مستوى (2^12)، وقيمة أقل بت (LSB) تساوي Vref / 4096."
+    },
+    {
+      "id": "card-core-13",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "John G. Webster — Medical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ecg",
+        "electrodes"
+      ],
+      "kind": "basic",
+      "front": "لماذا يُفضَّل استخدام أقطاب الفضة/كلوريد الفضة (Ag/AgCl) في قياس الإشارات الحيوية مثل ECG؟",
+      "back": "لأنها أقطاب غير مستقطبة تقريباً (Non-polarizable)، فتقلل جهد النصف-خلية وضوضاء الحركة والانجراف عند الترددات المنخفضة."
+    },
+    {
+      "id": "card-core-14",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "John G. Webster — Medical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ecg",
+        "laws"
+      ],
+      "kind": "cloze",
+      "text": "حسب قانون أينتهوفن (Einthoven's Law) في تخطيط القلب، العلاقة بين الاتجاهات الطرفية الثلاثة هي {{c1::Lead II = Lead I + Lead III}}."
+    },
+    {
+      "id": "card-core-15",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "John G. Webster — Medical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ecg",
+        "bandwidth"
+      ],
+      "kind": "basic",
+      "front": "ما الفرق بين عرض النطاق الترددي لوضع التشخيص (Diagnostic) ووضع المراقبة (Monitor) في ECG؟",
+      "back": "وضع التشخيص: 0.05–150 Hz للحفاظ على شكل قطعة ST دون تشويه، بينما وضع المراقبة: 0.5–40 Hz لتقليل ضوضاء الحركة والعضلات."
+    },
+    {
+      "id": "card-core-16",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "John G. Webster — Medical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ibp",
+        "sensors"
+      ],
+      "kind": "basic",
+      "front": "ما المبدأ الكهربائي المستخدم في مجس قياس ضغط الدم الغازي (IBP Transducer)؟",
+      "back": "قنطرة ويتستون (Wheatstone Bridge) من مقاومات انفعال كهرومقاومة (Piezoresistive Strain Gauges) تحوّل تغيّر ضغط الدم إلى فرق جهد خطي."
+    },
+    {
+      "id": "card-core-17",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "John G. Webster — Medical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ecg",
+        "electronics"
+      ],
+      "kind": "cloze",
+      "text": "وظيفة دائرة {{c1::Driven Right Leg (DRL)}} في أجهزة ECG هي تقليل جهد الوضع المشترك (50/60 Hz) وتحسين أمان المريض عبر تغذية راجعة عكسية."
+    },
+    {
+      "id": "card-core-18",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "IEC 60601-1 / WHO Medical Devices Principles (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "safety",
+        "iec60601"
+      ],
+      "kind": "basic",
+      "front": "ما الفرق بين أجهزة الفئة الأولى (Class I) والفئة الثانية (Class II) في السلامة الكهربائية الطبية؟",
+      "back": "Class I تعتمد على عزل أساسي + تأريض وقائي (PE) للهيكل المعدني، بينما Class II تعتمد على عزل مزدوج أو مقوّى (رمز المربعين المتداخلين) ولا تحتاج سلك تأريض."
+    },
+    {
+      "id": "card-core-19",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "IEC 60601-1 / WHO Medical Devices Principles (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "safety",
+        "iec60601"
+      ],
+      "kind": "cloze",
+      "text": "الأجزاء التطبيقية الملامسة للقلب مباشرةً تُصنَّف {{c1::Type CF}} (رمز القلب داخل مربع)، وحد تيار تسرب المريض المسموح لها في الحالة الطبيعية هو {{c2::10 µA}}."
+    },
+    {
+      "id": "card-core-20",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ventilator",
+        "icu"
+      ],
+      "kind": "basic",
+      "front": "ما وظيفة ضغط نهاية الزفير الموجب (PEEP) في جهاز التنفس الصناعي؟",
+      "back": "إبقاء ضغط موجب داخل الرئتين في نهاية الزفير لمنع انخماص الحويصلات الهوائية (Atelectasis) وتحسين تبادل الأكسجين."
+    },
+    {
+      "id": "card-core-21",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ventilator",
+        "icu"
+      ],
+      "kind": "basic",
+      "front": "ما الفرق الجوهري بين نمط التهوية VCV ونمط PCV في جهاز التنفس الصناعي؟",
+      "back": "في VCV يُضبط الحجم المدي ثابتاً ويتغير الضغط حسب مطاوعة الرئة، بينما في PCV يُضبط الضغط ثابتاً ويتغير الحجم المدي حسب مقاومة ومطاوعة الرئة."
+    },
+    {
+      "id": "card-core-22",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "defibrillator",
+        "physics"
+      ],
+      "kind": "cloze",
+      "text": "الطاقة المخزّنة في مكثف جهاز الصدمات الكهربائية تُحسب بالقانون {{c1::E = 0.5 × C × V²}}."
+    },
+    {
+      "id": "card-core-23",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "defibrillator",
+        "cardiology"
+      ],
+      "kind": "basic",
+      "front": "لماذا يجب تزامن صدمة تقويم النظم (Synchronized Cardioversion) مع قمة موجة R؟",
+      "back": "لتجنب تفريغ الصدمة على موجة T (الفترة الحساسة للقلب) التي قد تُدخل المريض في رجفان بطيني قاتل (R-on-T)."
+    },
+    {
+      "id": "card-core-24",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "defibrillator",
+        "cardiology"
+      ],
+      "kind": "basic",
+      "front": "لماذا تتفوق موجة الصدمة ثنائية الطور (Biphasic) على أحادية الطور (Monophasic)؟",
+      "back": "لأنها تحقق إزالة الرجفان بنجاح باستخدام طاقة أقل وتيار ذروة أخفض، مما يقلل الضرر الحراري والكهربائي لعضلة القلب."
+    },
+    {
+      "id": "card-core-25",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "anesthesia",
+        "or"
+      ],
+      "kind": "basic",
+      "front": "ما وظيفة جير الصودا (Soda Lime) داخل دائرة التنفس شبه المغلقة في جهاز التخدير؟",
+      "back": "امتصاص غاز ثاني أكسيد الكربون (CO2) من هواء الزفير للسماح بإعادة تدوير الأكسجين وبخار المخدّر بأمان."
+    },
+    {
+      "id": "card-core-26",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "anesthesia",
+        "safety"
+      ],
+      "kind": "cloze",
+      "text": "وظيفة نظام {{c1::Hypoxic Guard / Fail-Safe}} في جهاز التخدير هي منع إيصال مزيج غازي يحتوي على نسبة أكسجين أقل من الحد الآمن (عادةً 25% مع N2O)."
+    },
+    {
+      "id": "card-core-27",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "Jerrold T. Bushberg et al. — Essential Physics of Medical Imaging (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "xray",
+        "radiology"
+      ],
+      "kind": "basic",
+      "front": "ما الفرق بين تأثير كل من kVp و mAs على حزمة الأشعة السينية؟",
+      "back": "kVp يتحكم بطاقة الفوتونات وقدرة الاختراق والتباين (Quality)، بينما mAs يتحكم بعدد الفوتونات وكثافة الصورة والجرعة (Quantity)."
+    },
+    {
+      "id": "card-core-28",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "Jerrold T. Bushberg et al. — Essential Physics of Medical Imaging (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "xray",
+        "radiology"
+      ],
+      "kind": "basic",
+      "front": "لماذا يُصنع المصعد (Anode) في أنبوب الأشعة السينية من التنغستن ويكون دوّاراً؟",
+      "back": "التنغستن له عدد ذري مرتفع (Z = 74) ودرجة انصهار عالية جداً، والدوران يوزع الحرارة الهائلة (99% من الطاقة) على مسار واسع بدل نقطة واحدة."
+    },
+    {
+      "id": "card-core-29",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "Jerrold T. Bushberg et al. — Essential Physics of Medical Imaging (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ct",
+        "radiology"
+      ],
+      "kind": "cloze",
+      "text": "على مقياس وحدات هاونسفيلد (HU) في التصوير المقطعي، قيمة الماء النقي تساوي {{c1::0 HU}} وقيمة الهواء تساوي {{c2::-1000 HU}}."
+    },
+    {
+      "id": "card-core-30",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "Jerrold T. Bushberg et al. — Essential Physics of Medical Imaging (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ct",
+        "radiology"
+      ],
+      "kind": "basic",
+      "front": "ما أبرز سبب هندسي لظهور الحلقات الدائرية (Ring Artifact) في صور CT؟",
+      "back": "انحراف معايرة أو تلف عنصر كاشف واحد في مصفوفة الكواشف (DAS)، وغالباً ما يكون أول إجراء فحص هو معايرة الهواء (Air Calibration)."
+    },
+    {
+      "id": "card-core-31",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "Jerrold T. Bushberg et al. — Essential Physics of Medical Imaging (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "mri",
+        "radiology"
+      ],
+      "kind": "cloze",
+      "text": "تردد لارمور لبروتونات الهيدروجين في جهاز MRI ذي مجال 1.5 T يساوي تقريباً {{c1::63.9 MHz}} (حيث γ ≈ 42.58 MHz/T)."
+    },
+    {
+      "id": "card-core-32",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "Jerrold T. Bushberg et al. — Essential Physics of Medical Imaging (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "mri",
+        "safety"
+      ],
+      "kind": "basic",
+      "front": "ما المقصود بظاهرة Quench في جهاز الرنين المغناطيسي فائق التوصيل وما خطرها؟",
+      "back": "فقدان مفاجئ للتوصيل الفائق يؤدي لغليان سريع للهيليوم السائل وتحوله لغاز كثيف يزيح الأكسجين؛ لذا يُصرَّف عبر أنبوب Quench خارج المبنى وتُزود الغرفة بحساس O2."
+    },
+    {
+      "id": "card-core-33",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "Jerrold T. Bushberg et al. — Essential Physics of Medical Imaging (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "ultrasound",
+        "rehab"
+      ],
+      "kind": "basic",
+      "front": "لماذا يُعدّ هلام الاقتران الصوتي (Coupling Gel) ضرورياً في التصوير والعلاج بالموجات فوق الصوتية؟",
+      "back": "لأن الفارق الهائل في الممانعة الصوتية بين الرأس والهواء يعكس أكثر من 99% من الطاقة الصوتية، فيطرد الجل الهواء ويسمح بنفاذ الموجات إلى الأنسجة."
+    },
+    {
+      "id": "card-core-34",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "dialysis",
+        "safety"
+      ],
+      "kind": "basic",
+      "front": "ماذا يفعل جهاز الغسيل الكلوي فور رصد فقاعات هواء عبر الكاشف فوق الصوتي في الخط الوريدي؟",
+      "back": "يوقف مضخة الدم فوراً ويغلق الملقط الوريدي الأوتوماتيكي (Venous Clamp) ويطلق إنذاراً حرجاً لمنع الانصمام الهوائي القاتل."
+    },
+    {
+      "id": "card-core-35",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "dialysis",
+        "maintenance"
+      ],
+      "kind": "basic",
+      "front": "ما الفرق بين مبدأ عمل كاشف الهواء وكاشف تسرب الدم في جهاز الغسيل الكلوي؟",
+      "back": "كاشف الهواء يعمل بالموجات فوق الصوتية على خط الدم الوريدي، بينما كاشف تسرب الدم يعمل ضوئياً (Optical) على خط تصريف محلول الغسيل."
+    },
+    {
+      "id": "card-core-36",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "laboratory",
+        "cbc"
+      ],
+      "kind": "basic",
+      "front": "كيف يميّز جهاز تحليل الدم الشامل (CBC) بين حجم الخلايا وعددها وفق مبدأ كولتر؟",
+      "back": "عدد نبضات الجهد المتولدة عند مرور الخلايا عبر الفتحة يساوي عدد الخلايا، بينما يتناسب ارتفاع (سعة) كل نبضة طردياً مع حجم الخلية."
+    },
+    {
+      "id": "card-core-37",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "laboratory",
+        "centrifuge"
+      ],
+      "kind": "cloze",
+      "text": "تعتمد قوة الطرد المركزي النسبية (RCF) طردياً على نصف القطر وعلى {{c1::مربع سرعة الدوران (RPM²)}}."
+    },
+    {
+      "id": "card-core-38",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "R. S. Khandpur — Handbook of Biomedical Instrumentation (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "rehab",
+        "tens"
+      ],
+      "kind": "basic",
+      "front": "لماذا يجب أن تكون نبضات جهاز TENS متوازنة الشحنة (Charge-Balanced Biphasic)؟",
+      "back": "لتجعل متوسط التيار المستمر (Net DC) مساوياً للصفر، مما يمنع التحليل الكهربائي والتهيج والحروق الكيميائية تحت الأقطاب."
+    },
+    {
+      "id": "card-core-39",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "Rangaraj M. Rangayyan — Biomedical Signal Analysis (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "dsp",
+        "sampling"
+      ],
+      "kind": "cloze",
+      "text": "حسب مبرهنة نايكويست (Nyquist)، لمنع التداخل الطيفي (Aliasing) يجب أن يكون تردد أخذ العينات fs على الأقل {{c1::ضعف أعلى تردد في الإشارة (2 × fmax)}}."
+    },
+    {
+      "id": "card-core-40",
+      "version": 1,
+      "reviewStatus": "ai-draft",
+      "sources": [
+        {
+          "title": "IEC 60601-1 / WHO Medical Devices Principles (صياغة أصلية — نبضة)",
+          "license": "OWN"
+        }
+      ],
+      "tags": [
+        "maintenance",
+        "qa"
+      ],
+      "kind": "basic",
+      "front": "ما الفرق بين الصيانة الوقائية (PM) وفحص القبول (Acceptance Testing)؟",
+      "back": "فحص القبول يُجرى مرة واحدة عند استلام الجهاز الجديد قبل دخوله الخدمة السريرية للتحقق من مطابقته للمواصفات والسلامة، بينما الصيانة الوقائية تُجرى دورياً طوال عمر الجهاز لمنع الأعطال."
     }
   ]
 }

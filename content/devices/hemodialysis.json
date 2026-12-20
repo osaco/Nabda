@@ -1,0 +1,164 @@
+{
+  "id": "hemodialysis",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "dialysis",
+    "hemodialysis",
+    "ultrafiltration",
+    "safety"
+  ],
+  "nameAr": "جهاز الغسيل الكلوي",
+  "nameEn": "Hemodialysis Machine",
+  "departmentId": "dialysis",
+  "summary": "جهاز دعم حياة يعوّض وظيفة الكليتين لدى مرضى الفشل الكلوي عبر ضخ الدم خارج الجسم عبر مرشّح ألياف جوفاء (Dialyzer) لإزالة السموم (اليوريا والكرياتينين) وضبط الأملاح وسحب السوائل الزائدة.",
+  "principle": "تسحب مضخة دم تمعجية (Peristaltic Blood Pump) دم المريض بمعدل 200–450 mL/min نحو مرشح الغسيل (Dialyzer)، بينما يجهّز القسم الهيدروليكي محلول الغسيل (Dialysate) بمزج ماء نقي (RO Water) مع مركزات الحمض والبيكربونات عند درجة حرارة قريبة من 37°C وموصلية مضبوطة، ويدفعه في اتجاه معاكس لتدفق الدم (Counter-Current Flow). تنتقل السموم بالانتشار (Diffusion) وتُسحب السوائل الزائدة بفرق الضغط عبر الغشاء (Ultrafiltration / TMP) تحت حماية منظومة أمان صارمة تشمل كاشف فقاعات الهواء وكاشف تسرب الدم.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "blood-pump",
+        "labelAr": "مضخة الدم والهيبارين",
+        "labelEn": "Peristaltic Blood & Heparin Pump",
+        "info": "تضخ الدم دون ملامسته مباشرة عبر أنبوب مرن مع مضخة هيبارين لمنع التجلط داخل الدائرة."
+      },
+      {
+        "id": "dialyzer",
+        "labelAr": "مرشّح الغسيل الكلوي",
+        "labelEn": "Hollow-Fiber Dialyzer",
+        "info": "غشاء شبه منفذ يتيح تبادل السموم والأملاح بالانتشار وسحب السوائل الزائدة بالترشيح الفائق."
+      },
+      {
+        "id": "hydraulics",
+        "labelAr": "تحضير ومزج محلول الغسيل",
+        "labelEn": "RO Water, Heater & Proportioning",
+        "info": "يسخن ماء التناضح العكسي (RO) ويزيل الغازات المذابة ويمزجه بنسب دقيقة مع المركزات."
+      },
+      {
+        "id": "uf-control",
+        "labelAr": "نظام التحكم بالترشيح الفائق",
+        "labelEn": "Balancing Chamber & UF Pump",
+        "info": "غرف موازنة حجمية تضمن دقة كمية السوائل المسحوبة من المريض وتراقب الضغط عبر الغشاء (TMP)."
+      },
+      {
+        "id": "air-detector",
+        "labelAr": "كاشف الهواء والملقط الوريدي",
+        "labelEn": "Ultrasonic Air Detector & Clamp",
+        "info": "يرصد أي فقاعات هواء في الخط الوريدي فيوقف مضخة الدم ويغلق الملقط الوريدي فوراً لمنع الانصمام الهوائي."
+      },
+      {
+        "id": "blood-leak",
+        "labelAr": "كاشف تسرب الدم والموصلية",
+        "labelEn": "Optical Blood Leak & Conductivity",
+        "info": "يرصد وجود دم في محلول الغسيل الخارج (تمزق الغشاء) ويتحقق من سلامة تركيز الأملاح ودرجة الحرارة."
+      }
+    ],
+    "edges": [
+      {
+        "from": "blood-pump",
+        "to": "dialyzer",
+        "signal": "Arterial Blood Flow"
+      },
+      {
+        "from": "hydraulics",
+        "to": "dialyzer",
+        "signal": "37°C Dialysate"
+      },
+      {
+        "from": "dialyzer",
+        "to": "air-detector",
+        "signal": "Venous Blood Return"
+      },
+      {
+        "from": "dialyzer",
+        "to": "blood-leak",
+        "signal": "Spent Dialysate"
+      },
+      {
+        "from": "uf-control",
+        "to": "hydraulics",
+        "signal": "TMP & UF Control"
+      },
+      {
+        "from": "blood-leak",
+        "to": "uf-control",
+        "signal": "Bypass / Alarm"
+      }
+    ]
+  },
+  "sensors": [
+    "كاشف فقاعات الهواء بالموجات فوق الصوتية (Ultrasonic Air Bubble Detector) على الخط الوريدي.",
+    "كاشف تسرب الدم الضوئي (Optical Blood Leak Detector) على خط تصريف محلول الغسيل.",
+    "حساسات الموصلية الكهربائية (Conductivity) ودرجة الحرارة (NTC Thermistors) وحساسات الضغط الشرياني والوريدي ومحلول الغسيل."
+  ],
+  "circuits": [
+    "دائرة الحماية الفورية لإيقاف مضخة الدم وإغلاق الملقط الوريدي (Fail-Safe Venous Clamp Solenoid).",
+    "دائرة تحكم حراري PID للسخان مع حماية مزدوجة ومستقلة لتحويل المسار (Bypass Valve) عند انحراف الحرارة أو الموصلية.",
+    "نظام تحكم مزدوج (Control CPU + Protective Supervisor CPU) لمطابقة قراءات السلامة بشكل مستقل."
+  ],
+  "faults": [
+    {
+      "symptom": "إنذار انحراف الموصلية (Conductivity Alarm) وتحويل محلول الغسيل لمسار التجاوز (Bypass)",
+      "causes": [
+        "نفاد عبوة المركز الحمضي أو البيكربونات أو التواء أنبوب السحب",
+        "انسداد أو تسرب هواء في مضخات المزج (Proportioning Pumps)",
+        "انخفاض ضغط ماء التناضح العكسي (RO Water Supply) أو انحراف حساس الموصلية"
+      ],
+      "diagnosisSteps": [
+        "التحقق من وجود المركزات الصحيحة وسلامة أنابيب السحب وضغط مدخل ماء RO",
+        "التحقق من قراءة الموصلية الفعلية باستخدام مقياس موصلية ودرجة حرارة خارجي معاير",
+        "فحص مضخات المزج وإجراء معايرة لحساس الموصلية عند ثبوت الانحراف"
+      ]
+    },
+    {
+      "symptom": "إنذار كاشف تسرب الدم (Blood Leak Alarm) مع بقاء سائل التصريف صافياً (إنذار كاذب)",
+      "causes": [
+        "اتساخ أو تكلّس العدسة الزجاجية لحجرة كاشف تسرب الدم",
+        "وجود فقاعات هواء كثيفة في خط التصريف بسبب ضعف إزالة الغازات (Deaeration Pump)",
+        "توقف مرشح الغسيل عن السلامة فعلياً (يجب استبعاده أولاً بشريط فحص الدم)"
+      ],
+      "diagnosisSteps": [
+        "فحص عينة من سائل التصريف بشريط كشف الدم (Blood Test Strip) أولاً لاستبعاد تمزق الغشاء الفعلي",
+        "إجراء دورة تعقيم وإزالة تكلّس (Decalcification / Citric Acid Rinse) وتنظيف حجرة الكاشف الضوئي",
+        "فحص ضغط مضخة إزالة الغازات (Deaeration Pressure) وإعادة معايرة كاشف تسرب الدم"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "إجراء التعقيم الحراري/الكيميائي وإزالة التكلّس (Heat/Chemical Disinfection & Rinse) بين الجلسات أو يومياً حسب البروتوكول",
+      "فحص وتنظيف مرشحات مدخل الماء وحجرة كاشف تسرب الدم وفحص بكرات مضخة الدم",
+      "استبدال مرشحات السموم الداخلية (Endotoxin Filters) والأغشية الهيدروليكية في مواعيدها المحددة"
+    ],
+    "intervals": "تعقيم يومي واختبار ذاتي قبل كل مريض، صيانة وقائية ومعايرة كل 3–6 أشهر (أو كل 1000–2000 ساعة تشغيل).",
+    "calibration": [
+      "معايرة الموصلية (mS/cm) ودرجة الحرارة (37°C ± 0.5°C) وpH بمقياس مرجعي معاير",
+      "التحقق من دقة حجم الترشيح الفائق (UF Volumetric Accuracy) وضغوط الخط الشرياني والوريدي",
+      "اختبار كاشف الهواء والملقط الوريدي وكاشف تسرب الدم وفحص السلامة الكهربائية حسب IEC 60601-2-16"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Medical Devices — Hemodialysis Technical Reference (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation (Hemodialysis Machines)",
+    "John G. Webster — Medical Instrumentation: Application and Design",
+    "IEC 60601-2-16 (متطلبات السلامة والأداء لأجهزة الغسيل الكلوي — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

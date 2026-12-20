@@ -1,0 +1,163 @@
+{
+  "id": "tens",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "rehab",
+    "tens",
+    "stimulation",
+    "pain"
+  ],
+  "nameAr": "جهاز التحفيز الكهربائي للأعصاب",
+  "nameEn": "TENS Unit",
+  "departmentId": "rehab",
+  "summary": "جهاز علاج طبيعي محمول أو مكتبي يطبّق نبضات كهربائية منخفضة الشدة عبر أقطاب جلدية سطحية لتسكين الألم الحاد والمزمن دون تدخل جراحي أو دوائي.",
+  "principle": "يرسل الجهاز نبضات تيار ثنائية الطور متوازنة الشحنة (Charge-Balanced Biphasic Pulses) بتردد نموذجي بين 2–150 Hz وعرض نبضة 50–300 µs. في النمط التقليدي عالي التردد يُحفَّز الألياف العصبية الحسية السريعة (A-beta) لإغلاق بوابة انتقال إشارات الألم في الحبل الشوكي (نظرية البوابة — Gate Control Theory)، وفي النمط منخفض التردد يُحفَّز إفراز الإندورفينات الطبيعية. يضمن توازن الشحنة (متوسط DC = صفر) عدم حدوث تفاعل كيميائي أو حرق تحت القطب.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "power-bat",
+        "labelAr": "مصدر الطاقة ومنظم الجهد",
+        "labelEn": "Battery / Isolated Power",
+        "info": "بطارية داخلية أو محول طبي معزول مع دائرة رفع جهد (Boost) للتغلب على مقاومة الجلد."
+      },
+      {
+        "id": "pulse-gen",
+        "labelAr": "مولّد النبضات الرقمي",
+        "labelEn": "MCU Pulse Generator",
+        "info": "يضبط التردد (Hz) وعرض النبضة (µs) ونمط التعديل (Continuous, Burst, Modulated) وزمن الجلسة."
+      },
+      {
+        "id": "cc-stage",
+        "labelAr": "مرحلة الخرج ثابت التيار",
+        "labelEn": "Constant-Current Output Stage",
+        "info": "تحافظ على ثبات التيار المضبوط (بالملي أمبير) رغم تغيّر ممانعة الجلد والقطب."
+      },
+      {
+        "id": "iso-xfmr",
+        "labelAr": "محول العزل وتوازن الشحنة",
+        "labelEn": "Output Isolation Transformer",
+        "info": "يعزل قنوات الخرج كهربائياً عن الدائرة الرئيسية ويمنع مرور أي مركبة تيار مستمر (DC) للمريض."
+      },
+      {
+        "id": "lead-detect",
+        "labelAr": "كاشف انقطاع القطب",
+        "labelEn": "Open-Lead Safety Detector",
+        "info": "يرصد انفصال القطب عن الجلد ويخفض الشدة تلقائياً لتجنب صدمة مفاجئة عند إعادة التوصيل."
+      },
+      {
+        "id": "electrodes",
+        "labelAr": "الأقطاب السطحية",
+        "labelEn": "Self-Adhesive Surface Electrodes",
+        "info": "أقطاب هيدروجيل موصلة توزع التيار بانتظام على الجلد حول موضع الألم."
+      }
+    ],
+    "edges": [
+      {
+        "from": "power-bat",
+        "to": "pulse-gen",
+        "signal": "Regulated DC"
+      },
+      {
+        "from": "pulse-gen",
+        "to": "cc-stage",
+        "signal": "PWM / Pulse Timing"
+      },
+      {
+        "from": "cc-stage",
+        "to": "iso-xfmr",
+        "signal": "Biphasic Current"
+      },
+      {
+        "from": "iso-xfmr",
+        "to": "lead-detect",
+        "signal": "Isolated Output"
+      },
+      {
+        "from": "lead-detect",
+        "to": "electrodes",
+        "signal": "Stimulation Pulses"
+      },
+      {
+        "from": "lead-detect",
+        "to": "pulse-gen",
+        "signal": "Open-Circuit Flag"
+      }
+    ]
+  },
+  "sensors": [
+    "دائرة استشعار تيار الخرج (Current Sense Resistor) لضبط الخرج ثابت التيار وكشف الدائرة المفتوحة.",
+    "حساس جهد البطارية للإنذار ومنع هبوط الخرج المفاجئ أثناء الجلسة.",
+    "مفاتيح أو مشفرات رقمية لضبط الشدة تبدأ دائماً من الصفر عند التشغيل (Zero-Start Safety)."
+  ],
+  "circuits": [
+    "جسر H أو محول نبضي (Pulse Transformer) لتوليد نبضات ثنائية الطور متماثلة أو غير متماثلة متوازنة الشحنة.",
+    "مكثف ربط تسلسلي (DC-Blocking Capacitor) لمنع أي تيار مستمر قد يسبب حروقاً كيميائية.",
+    "محدد تيار أقصى في العتاد (Hardware Current Limiter) للسلامة الفائقة."
+  ],
+  "faults": [
+    {
+      "symptom": "انقطاع الإحساس بالتحفيز في إحدى القنوات أو إحساس متقطع ولاذع",
+      "causes": [
+        "جفاف طبقة الهيدروجيل في الأقطاب السطحية مما يرفع المقاومة ويزيد كثافة التيار موضعياً",
+        "تقطع داخلي في أسلاك التوصيل (Lead Wires) عند نقاط الانحناء",
+        "هبوط شحنة البطارية أو تلف مقبس القناة"
+      ],
+      "diagnosisSteps": [
+        "اختبار القناة باستخدام أسلاك وأقطاب جديدة على مقاومة حمل اختبارية (مثل 500 Ω أو 1 kΩ)",
+        "فحص استمرارية أسلاك الأقطاب بجهاز الأوميتر أثناء تحريك السلك",
+        "قياس شكل الموجة والتيار على راسم الإشارة (Oscilloscope) عبر حمل 500 Ω للتأكد من سلامة مرحلة الخرج"
+      ]
+    },
+    {
+      "symptom": "ارتفاع مفاجئ أو عدم استقرار في شدة الخرج عند تحريك مفتاح الشدة",
+      "causes": [
+        "تآكل أو اتساخ المقاومة المتغيرة (Potentiometer) لضبط الشدة",
+        "عطل في دائرة الاستشعار الراجعة للتيار"
+      ],
+      "diagnosisSteps": [
+        "إيقاف استخدام الجهاز سريرياً فوراً لمنع إيذاء المريض",
+        "فحص خطية مقاومة الضبط واستبدالها في حال وجود قفزات مقاومة",
+        "التحقق من خاصية البدء من الصفر (Zero-Start) ومراقبة الخرج على راسم الإشارة"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "فحص أسلاك الأقطاب والمقابس وحالة الأقطاب اللاصقة قبل كل جلسة",
+      "تنظيف هيكل الجهاز والتحقق من سلامة حجرة البطارية ومفاتيح الشدة",
+      "اختبار شكل الموجة والتردد وعرض النبضة وتوازن الشحنة سنوياً"
+    ],
+    "intervals": "فحص بصري قبل كل استخدام، وفحص أداء وسلامة كهربائية كل 6–12 شهراً.",
+    "calibration": [
+      "قياس التردد (Hz) وعرض النبضة (µs) وتيار الذروة على حمل قياسي 500 Ω باستخدام راسم إشارة",
+      "التحقق من أن مركبة التيار المستمر (Net DC Component) تساوي صفراً تقريباً",
+      "اختبار السلامة الكهربائية لتيار التسرب (للأجهزة العاملة على شبكة الكهرباء) حسب IEC 60601-2-10"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Rehabilitation & Assistive Technology — Electrotherapy Reference (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation (Therapeutic Stimulators / TENS)",
+    "John G. Webster — Medical Instrumentation: Application and Design",
+    "IEC 60601-2-10 (سلامة محفزات الأعصاب والعضلات — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

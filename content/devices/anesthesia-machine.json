@@ -1,0 +1,164 @@
+{
+  "id": "anesthesia-machine",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Technical Principles",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": [
+    "or",
+    "anesthesia",
+    "vaporizer",
+    "ventilator"
+  ],
+  "nameAr": "جهاز التخدير",
+  "nameEn": "Anesthesia Machine",
+  "departmentId": "or",
+  "summary": "نظام متكامل في غرفة العمليات يمزج الغازات الطبية (O2 وN2O والهواء) مع أبخرة المواد المخدّرة بتركيزات دقيقة، ويوفر تهوية ميكانيكية للمريض مع امتصاص ثاني أكسيد الكربون ومراقبة الغازات.",
+  "principle": "تُخفَّض ضغوط الغازات الطبية القادمة من الشبكة المركزية أو الأسطوانات الاحتياطية عبر منظمات ضغط وصمامات أمان (مثل Fail-Safe لمنع نقص الأكسجين)، ثم يُضبط تدفقها عبر مقياسات تدفق (Flowmeters) قبل مرور جزء من التدفق داخل مبخّر معاير (Variable-Bypass Vaporizer) لإشباعه بالبخار المخدّر (مثل Sevoflurane أو Isoflurane). ينتقل المزيج إلى دائرة تنفس شبه مغلقة (Circle System) تحتوي على ممتص CO2 (جير الصودا) وصمامات أحادية الاتجاه وجهاز تنفس مدمج، مع نظام تصريف للغازات الفائضة (AGSS).",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "gas-supply",
+        "labelAr": "مصادر الغاز والمنظمات",
+        "labelEn": "Gas Supply & Regulators",
+        "info": "مداخل O2 وN2O والهواء الطبي من الشبكة والأسطوانات مع منظمات ضغط ونظام منع نقص الأكسجين (Hypoxic Guard)."
+      },
+      {
+        "id": "flowmeters",
+        "labelAr": "مقياسات التدفق",
+        "labelEn": "Flowmeters & Proportioning",
+        "info": "تضبط معدل تدفق كل غاز بدقة وتمنع إعطاء تركيز أكسجين أقل من الحد الآمن (عادةً 25% مع N2O)."
+      },
+      {
+        "id": "vaporizer",
+        "labelAr": "المبخّر المخدّر",
+        "labelEn": "Calibrated Vaporizer",
+        "info": "يحوّل المخدّر السائل إلى بخار بنسبة مئوية مضبوطة مع تعويض حراري للحفاظ على ثبات التركيز."
+      },
+      {
+        "id": "circle-system",
+        "labelAr": "دائرة التنفس وممتص CO2",
+        "labelEn": "Circle System & Soda Lime",
+        "info": "تعيد تدوير الغاز بعد امتصاص CO2 عبر جير الصودا وتحتوي على صمام APL وصمامات شهيق وزفير أحادية الاتجاه."
+      },
+      {
+        "id": "anesthesia-vent",
+        "labelAr": "منفّس التخدير",
+        "labelEn": "Anesthesia Ventilator",
+        "info": "يدفع المزيج الغازي عبر منفاخ (Bellows) أو مكبس كهربائي وفق الحجم أو الضغط المضبوط."
+      },
+      {
+        "id": "agss-monitor",
+        "labelAr": "التصريف ومراقبة الغازات",
+        "labelEn": "AGSS & Gas Monitoring",
+        "info": "يسحب الغازات الزائدة خارج غرفة العمليات (AGSS) ويراقب O2 وEtCO2 وتركيز المخدّر."
+      }
+    ],
+    "edges": [
+      {
+        "from": "gas-supply",
+        "to": "flowmeters",
+        "signal": "Regulated O2/Air/N2O"
+      },
+      {
+        "from": "flowmeters",
+        "to": "vaporizer",
+        "signal": "Fresh Gas Flow"
+      },
+      {
+        "from": "vaporizer",
+        "to": "circle-system",
+        "signal": "Anesthetic Vapor"
+      },
+      {
+        "from": "anesthesia-vent",
+        "to": "circle-system",
+        "signal": "Mechanical Ventilation"
+      },
+      {
+        "from": "circle-system",
+        "to": "agss-monitor",
+        "signal": "Exhaust & Gas Sample"
+      },
+      {
+        "from": "agss-monitor",
+        "to": "anesthesia-vent",
+        "signal": "Alarm Feedback"
+      }
+    ]
+  },
+  "sensors": [
+    "خلية أكسجين (Galvanic أو Paramagnetic O2 Sensor) في الفرع الشهيقي للتحقق من FiO2 الفعلي.",
+    "حساس كابنوغرافي بالأشعة تحت الحمراء (Infrared Capnography / Multi-Gas Bench) لقياس EtCO2 وتركيز الغاز المخدّر.",
+    "حساسات ضغط مجرى الهواء (Paw) وتدفق (Flow) في دائرة المريض ومراقبة ضغط مداخل الغازات."
+  ],
+  "circuits": [
+    "وحدة تحكم إلكترونية بالمنفّس والصمامات التناسبية مع شاشة مراقبة وإنذارات سمعية وبصرية.",
+    "نظام إنذار انخفاض ضغط الأكسجين (O2 Supply Failure Alarm) الميكانيكي والإلكتروني المستقل.",
+    "وحدة تغذية طبية مع بطارية احتياطية لضمان استمرار التهوية والمراقبة عند انقطاع الكهرباء."
+  ],
+  "faults": [
+    {
+      "symptom": "ارتفاع تدريجي في CO2 الشهيقي (Inspired CO2 > 0 mmHg) أثناء الجراحة",
+      "causes": [
+        "تَشبّع حبيبات جير الصودا (Exhausted Soda Lime) في علبة الامتصاص",
+        "عطل أو تعلّق في صمام الشهيق أو الزفير أحادي الاتجاه (Unidirectional Valve)",
+        "تسريب داخلي في مسار تجاوز ممتص CO2"
+      ],
+      "diagnosisSteps": [
+        "فحص لون حبيبات جير الصودا وحرارة العلبة واستبدالها فوراً عند التشبع",
+        "معاينة حركة قرصي صمامي الشهيق والزفير عبر الغطاء الشفاف للتأكد من إحكام الإغلاق",
+        "إجراء اختبار التسريب والامتثال للدائرة التنفسية (Leak Test)"
+      ]
+    },
+    {
+      "symptom": "فشل اختبار التسريب قبل العملية أو هبوط المنفاخ (Bellows Collapse)",
+      "causes": [
+        "تسريب في علبة ممتص CO2 أو جوان (Gasket) غير محكم بعد الاستبدال",
+        "بقاء صمام APL مفتوحاً أو عطل في صمام تصريف AGSS",
+        "تركيب المبخّر بشكل غير محكم على قضيب التثبيت (Selectatec Mount O-rings)"
+      ],
+      "diagnosisSteps": [
+        "فحص حلقات الإحكام (O-rings) خلف المبخّر وعند علبة ممتص CO2",
+        "إغلاق صمام APL وضغط الدائرة إلى 30 cmH2O ومراقبة ثبات المقياس",
+        "عزل المبخّر واختبار الدائرة بدونه لتحديد موضع التسريب بدقة"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "إجراء قائمة الفحص قبل الاستخدام (Pre-Use Checkout) يومياً وتشمل التسريب وإنذار O2 وجير الصودا",
+      "استبدال فلاتر الغاز وحلقات O-rings وتنظيف مصيدة الماء لخط قياس الغازات دورياً",
+      "فحص نظام تصريف الغازات الفائضة (AGSS) والبطارية الاحتياطية شهرياً"
+    ],
+    "intervals": "فحص تشغيلي يومي قبل العمليات، صيانة وقائية شاملة كل 6 أشهر، ومعايرة المبخّرات سنوياً أو حسب توصية المصنع.",
+    "calibration": [
+      "التحقق من تركيز خرج المبخّر باستخدام محلل غازات تخدير معاير (Anesthetic Agent Analyzer)",
+      "معايرة حساس الأكسجين وحساسات التدفق والضغط في دائرة المريض",
+      "اختبار نظام منع نقص الأكسجين (Hypoxic Guard) وإنذار انقطاع O2"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Technical Specifications for Anesthesia Systems (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "R. S. Khandpur — Handbook of Biomedical Instrumentation (Anesthesia & Respiratory Equipment)",
+    "John G. Webster — Medical Instrumentation: Application and Design",
+    "ISO 80601-2-13 (المتطلبات الأساسية لسلامة وأداء محطات التخدير — مرجع اسمي)"
+  ],
+  "status": "complete"
+}
