@@ -15,6 +15,20 @@ const EnglishPage = lazy(() =>
 const DownloadsPage = lazy(() =>
   import('@/features/downloads/DownloadsPage').then((m) => ({ default: m.DownloadsPage })),
 );
+const DevicesPage = lazy(() =>
+  import('@/features/devices/DevicesPage').then((m) => ({ default: m.DevicesPage })),
+);
+const DeviceDetailPage = lazy(() =>
+  import('@/features/devices/DeviceDetailPage').then((m) => ({ default: m.DeviceDetailPage })),
+);
+const QuestionBankPage = lazy(() =>
+  import('@/features/questionbank/QuestionBankPage').then((m) => ({
+    default: m.QuestionBankPage,
+  })),
+);
+const CoursesPage = lazy(() =>
+  import('@/features/courses/CoursesPage').then((m) => ({ default: m.CoursesPage })),
+);
 
 function RouteFallback() {
   return (
@@ -34,24 +48,10 @@ export function AppRouter() {
             <Route path="flashcards" element={<FlashcardsPage />} />
             <Route path="english" element={<EnglishPage />} />
             <Route path="downloads" element={<DownloadsPage />} />
-            <Route
-              path="devices"
-              element={
-                <ModulePlaceholderPage
-                  title={ar.nav.devices}
-                  phaseLabel="Phase 2"
-                  showDisclaimer
-                />
-              }
-            />
-            <Route
-              path="questionbank"
-              element={<ModulePlaceholderPage title={ar.nav.questionbank} phaseLabel="Phase 2" />}
-            />
-            <Route
-              path="courses"
-              element={<ModulePlaceholderPage title={ar.nav.courses} phaseLabel="Phase 2" />}
-            />
+            <Route path="devices" element={<DevicesPage />} />
+            <Route path="devices/:deviceId" element={<DeviceDetailPage />} />
+            <Route path="questionbank" element={<QuestionBankPage />} />
+            <Route path="courses" element={<CoursesPage />} />
             <Route
               path="lab"
               element={
