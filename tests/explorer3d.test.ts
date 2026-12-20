@@ -22,4 +22,18 @@ describe('offline 3D device assets', () => {
     }
     expect(attributions.attributions.filter((entry) => entry.id.startsWith('vinish-'))).toHaveLength(3);
   });
+
+  it('provides named educational internal components for each device', () => {
+    for (const model of EXPLORER_MODELS) {
+      expect(model.internals.length, model.id).toBeGreaterThanOrEqual(5);
+      expect(new Set(model.internals.map((part) => part.id)).size, model.id).toBe(model.internals.length);
+      for (const part of model.internals) {
+        expect(part.labelAr.trim(), part.id).not.toBe('');
+        expect(part.labelEn.trim(), part.id).not.toBe('');
+        expect(part.descAr.trim(), part.id).not.toBe('');
+        expect(part.descEn.trim(), part.id).not.toBe('');
+        expect(part.size.every((dimension) => dimension > 0), part.id).toBe(true);
+      }
+    }
+  });
 });

@@ -24,23 +24,30 @@ export function Explorer3DPage() {
   const [webglFailed, setWebglFailed] = useState<boolean>(false);
   const [rotationDeg, setRotationDeg] = useState<number>(28);
   const [exploded, setExploded] = useState<boolean>(false);
+  const [insideView, setInsideView] = useState<boolean>(false);
 
   const model = useMemo(
     () => EXPLORER_MODELS.find((m) => m.id === modelId) ?? EXPLORER_MODELS[0]!,
     [modelId],
   );
 
-  const [selectedPartId, setSelectedPartId] = useState<string>(model.parts[0]!.id);
-  const selectedPart =
-    model.parts.find((p) => p.id === selectedPartId) ?? model.parts[0]!;
-
   const use3d = !webglFailed && (manual3d || !liteMode);
+  const insideActive = use3d && insideView;
+  const activeParts = insideActive ? model.internals : model.parts;
+  const [selectedPartId, setSelectedPartId] = useState<string>(model.parts[0]!.id);
+  const selectedPart = activeParts.find((p) => p.id === selectedPartId) ?? activeParts[0]!;
   const handleWebglError = useCallback(() => setWebglFailed(true), []);
 
   const handleModelChange = (nextId: string) => {
     const nextModel = EXPLORER_MODELS.find((m) => m.id === nextId) ?? EXPLORER_MODELS[0]!;
     setModelId(nextModel.id);
-    setSelectedPartId(nextModel.parts[0]!.id);
+    setSelectedPartId((use3d && insideView ? nextModel.internals : nextModel.parts)[0]!.id);
+  };
+
+  const toggleInsideView = () => {
+    const next = !insideView;
+    setInsideView(next);
+    setSelectedPartId((next ? model.internals : model.parts)[0]!.id);
   };
 
   return (
@@ -118,6 +125,7 @@ export function Explorer3DPage() {
                 selectedPartId={selectedPart.id}
                 rotationDeg={rotationDeg}
                 exploded={exploded}
+                insideView={insideActive}
                 onWebglError={handleWebglError}
               />
             </Suspense>
@@ -149,6 +157,17 @@ export function Explorer3DPage() {
               >
                 {ar.explorer3d.explodedLabel}
               </Button>
+              <Button
+                variant={insideView ? 'primary' : 'secondary'}
+                onClick={toggleInsideView}
+              >
+                {insideView ? ar.explorer3d.outerViewLabel : ar.explorer3d.insideViewLabel}
+              </Button>
+              {insideView && (
+                <p className="w-full rounded-lg border border-accent/20 bg-accent/5 px-3 py-2 text-[11px] leading-relaxed text-ink-muted">
+                  {ar.explorer3d.internalViewNote}
+                </p>
+              )}
               <span className="w-full text-[11px] text-ink-muted">{ar.explorer3d.dragHint}</span>
             </Card>
           )}
@@ -161,7 +180,7 @@ export function Explorer3DPage() {
             <Badge variant="draft">{ar.legal.aiDraftBadge}</Badge>
           </div>
           <div className="space-y-1.5">
-            {model.parts.map((part) => (
+            {activeParts.map((part) => (
               <button
                 key={part.id}
                 type="button"
