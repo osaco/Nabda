@@ -1,0 +1,123 @@
+{
+  "id": "defibrillator",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Emergency & Critical Care",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": ["cardiology", "emergency", "defibrillator", "biphasic"],
+  "nameAr": "جهاز الصدمة الكهربائية (إزالة الرجفان)",
+  "nameEn": "Defibrillator",
+  "departmentId": "cardiology",
+  "summary": "جهاز إنقاذ حياة يوجه نبضة طاقة كهربائية مضبوطة (عادةً 120–200 J في الأجهزة ثنائية الطور) عبر صدر المريض لإزالة الرجفان البطيني (VFib) وإعادة النظم القلبي الجيبي الطبيعي.",
+  "principle": "يرفع محول DC-DC عالي الجهد طاقة البطارية لشحن مكثف رئيسي إلى آلاف الفولتات (E = 0.5 · C · V²). عند الضغط على أزرار التفريغ، تقوم دائرة جسر H (H-Bridge) من مفاتيح IGBT بتفريغ المكثف عبر صدر المريض بقطبية موجبة ثم عكس القطبية لتوليد موجة ثنائية الطور (Biphasic Truncated Exponential) أكثر كفاءة وأقل ضرراً لعضلة القلب.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "power-bat",
+        "labelAr": "البطارية ومحول الجهد العالي",
+        "labelEn": "Battery & HV Charging Circuit",
+        "info": "بطارية عالية التيار تغذي محول Flyback لشحن المكثف الرئيسي خلال أقل من 5–7 ثوانٍ."
+      },
+      {
+        "id": "hv-cap",
+        "labelAr": "مكثف الطاقة الرئيسي",
+        "labelEn": "High-Voltage Storage Capacitor",
+        "info": "مكثف خاص عالي الجهد يخزن الطاقة المضبوطة (مثل 200 J) ويُفرّغ داخلياً بأمان إذا أُلغيت الصدمة."
+      },
+      {
+        "id": "h-bridge",
+        "labelAr": "جسر التفريغ ثنائي الطور (H-Bridge)",
+        "labelEn": "Biphasic H-Bridge (IGBT)",
+        "info": "يعكس قطبية التيار في منتصف النبضة ويعوض تغيّر ممانعة صدر المريض."
+      },
+      {
+        "id": "ecg-sync",
+        "labelAr": "مراقبة ECG والمزامنة (Sync)",
+        "labelEn": "ECG Acquisition & R-Wave Sync",
+        "info": "يلتقط موجة R لتوقيت تقويم النظم المتزامن (Cardioversion) وتجنب الصدمة على موجة T."
+      },
+      {
+        "id": "paddles",
+        "labelAr": "الأقطاب / الألواح (Paddles/Pads)",
+        "labelEn": "Patient Paddles & Impedance Sense",
+        "info": "تقيس ممانعة التلامس قبل التفريغ وتنقل الصدمة بأمان مع أزرار تفريغ مزدوجة للحماية."
+      }
+    ],
+    "edges": [
+      { "from": "power-bat", "to": "hv-cap", "signal": "HV Charge" },
+      { "from": "hv-cap", "to": "h-bridge", "signal": "Stored Energy" },
+      { "from": "ecg-sync", "to": "h-bridge", "signal": "R-Wave Trigger" },
+      { "from": "h-bridge", "to": "paddles", "signal": "Biphasic Pulse" },
+      { "from": "paddles", "to": "ecg-sync", "signal": "Impedance & ECG" }
+    ]
+  },
+  "sensors": [
+    "دائرة قياس ممانعة الصدر (Transthoracic Impedance Sensing) بتيار ترددي صغير لضبط مدة الطورين.",
+    "حساسات جهد وتيار عالية الدقة على المكثف وجسر التفريغ للتحقق من الطاقة المسلمة فعلياً.",
+    "مدخل ECG معزول ومحمٍ ضد الصدمة لالتقاط موجة R في وضع المزامنة (Sync Mode)."
+  ],
+  "circuits": [
+    "محول شحن رافع للجهد (High-Voltage Flyback Inverter) مع عزل جلفاني.",
+    "مفاتيح قدرة IGBT في ترتيب H-Bridge مع دائرة تفريغ داخلي آمن (Internal Dump Resistor).",
+    "مقاومات حماية ومفرّغات غازية (Gas Discharge Tubes) لحماية مدخل ECG من جهد الصدمة."
+  ],
+  "faults": [
+    {
+      "symptom": "بطء الشحن لأكثر من 10 ثوانٍ أو فشل الوصول للطاقة المطلوبة",
+      "causes": [
+        "ضعف البطارية الداخلية وارتفاع مقاومتها الداخلية",
+        "تدهور سعة المكثف الرئيسي أو عطل في دائرة الشحن HV"
+      ],
+      "diagnosisSteps": [
+        "اختبار زمن الشحن على البطارية مقارنةً بالتشغيل على كهرباء الحائط",
+        "فحص صحة البطارية وتاريخ تصنيعها وقياس جهدها تحت حمل الشحن",
+        "قياس الطاقة الفعلية الخارجة على جهاز Defibrillator Analyzer بحمل قياسي 50 Ω"
+      ]
+    },
+    {
+      "symptom": "رسالة ارتفاع ممانعة الأقطاب (Check Pads / High Impedance)",
+      "causes": [
+        "جفاف جل الأقطاب اللاصقة أو وجود شعر/هواء تحتها",
+        "قطع داخلي في كابل الألواح (Paddle Cable)"
+      ],
+      "diagnosisSteps": [
+        "فحص الكابل والمقبس وتجربة كابل اختبار 50 Ω",
+        "التحقق من صلاحية اللاصقات وضغط الألواح بشكل متساوٍ عند استخدام الهلام"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "اختبار تفريغ يومي (Daily User Self-Test) على حمل اختبار داخلي أو 50 Ω",
+      "فحص سلامة الكابلات ونظافة الألواح المعدنية من بقايا الجل الجاف",
+      "استبدال البطارية وقائيةً كل 2–3 سنوات في أقسام الطوارئ"
+    ],
+    "intervals": "اختبار يومي سريع، وفحص طاقة ومعايرة نصف سنوي بجهاز Defib Analyzer.",
+    "calibration": [
+      "التحقق من دقة الطاقة المسلمة عند 50 Ω عبر عدة مستويات (مثل 50 J، 150 J، 200 J)",
+      "اختبار زمن الشحن الأقصى واختبار دقة التزامن مع موجة R (Sync Delay < 60 ms)"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Medical Devices — Defibrillator Technical Overview (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "مبادئ هندسة أجهزة الصدمة الكهربائية وإزالة الرجفان ثنائية الطور",
+    "IEC 60601-2-4 (متطلبات السلامة والأداء لأجهزة إزالة الرجفان — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

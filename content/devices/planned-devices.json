@@ -1,80 +1,34 @@
 [
   {
-    "id": "ventilator",
-    "version": 1,
-    "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["icu", "respiratory"],
-    "nameAr": "جهاز التنفس الصناعي",
-    "nameEn": "Mechanical Ventilator",
-    "departmentId": "icu",
-    "summary": "جهاز يدعم أو يستبدل التنفس التلقائي للمريض عبر التحكم بالحجم والضغط ونسبة الأكسجين وضغط PEEP.",
-    "principle": "يمزج الأكسجين والهواء الطبي بنسب مضبوطة ويضخها للمريض عبر صمامات تناسبية مع مراقبة التدفق والضغط.",
-    "blockDiagram": { "nodes": [], "edges": [] },
-    "sensors": [],
-    "circuits": [],
-    "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
-    "manuals": [],
-    "references": [],
-    "status": "planned"
-  },
-  {
     "id": "anesthesia-machine",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["or"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "or"
+    ],
     "nameAr": "جهاز التخدير",
     "nameEn": "Anesthesia Machine",
     "departmentId": "or",
     "summary": "يوفر مزيجاً دقيقاً من الغازات الطبية والأبخرة المخدّرة مع تهوية المريض ومراقبته في غرفة العمليات.",
     "principle": "تنظيم ضغط الغازات ومزجها عبر مبخّرات معايرة ودائرة تنفس شبه مغلقة مع امتصاص CO2.",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
-    "manuals": [],
-    "references": [],
-    "status": "planned"
-  },
-  {
-    "id": "ecg",
-    "version": 1,
-    "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["cardiology", "ecg"],
-    "nameAr": "جهاز تخطيط القلب الكهربائي",
-    "nameEn": "ECG Machine (12-Lead)",
-    "departmentId": "cardiology",
-    "summary": "يسجّل النشاط الكهربائي للقلب عبر 12 اتجاهاً تشخيصياً بدقة عالية لاكتشاف اضطرابات النظم والجلطات.",
-    "principle": "تكبير فروق الجهود الحيوية بين الأقطاب الطرفية والصدرية مع عزل جلفاني وطباعة حرارية.",
-    "blockDiagram": { "nodes": [], "edges": [] },
-    "sensors": [],
-    "circuits": [],
-    "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
-    "manuals": [],
-    "references": [],
-    "status": "planned"
-  },
-  {
-    "id": "defibrillator",
-    "version": 1,
-    "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["cardiology", "emergency"],
-    "nameAr": "جهاز الصدمة الكهربائية (إزالة الرجفان)",
-    "nameEn": "Defibrillator",
-    "departmentId": "cardiology",
-    "summary": "يوجه صدمة كهربائية مضبوطة الطاقة لإعادة النظم القلبي الطبيعي في حالات الرجفان البطيني.",
-    "principle": "شحن مكثف عالي الجهد وتفريغه عبر جسر H لتوليد موجة ثنائية الطور (Biphasic).",
-    "blockDiagram": { "nodes": [], "edges": [] },
-    "sensors": [],
-    "circuits": [],
-    "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"
@@ -83,18 +37,33 @@
     "id": "mri",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["radiology", "imaging"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "imaging"
+    ],
     "nameAr": "جهاز التصوير بالرنين المغناطيسي",
     "nameEn": "MRI Scanner",
     "departmentId": "radiology",
     "summary": "تصوير مقطعي عالي التباين للأنسجة الرخوة باستخدام مجال مغناطيسي قوي ونبضات تردد راديوي بدون أشعة مؤينة.",
     "principle": "إثارة بروتونات الهيدروجين بنبضات RF واستقبال إشارات الاسترخاء مع ترميز مكاني بملفات التدرّج.",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"
@@ -103,18 +72,33 @@
     "id": "ct",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["radiology", "imaging"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "imaging"
+    ],
     "nameAr": "جهاز التصوير المقطعي المحوسب",
     "nameEn": "CT Scanner",
     "departmentId": "radiology",
     "summary": "ينتج صوراً مقطعية ثلاثية الأبعاد للجسم بدوران أنبوب أشعة سينية ومصفوفة كواشف حول المريض.",
     "principle": "قياس توهين الأشعة السينية من زوايا متعددة وإعادة بناء الصورة رقمياً بوحدات هاونسفيلد.",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"
@@ -123,18 +107,33 @@
     "id": "xray",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["radiology", "imaging"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "radiology",
+      "imaging"
+    ],
     "nameAr": "جهاز الأشعة السينية",
     "nameEn": "X-Ray System",
     "departmentId": "radiology",
     "summary": "تصوير إشعاعي سريع للعظام والصدر باستخدام أنبوب أشعة سينية وكاشف رقمي (DR/CR).",
     "principle": "تسريع الإلكترونات بجهد عالٍ (kVp) نحو هدف تنغستن وتصوير التوهين التفاضلي في الأنسجة.",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"
@@ -143,18 +142,32 @@
     "id": "centrifuge",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["laboratory"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "laboratory"
+    ],
     "nameAr": "جهاز الطرد المركزي",
     "nameEn": "Laboratory Centrifuge",
     "departmentId": "laboratory",
     "summary": "يفصل مكونات العينات البيولوجية (مثل البلازما عن خلايا الدم) حسب الكثافة عبر الدوران السريع.",
     "principle": "محرك كهربائي يدير دوّاراً متزناً بسرعات مضبوطة لتوليد قوة طرد مركزي نسبية (RCF).",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"
@@ -163,18 +176,32 @@
     "id": "cbc-analyzer",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["laboratory"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "laboratory"
+    ],
     "nameAr": "جهاز تحليل الدم الشامل",
     "nameEn": "CBC Hematology Analyzer",
     "departmentId": "laboratory",
     "summary": "يقيس تعداد كريات الدم الحمراء والبيضاء والصفائح وتركيز الهيموغلوبين آلياً.",
     "principle": "العد بالمعاوقة الكهربائية (مبدأ كولتر) مع قياس الهيموغلوبين بالطيف الضوئي.",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"
@@ -183,18 +210,32 @@
     "id": "tens",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["rehab"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "rehab"
+    ],
     "nameAr": "جهاز التحفيز الكهربائي للأعصاب",
     "nameEn": "TENS Unit",
     "departmentId": "rehab",
     "summary": "جهاز علاج طبيعي يرسل نبضات كهربائية خفيفة عبر أقطاب سطحية لتخفيف الألم.",
     "principle": "توليد نبضات متوازنة الشحنة بتردد وعرض نبضة قابلين للضبط لتفعيل نظرية البوابة العصبية.",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"
@@ -203,18 +244,32 @@
     "id": "ultrasound-therapy",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["rehab"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "rehab"
+    ],
     "nameAr": "جهاز العلاج بالموجات فوق الصوتية",
     "nameEn": "Ultrasound Therapy Unit",
     "departmentId": "rehab",
     "summary": "يستخدم موجات فوق صوتية علاجية (1 أو 3 MHz) لتسخين الأنسجة العميقة وتسريع التئامها.",
     "principle": "تطبيق التأثير الكهرضغطي العكسي على بلورة داخل الرأس العلاجي مع هلام اقتران صوتي.",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"
@@ -223,18 +278,32 @@
     "id": "hemodialysis",
     "version": 1,
     "reviewStatus": "ai-draft",
-    "sources": [{ "title": "Nabda Planned Device Stub", "license": "OWN" }],
-    "tags": ["dialysis"],
+    "sources": [
+      {
+        "title": "Nabda Planned Device Stub",
+        "license": "OWN"
+      }
+    ],
+    "tags": [
+      "dialysis"
+    ],
     "nameAr": "جهاز الغسيل الكلوي",
     "nameEn": "Hemodialysis Machine",
     "departmentId": "dialysis",
     "summary": "ينقي دم مرضى الفشل الكلوي من السموم والسوائل الزائدة عبر مرشّح ألياف جوفاء ومحلول غسيل مضبوط.",
     "principle": "ضخ الدم بمضخة تمعجية مقابل محلول الغسيل مع حماية بكاشف فقاعات الهواء وكاشف تسرب الدم.",
-    "blockDiagram": { "nodes": [], "edges": [] },
+    "blockDiagram": {
+      "nodes": [],
+      "edges": []
+    },
     "sensors": [],
     "circuits": [],
     "faults": [],
-    "maintenance": { "tasks": [], "intervals": "", "calibration": [] },
+    "maintenance": {
+      "tasks": [],
+      "intervals": "",
+      "calibration": []
+    },
     "manuals": [],
     "references": [],
     "status": "planned"

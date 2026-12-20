@@ -1,6 +1,9 @@
+import defibrillatorJson from '../../../content/devices/defibrillator.json';
+import ecgJson from '../../../content/devices/ecg.json';
 import esuJson from '../../../content/devices/esu.json';
 import patientMonitorJson from '../../../content/devices/patient-monitor.json';
 import plannedJson from '../../../content/devices/planned-devices.json';
+import ventilatorJson from '../../../content/devices/ventilator.json';
 import type { Device } from '@/core/schemas/content';
 
 export interface DepartmentMeta {
@@ -21,7 +24,10 @@ export const HOSPITAL_DEPARTMENTS: DepartmentMeta[] = [
 
 export const BUILTIN_DEVICES: Device[] = [
   patientMonitorJson as Device,
+  ventilatorJson as Device,
   esuJson as Device,
+  defibrillatorJson as Device,
+  ecgJson as Device,
   ...(plannedJson as Device[]),
 ];
 

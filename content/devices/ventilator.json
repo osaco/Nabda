@@ -1,0 +1,133 @@
+{
+  "id": "ventilator",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Respiratory Care",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": ["icu", "respiratory", "ventilator", "peep"],
+  "nameAr": "جهاز التنفس الصناعي",
+  "nameEn": "Mechanical Ventilator",
+  "departmentId": "icu",
+  "summary": "جهاز دعم حياة في العناية المركزة والطوارئ يولّد تدفق هواء وأكسجين مضبوط الحجم والضغط لدعم أو استبدال التنفس التلقائي للمريض، مع مراقبة مستمرة للضغط والتدفق ونسبة الأكسجين (FiO2) وضغط نهاية الزفير الموجب (PEEP).",
+  "principle": "يستقبل الجهاز غازَي الأكسجين والهواء الطبي المضغوطين (أو يستخدم توربيناً داخلياً)، ثم يمزجهما بنسب دقيقة عبر خلاط غازات وصمامات تناسبية (Proportional Valves) يتحكم بها معالج دقيق. خلال الشهيق يُغلق صمام الزفير ويُضخ الغاز حسب النمط المختار (تحكم بالحجم VCV أو بالضغط PCV)، وفي الزفير يُفتح صمام الزفير مع إبقاء ضغط PEEP لمنع انخماص الحويصلات الرئوية.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "gas-inlet",
+        "labelAr": "مداخل الغاز والمنظمات",
+        "labelEn": "O2 / Air Inlets & Regulators",
+        "info": "تستقبل الأكسجين والهواء الطبي (عادةً 3–6 bar) مع مرشحات جسيمات ومصيدة ماء وصمامات عدم رجوع."
+      },
+      {
+        "id": "blender",
+        "labelAr": "الخلاط والصمامات التناسبية",
+        "labelEn": "Gas Blender & Proportional Valves",
+        "info": "تضبط نسبة الأكسجين FiO2 من 21% إلى 100% وتتحكم بمعدل التدفق الشهيقي بدقة عالية."
+      },
+      {
+        "id": "patient-circuit",
+        "labelAr": "دائرة المريض والمرطب",
+        "labelEn": "Breathing Circuit & Humidifier",
+        "info": "أنابيب شهيق وزفير مع مرشح بكتيري/فيروسي (HME/HEPA) ومرطب حراري لحماية المجاري التنفسية."
+      },
+      {
+        "id": "sensors",
+        "labelAr": "حساسات التدفق والضغط وO2",
+        "labelEn": "Flow, Pressure & O2 Sensors",
+        "info": "تقيس ضغط مجرى الهواء (Paw)، الحجم المدي (Tidal Volume)، وتركيز الأكسجين الفعلي في الخرج."
+      },
+      {
+        "id": "exp-valve",
+        "labelAr": "صمام الزفير وPEEP",
+        "labelEn": "Expiratory & PEEP Valve",
+        "info": "يتحكم بتفريغ هواء الزفير ويحافظ على ضغط نهاية الزفير الموجب (PEEP) داخل الرئتين."
+      },
+      {
+        "id": "mcu-power",
+        "labelAr": "المعالج والبطارية والإنذارات",
+        "labelEn": "Control MCU, Battery & Alarms",
+        "info": "يدير أنماط التهوية ويراقب الإنذارات الحرجة (انقطاع الدائرة، الضغط العالي، انقطاع الكهرباء) مع بطارية احتياطية."
+      }
+    ],
+    "edges": [
+      { "from": "gas-inlet", "to": "blender", "signal": "Regulated O2/Air" },
+      { "from": "blender", "to": "patient-circuit", "signal": "Inspiratory Flow" },
+      { "from": "patient-circuit", "to": "sensors", "signal": "Flow / Pressure" },
+      { "from": "patient-circuit", "to": "exp-valve", "signal": "Expiratory Gas" },
+      { "from": "sensors", "to": "mcu-power", "signal": "Feedback Loop" },
+      { "from": "mcu-power", "to": "exp-valve", "signal": "PEEP Control" }
+    ]
+  },
+  "sensors": [
+    "حساس تدفق حراري (Hot-Wire Anemometer) أو فرق ضغط (Differential Pressure Flow Sensor) لقياس الحجم المدي والتدفق.",
+    "حساس ضغط كهرومقاوم (Piezoresistive Pressure Transducer) لمراقبة ضغط مجرى الهواء الذروي (PIP) وPEEP.",
+    "خلية أكسجين كيميائية (Galvanic O2 Cell) أو حساس بارامغناطيسي لقياس FiO2 الفعلي."
+  ],
+  "circuits": [
+    "دائرة قيادة الصمامات التناسبية (PWM / Current-Controlled Solenoid Drivers) بتغذية راجعة مغلقة.",
+    "وحدة تغذية طبية معزولة مع بطارية داخلية ونظام تحويل فوري (Seamless Failover) عند انقطاع الكهرباء.",
+    "دائرة إنذار مستقلة (Watchdog & Backup Buzzer) تطلق صوتاً حتى في حال تعطل المعالج الرئيسي."
+  ],
+  "faults": [
+    {
+      "symptom": "إنذار انخفاض الحجم المدي أو تسريب في الدائرة (Low Minute Volume / Circuit Leak)",
+      "causes": [
+        "انفصال جزئي في أنابيب المريض أو وعاء المرطب أو وصلة Y-piece",
+        "تلف غشاء صمام الزفير (Expiratory Membrane)",
+        "تسرّب حول بالون الأنبوب الرغامي (ETT Cuff)"
+      ],
+      "diagnosisSteps": [
+        "إجراء فحص بصري سريع لوصلات الدائرة والمرطب ومرشح البكتيريا",
+        "تشغيل اختبار التسريب والامتثال (Pre-Use Leak & Compliance Test) على رئة اختبار (Test Lung)",
+        "فحص غشاء صمام الزفير وتنظيفه أو استبداله إذا كان مثقوباً"
+      ]
+    },
+    {
+      "symptom": "إنذار انحراف قراءة الأكسجين (FiO2 Sensor Fail / Calibration Error)",
+      "causes": [
+        "انتهاء العمر الافتراضي لخلية الأكسجين الكيميائية (عادةً 12–18 شهراً)",
+        "انخفاض ضغط مصدر الأكسجين المركزي أو الأسطوانة"
+      ],
+      "diagnosisSteps": [
+        "التحقق من ضغط مدخل الأكسجين عند المنظم الجداري",
+        "إجراء معايرة ثنائية النقطة (21% هواء و100% أكسجين) لخلية O2",
+        "استبدال خلية O2 إذا فشل جهدها في الوصول للقيمة المرجعية"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "استبدال مرشحات الهواء والمراوح وتنظيف مصيدة الماء يومياً/أسبوعياً",
+      "فحص ومعايرة حساس التدفق وخلية الأكسجين وإجراء Pre-Use Check قبل كل مريض",
+      "فحص سعة البطارية الداخلية واختبار فصل الكهرباء شهرياً"
+    ],
+    "intervals": "فحص يومي قبل التشغيل، صيانة وقائية ومعايرة كل 6 أشهر، واستبدال خلية O2 سنوياً أو حسب ساعات التشغيل.",
+    "calibration": [
+      "معايرة التدفق والحجم باستخدام محلل تنفس صناعي (Gas Flow Analyzer)",
+      "التحقق من دقة ضغط PIP وPEEP ضمن التفاوت المعتمد من الشركة المصنعة",
+      "اختبار إنذارات الضغط العالي وانقطاع الدائرة وانقطاع الكهرباء"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Technical Specifications for Invasive and Non-Invasive Ventilators (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "مبادئ تصميم وصيانة أجهزة التنفس الصناعي — مناهج الهندسة الطبية الحيوية",
+    "ISO 80601-2-12 (المتطلبات الأساسية لسلامة وأداء أجهزة التنفس الصناعي — مرجع اسمي)"
+  ],
+  "status": "complete"
+}

@@ -1,0 +1,121 @@
+{
+  "id": "ecg",
+  "version": 1,
+  "reviewStatus": "ai-draft",
+  "needsReview": true,
+  "sources": [
+    {
+      "title": "محتوى تعليمي أصلي — مشروع نبضة",
+      "license": "OWN"
+    },
+    {
+      "title": "WHO Medical Devices — Diagnostic Cardiology",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "tags": ["cardiology", "ecg", "12-lead", "biopotential"],
+  "nameAr": "جهاز تخطيط القلب الكهربائي",
+  "nameEn": "ECG Machine (12-Lead)",
+  "departmentId": "cardiology",
+  "summary": "جهاز تشخيصي يلتقط الجهود الكهربائية الحيوية الدقيقة للقلب (0.5–4 mV) عبر 10 أقطاب لإنتاج 12 اتجاهاً تخطيطياً قياسياً تساعد في كشف اضطرابات النظم والاحتشاء القلبي.",
+  "principle": "تلتقط أقطاب Ag/AgCl فروق الجهد على سطح الجسم وتمررها عبر شبكة مقاومات حماية من الصدمة وشبكة ويلسون (Wilson Central Terminal)، ثم تُكبّر بمضخمات أجهزة عالية CMRR مع دائرة قيادة الرجل اليمنى (RLD) ومرشحات تمرير نطاق (0.05–150 Hz) وعزل جلفاني قبل الرقمنة والطباعة الحرارية.",
+  "blockDiagram": {
+    "nodes": [
+      {
+        "id": "electrodes",
+        "labelAr": "الأقطاب وكابل المريض (10 أسلاك)",
+        "labelEn": "Ag/AgCl Electrodes & Lead Cable",
+        "info": "4 أقطاب طرفية (RA, LA, LL, RL) و6 صدرية (V1–V6) لتحويل التيار الأيوني إلى إلكتروني."
+      },
+      {
+        "id": "protection",
+        "labelAr": "حماية الصدمة وشبكة ويلسون",
+        "labelEn": "Defib Protection & WCT Network",
+        "info": "مقاومات 10 kΩ ومفرّغات حماية تحمي الدائرة من صدمات 5 kV، مع تكوين نقطة مرجعية للاتجاهات الصدرية."
+      },
+      {
+        "id": "in-amp",
+        "labelAr": "مضخم الأجهزة ودائرة RLD",
+        "labelEn": "Instrumentation Amp & RLD",
+        "info": "يرفع الإشارة الضعيفة برفض عالٍ للإشارة المشتركة (CMRR > 100 dB) وإلغاء تداخل 50 Hz."
+      },
+      {
+        "id": "filters-iso",
+        "labelAr": "المرشحات والعزل الطبي (Type CF)",
+        "labelEn": "Bandpass Filters & Isolation",
+        "info": "مرشح تشخيصي 0.05–150 Hz + مرشح ثغري 50 Hz مع عزل ضوئي/سعوي لخفض تيار التسرب لأقل من 10 µA."
+      },
+      {
+        "id": "adc-printer",
+        "labelAr": "المعالج والطباعة الحرارية",
+        "labelEn": "ADC, DSP & Thermal Printer",
+        "info": "رقمنة بمعدل 500–1000 Hz وحساب النبض والفترات (PR/QRS/QT) وطباعة على ورق حراري بسرعة 25 mm/s."
+      }
+    ],
+    "edges": [
+      { "from": "electrodes", "to": "protection", "signal": "mV Biopotential" },
+      { "from": "protection", "to": "in-amp", "signal": "Protected Leads" },
+      { "from": "in-amp", "to": "filters-iso", "signal": "Amplified ECG" },
+      { "from": "filters-iso", "to": "adc-printer", "signal": "Isolated Signal" }
+    ]
+  },
+  "sensors": [
+    "أقطاب كلوريد الفضة (Ag/AgCl) غير القابلة للاستقطاب لتقليل جهد الإزاحة (Half-Cell Potential).",
+    "حساس كشف الورق وعلامة النهاية (Optical Paper Mark Sensor) داخل الطابعة الحرارية."
+  ],
+  "circuits": [
+    "مضخم أجهزة ثلاثي (3-Op-Amp In-Amp) بممانعة دخل تفوق 10 MΩ.",
+    "دائرة Right Leg Drive (RLD) لتحسين CMRR وتقليل ضجيج 50/60 Hz.",
+    "حاجز عزل جلفاني من نوع CF للجزء التطبيقي الملامس للمريض."
+  ],
+  "faults": [
+    {
+      "symptom": "تذبذب خط الأساس (Baseline Wander) أو ضجيج عضلي/كهربائي 50 Hz",
+      "causes": [
+        "جفاف جل الأقطاب أو عدم تنظيف جلد المريض",
+        "انقطاع جزئي في أحد أسلاك كابل المريض (خصوصاً سلك RL)"
+      ],
+      "diagnosisSteps": [
+        "استبدال الأقطاب وتنظيف موضعها بالكحول والتأكد من ثبات المريض",
+        "فحص استمرارية أسلاك كابل المريض بمقياس الأوم (مع الانتباه لمقاومة الحماية ~10 kΩ داخل كل سلك)",
+        "اختبار الجهاز بمحاكي ECG للتحقق من سلامة الوحدة الداخلية"
+      ]
+    },
+    {
+      "symptom": "طباعة باهتة أو خطوط بيضاء طولية على ورق التخطيط",
+      "causes": [
+        "اتساخ رأس الطباعة الحراري أو تلف بعض عناصر التسخين فيه",
+        "استخدام ورق حراري قديم أو مركب بالمقلوب"
+      ],
+      "diagnosisSteps": [
+        "تنظيف رأس الطباعة الحراري بمسحة كحول إيزوبروبيل 70% بعد إطفاء الجهاز",
+        "تشغيل نمط الاختبار الذاتي للطباعة (Thermal Head Test) للتأكد من سلامة النقاط الحرارية"
+      ]
+    }
+  ],
+  "maintenance": {
+    "tasks": [
+      "تنظيف كابلات المريض والمشابك بعد كل استخدام وتجنب لفّها بزاوية حادة",
+      "تنظيف رأس الطباعة الحراري وفحص آلية سحب الورق دورياً",
+      "فحص سعة البطارية وإجراء فحص السلامة الكهربائية (تيار التسرب CF)"
+    ],
+    "intervals": "تنظيف أسبوعي، ومعايرة وفحص سلامة كهربائية كل 6–12 شهراً.",
+    "calibration": [
+      "التحقق من نبضة المعايرة القياسية (1 mV = 10 mm) وسرعة الورق (25 mm/s ±2%)",
+      "التحقق من استجابة التردد وقياس معدل النبض باستخدام ECG Simulator"
+    ]
+  },
+  "manuals": [
+    {
+      "title": "WHO Medical Devices — Diagnostic ECG Reference (رابط مرجعي فقط)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "license": "LINK-ONLY"
+    }
+  ],
+  "references": [
+    "John G. Webster — Medical Instrumentation: Application and Design (مرجع أكاديمي عام)",
+    "IEC 60601-2-25 (متطلبات السلامة والأداء لأجهزة تخطيط القلب — مرجع اسمي)"
+  ],
+  "status": "complete"
+}
