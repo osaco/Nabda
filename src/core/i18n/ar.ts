@@ -1,4 +1,7 @@
-export const ar = {
+import { en } from './en';
+import { getActiveLocale } from './locale';
+
+const arDictionary = {
   app: {
     name: 'نبضة',
     tagline: 'نبضة — تعلّم الهندسة الطبية، حتى بدون إنترنت',
@@ -36,6 +39,8 @@ export const ar = {
     toggleThemeAria: 'تبديل المظهر الداكن والفاتح',
     offlineStatus: 'بدون إنترنت',
     onlineStatus: 'متصل',
+    languageToggle: 'English',
+    languageToggleAria: 'تغيير لغة الواجهة إلى الإنجليزية',
   },
   liteExplainer: {
     title: 'وضع التوفير مفعّل تلقائياً',
@@ -273,6 +278,65 @@ export const ar = {
     boundaryBody: 'بياناتك المحلية محفوظة بأمان على جهازك. يمكنك إعادة تحميل التطبيق للمتابعة.',
     reloadButton: 'إعادة التحميل',
   },
+  courses: {
+    intro: '10 مساقات أساسية في الهندسة الطبية مع دروس ومعادلات وتتبع للتقدم.',
+    objectives: 'أهداف الدرس',
+    keyTerms: 'المصطلحات المفتاحية',
+    example: 'مثال',
+    completed: 'مكتمل ✓',
+    markComplete: 'تحديد الدرس كمكتمل ✓',
+    undoComplete: 'مكتمل — إلغاء التحديد',
+    deviceLabel: 'جهاز:',
+    lessonCards: 'بطاقات الدرس',
+    lessonQuiz: 'اختبار الدرس',
+    books: 'الكتب والمراجع',
+  },
+  questionbank: {
+    title: 'بنك أسئلة الهندسة الطبية',
+    subtitle: 'تدرّب على الأسئلة حسب الموضوع مع الشرح وتتبع التقدم.',
+    startExam: 'ابدأ التدريب',
+    nextQuestion: 'السؤال التالي',
+    finish: 'إنهاء وعرض النتيجة',
+    correct: 'إجابة صحيحة!',
+    incorrect: 'إجابة خاطئة',
+    description: 'أسئلة اختيار من متعدد وصح أو خطأ ومسائل رقمية، مع شرح وتتبع للمواضيع التي تحتاج مراجعة.',
+    practice: 'تدريب حر',
+    exam: 'امتحان تجريبي مؤقّت',
+    all: 'الكل',
+    weakTopics: 'المواضيع التي تحتاج مراجعة (دقة أقل من 70%) — اضغط للتدريب:',
+    sessionDone: 'انتهت الجلسة!',
+    retry: 'إعادة المحاولة',
+    question: 'سؤال',
+    true: 'صحيح',
+    false: 'خطأ',
+    enterNumber: 'أدخل القيمة الرقمية...',
+    checkAnswer: 'تحقق من الإجابة',
+    revealAnswer: 'اكشف الإجابة النموذجية للتقييم الذاتي',
+    knewAnswer: 'عرفت الإجابة ✓',
+    missedAnswer: 'لم أعرفها ✗',
+    answerLabel: 'الإجابة:',
+    addMissed: 'إضافة السؤال للبطاقات (SRS)',
+    addedMissed: 'أُضيف للبطاقات ✓',
+  },
+  books: {
+    title: 'كتب مفتوحة وملفاتك المحلية',
+    addLocal: 'فتح كتاب PDF من الجهاز',
+    open: 'افتح الكتاب',
+    importHelp: 'يُحفظ الملف داخل هذا الجهاز فقط.',
+    license: 'الترخيص',
+    source: 'صفحة الكتاب',
+    page: 'الصفحة',
+    previous: 'السابق',
+    next: 'التالي',
+    pen: 'قلم',
+    highlight: 'تحديد',
+    note: 'ملاحظة',
+    saveNote: 'حفظ الملاحظة',
+    erasePage: 'مسح علامات الصفحة',
+    loading: 'جارٍ فتح الكتاب…',
+    error: 'تعذّر فتح ملف PDF.',
+    delete: 'حذف من هذا الجهاز',
+  },
   units: {
     bytes: 'بايت',
     kb: 'KB',
@@ -282,4 +346,35 @@ export const ar = {
   },
 } as const;
 
-export type ArabicStrings = typeof ar;
+type StringTree = typeof arDictionary;
+
+function valueAtPath(root: unknown, path: string[]): unknown {
+  return path.reduce<unknown>((value, key) => {
+    if (value && typeof value === 'object') {
+      return (value as Record<string, unknown>)[key];
+    }
+    return undefined;
+  }, root);
+}
+
+function localizedView(path: string[]): object {
+  return new Proxy(
+    {},
+    {
+      get(_target, property) {
+        if (typeof property !== 'string') return undefined;
+        const nextPath = [...path, property];
+        const arabicValue = valueAtPath(arDictionary, nextPath);
+        const englishValue = valueAtPath(en, nextPath);
+        const selected = getActiveLocale() === 'en' ? (englishValue ?? arabicValue) : arabicValue;
+        if (selected && typeof selected === 'object' && !Array.isArray(selected)) {
+          return localizedView(nextPath);
+        }
+        return selected;
+      },
+    },
+  );
+}
+
+export const ar = localizedView([]) as StringTree;
+export type ArabicStrings = StringTree;

@@ -9,26 +9,33 @@ import {
   XCircle,
 } from 'lucide-react';
 import bankJson from '../../../content/questions/biomedical-bank.json';
+import bookBankJson from '../../../content/questions/biomedical-device-technology.json';
 import { db, type TopicAccuracy } from '@/core/db';
 import { ar } from '@/core/i18n/ar';
+import { useLocaleStore } from '@/core/i18n/locale';
 import type { Question } from '@/core/schemas/content';
 import { Badge } from '@/ui/Badge';
 import { BdiLtr } from '@/ui/BdiLtr';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 
-const BUILTIN_QUESTIONS = bankJson as Question[];
+const BUILTIN_QUESTIONS = [...(bankJson as Question[]), ...(bookBankJson as Question[])];
 const MISSED_DECK_ID = 'deck-missed-questions';
 
-async function pushQuestionToSrs(q: Question): Promise<void> {
+async function pushQuestionToSrs(q: Question, locale: 'ar' | 'en'): Promise<void> {
   const now = Date.now();
+  const stem = locale === 'en' ? q.stemEn ?? q.stem : q.stem;
+  const explanation = locale === 'en' ? q.explanationEn ?? q.explanation : q.explanation;
   await db.transaction('rw', [db.decks, db.cards], async () => {
     const exists = await db.decks.get(MISSED_DECK_ID);
     if (!exists) {
       await db.decks.put({
         id: MISSED_DECK_ID,
-        titleAr: 'أسئلة بنك الأسئلة الخاطئة',
-        descriptionAr: 'أسئلة أخطأت فيها وأُضيفت تلقائياً لنظام التكرار المتباعد.',
+        titleAr: locale === 'en' ? 'Missed question bank items' : 'أسئلة بنك الأسئلة الخاطئة',
+        descriptionAr:
+          locale === 'en'
+            ? 'Questions answered incorrectly and added to spaced repetition.'
+            : 'أسئلة أخطأت فيها وأُضيفت تلقائياً لنظام التكرار المتباعد.',
         source: 'user',
         updatedAt: now,
       });
@@ -44,8 +51,8 @@ async function pushQuestionToSrs(q: Question): Promise<void> {
         sources: q.sources,
         tags: q.topicTags,
         kind: 'basic',
-        front: q.stem,
-        back: `${String(q.answer)}${q.unit ? ` ${q.unit}` : ''}\n${q.explanation}`,
+        front: stem,
+        back: `${String(q.answer)}${q.unit ? ` ${q.unit}` : ''}\n${explanation}`,
       },
     });
   });
@@ -67,6 +74,7 @@ async function recordTopicResult(tags: string[], correct: boolean): Promise<void
 }
 
 export function QuestionBankPage() {
+  const locale = useLocaleStore((state) => state.locale);
   const [searchParams, setSearchParams] = useSearchParams();
   const initialTopic = searchParams.get('topic') ?? 'all';
 
@@ -109,18 +117,28 @@ export function QuestionBankPage() {
     return () => window.clearInterval(timer);
   }, [mode, finished]);
 
+  const localizedQuestions = useMemo(
+    () => (locale === 'en' ? BUILTIN_QUESTIONS.filter((q) => q.stemEn) : BUILTIN_QUESTIONS),
+    [locale],
+  );
+
   const allTopics = useMemo(() => {
     const set = new Set<string>();
-    for (const q of BUILTIN_QUESTIONS) {
+    for (const q of localizedQuestions) {
       q.topicTags.forEach((t) => set.add(t));
     }
     return Array.from(set).sort();
-  }, []);
+  }, [localizedQuestions]);
 
   const questions = useMemo(() => {
-    if (selectedTopic === 'all') return BUILTIN_QUESTIONS;
-    return BUILTIN_QUESTIONS.filter((q) => q.topicTags.includes(selectedTopic));
-  }, [selectedTopic]);
+    if (selectedTopic === 'all') return localizedQuestions;
+    return localizedQuestions.filter((q) => q.topicTags.includes(selectedTopic));
+  }, [localizedQuestions, selectedTopic]);
+
+  const visibleWeakTopics = useMemo(
+    () => weakTopics.filter((topic) => allTopics.includes(topic.topicTag)),
+    [allTopics, weakTopics],
+  );
 
   const current = questions[index];
 
@@ -137,6 +155,20 @@ export function QuestionBankPage() {
     setFinished(false);
     setSecondsLeft(300);
   };
+
+  useEffect(() => {
+    if (selectedTopic !== 'all' && !allTopics.includes(selectedTopic)) {
+      setSelectedTopic('all');
+      setSearchParams({});
+      setIndex(0);
+      setNumericInput('');
+      setOralRevealed(false);
+      setAnswered(null);
+      setScore(0);
+      setFinished(false);
+      setSecondsLeft(300);
+    }
+  }, [allTopics, selectedTopic, setSearchParams]);
 
   const submitAnswer = async (correct: boolean, picked?: string | number | boolean) => {
     if (!current || answered) return;
@@ -163,10 +195,8 @@ export function QuestionBankPage() {
   return (
     <div className="space-y-4">
       <header className="space-y-1">
-        <h1 className="text-xl font-bold text-ink">{ar.nav.questionbank}</h1>
-        <p className="text-sm text-ink-muted">
-          أسئلة متنوعة (اختيار من متعدد، صح/خطأ، رقمية، مخططات، وشفهية) مع تعليل كل خيار وتتبع المواضيع الضعيفة.
-        </p>
+        <h1 className="text-xl font-bold text-ink">{ar.questionbank.title}</h1>
+        <p className="text-sm text-ink-muted">{ar.questionbank.description}</p>
       </header>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -174,14 +204,14 @@ export function QuestionBankPage() {
           variant={mode === 'practice' ? 'primary' : 'secondary'}
           onClick={() => resetSession('practice')}
         >
-          تدريب حر
+          {ar.questionbank.practice}
         </Button>
         <Button
           variant={mode === 'exam' ? 'primary' : 'secondary'}
           onClick={() => resetSession('exam')}
         >
           <Clock className="h-4 w-4" aria-hidden="true" />
-          <span>امتحان تجريبي مؤقّت</span>
+          <span>{ar.questionbank.exam}</span>
         </Button>
         {mode === 'exam' && !finished && (
           <Badge variant="alarm">
@@ -202,7 +232,7 @@ export function QuestionBankPage() {
               : 'border-border bg-surface-elevated text-ink-muted'
           }`}
         >
-          الكل ({BUILTIN_QUESTIONS.length})
+          {ar.questionbank.all} ({localizedQuestions.length})
         </button>
         {allTopics.map((topic) => (
           <button
@@ -220,14 +250,14 @@ export function QuestionBankPage() {
         ))}
       </div>
 
-      {weakTopics.length > 0 && (
+      {visibleWeakTopics.length > 0 && (
         <Card className="border-alarm-medium/40 bg-alarm-medium/5 space-y-2">
           <div className="flex items-center gap-2 text-xs font-bold text-alarm-medium">
             <AlertCircle className="h-4 w-4" aria-hidden="true" />
-            <span>المواضيع الضعيفة (الدقة أقل من 70%) — اضغط للتدريب:</span>
+            <span>{ar.questionbank.weakTopics}</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {weakTopics.map((wt) => {
+            {visibleWeakTopics.map((wt) => {
               const pct = Math.round((wt.correct / wt.attempts) * 100);
               return (
                 <button
@@ -248,13 +278,13 @@ export function QuestionBankPage() {
 
       {finished || !current ? (
         <Card className="space-y-4 py-8 text-center">
-          <h2 className="text-lg font-bold text-ink">انتهت الجلسة!</h2>
+          <h2 className="text-lg font-bold text-ink">{ar.questionbank.sessionDone}</h2>
           <p className="text-3xl font-bold text-pulse">
             {score} / {questions.length}
           </p>
           <Button onClick={() => resetSession(mode)} className="mx-auto">
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            <span>إعادة المحاولة</span>
+            <span>{ar.questionbank.retry}</span>
           </Button>
         </Card>
       ) : (
@@ -262,7 +292,7 @@ export function QuestionBankPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <Badge variant="clinical">
-                سؤال {index + 1} / {questions.length}
+                {ar.questionbank.question} {index + 1} / {questions.length}
               </Badge>
               <Badge variant="neutral">
                 <BdiLtr>{current.type.toUpperCase()}</BdiLtr>
@@ -273,11 +303,13 @@ export function QuestionBankPage() {
             )}
           </div>
 
-          <p className="text-base font-bold leading-relaxed text-ink">{current.stem}</p>
+          <p className="text-base font-bold leading-relaxed text-ink">
+            {locale === 'en' ? current.stemEn ?? current.stem : current.stem}
+          </p>
 
           {(current.type === 'mcq' || current.type === 'hotspot') && current.options && (
             <div className={current.type === 'hotspot' ? 'grid grid-cols-2 gap-2.5' : 'space-y-2'}>
-              {current.options.map((opt, idx) => {
+              {(locale === 'en' ? current.optionsEn ?? current.options : current.options).map((opt, idx) => {
                 const isCorrectOption =
                   current.type === 'mcq' ? current.answer === idx : current.answer === opt.text;
                 const isPicked =
@@ -324,8 +356,8 @@ export function QuestionBankPage() {
           {current.type === 'tf' && (
             <div className="grid grid-cols-2 gap-3">
               {[
-                { val: true, label: 'صحيح' },
-                { val: false, label: 'خطأ' },
+                { val: true, label: ar.questionbank.true },
+                { val: false, label: ar.questionbank.false },
               ].map(({ val, label }) => (
                 <Button
                   key={label}
@@ -349,7 +381,7 @@ export function QuestionBankPage() {
                   disabled={answered !== null}
                   value={numericInput}
                   onChange={(e) => setNumericInput(e.target.value)}
-                  placeholder="أدخل القيمة الرقمية..."
+                  placeholder={ar.questionbank.enterNumber}
                   className="min-h-touch flex-1 rounded-xl border border-border bg-surface px-3 text-sm text-ink"
                 />
                 {current.unit && (
@@ -369,7 +401,7 @@ export function QuestionBankPage() {
                     void submitAnswer(ok, num);
                   }}
                 >
-                  تحقق من الإجابة
+                  {ar.questionbank.checkAnswer}
                 </Button>
               )}
             </div>
@@ -379,7 +411,7 @@ export function QuestionBankPage() {
             <div className="space-y-3">
               {!oralRevealed ? (
                 <Button className="w-full" onClick={() => setOralRevealed(true)}>
-                  اكشف الإجابة النموذجية للتقييم الذاتي
+                  {ar.questionbank.revealAnswer}
                 </Button>
               ) : (
                 <div className="space-y-3">
@@ -389,13 +421,13 @@ export function QuestionBankPage() {
                   {!answered && (
                     <div className="grid grid-cols-2 gap-2.5">
                       <Button onClick={() => void submitAnswer(true, 'self-known')}>
-                        عرفت الإجابة ✓
+                        {ar.questionbank.knewAnswer}
                       </Button>
                       <Button
                         variant="danger"
                         onClick={() => void submitAnswer(false, 'self-missed')}
                       >
-                        لم أعرفها ✗
+                        {ar.questionbank.missedAnswer}
                       </Button>
                     </div>
                   )}
@@ -420,18 +452,18 @@ export function QuestionBankPage() {
                 )}
                 <div className="space-y-1">
                   <p className="font-bold">
-                    {answered.correct ? 'إجابة صحيحة!' : 'إجابة خاطئة'}
+                    {answered.correct ? ar.questionbank.correct : ar.questionbank.incorrect}
                     {current.type === 'numeric' && (
                       <>
                         {' '}
-                        — الإجابة:{' '}
+                        — {ar.questionbank.answerLabel}{' '}
                         <BdiLtr>
                           {String(current.answer)} {current.unit ?? ''}
                         </BdiLtr>
                       </>
                     )}
                   </p>
-                  <p>{current.explanation}</p>
+                  <p>{locale === 'en' ? current.explanationEn ?? current.explanation : current.explanation}</p>
                 </div>
               </div>
 
@@ -441,20 +473,22 @@ export function QuestionBankPage() {
                     variant="secondary"
                     disabled={pushedIds.has(current.id)}
                     onClick={async () => {
-                      await pushQuestionToSrs(current);
+                      await pushQuestionToSrs(current, locale);
                       setPushedIds((prev) => new Set(prev).add(current.id));
                     }}
                   >
                     <Layers className="h-4 w-4" aria-hidden="true" />
                     <span>
                       {pushedIds.has(current.id)
-                        ? 'أُضيف للبطاقات ✓'
-                        : 'إضافة السؤال للبطاقات (SRS)'}
+                        ? ar.questionbank.addedMissed
+                        : ar.questionbank.addMissed}
                     </span>
                   </Button>
                 )}
                 <Button onClick={handleNext} className="ms-auto">
-                  {index + 1 === questions.length ? 'إنهاء وعرض النتيجة' : 'السؤال التالي'}
+                  {index + 1 === questions.length
+                    ? ar.questionbank.finish
+                    : ar.questionbank.nextQuestion}
                 </Button>
               </div>
             </div>

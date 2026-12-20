@@ -7,6 +7,22 @@
       "url": "https://fonts.google.com/specimen/Tajawal",
       "license": "OFL",
       "notesAr": "مُستضاف محلياً داخل التطبيق للعمل الكامل بدون إنترنت (الحجم الإجمالي أقل من 60 KB)."
+    },
+    {
+      "id": "open-book-mathematics-biomedical-physics",
+      "title": "Mathematics for Biomedical Physics",
+      "author": "Jogindra M. Wadehra",
+      "url": "https://digitalcommons.wayne.edu/oa_textbooks/1/",
+      "license": "CC-BY",
+      "notesAr": "كتاب مفتوح الوصول بترخيص CC BY 4.0؛ صفحة الناشر توفر تنزيل PDF."
+    },
+    {
+      "id": "question-reference-biomedical-device-technology",
+      "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+      "author": "Anthony Y. K. Chan",
+      "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+      "license": "LINK-ONLY",
+      "notesAr": "مرجع موضوعي لأسئلة تدريبية جديدة أُعدّت خصيصاً لنبضة."
     }
   ]
 }

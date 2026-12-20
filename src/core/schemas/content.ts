@@ -89,11 +89,14 @@ export const QuestionOptionSchema = z.object({
 export const QuestionSchema = ContentMetaSchema.extend({
   type: z.enum(['mcq', 'tf', 'numeric', 'hotspot', 'oral']),
   stem: z.string().min(1),
+  stemEn: z.string().min(1).optional(),
   options: z.array(QuestionOptionSchema).optional(),
+  optionsEn: z.array(QuestionOptionSchema).optional(),
   answer: z.union([z.string(), z.number(), z.boolean()]),
   tolerance: z.number().nonnegative().optional(),
   unit: z.string().optional(),
   explanation: z.string().min(1),
+  explanationEn: z.string().min(1).optional(),
   topicTags: z.array(z.string()).min(1),
 });
 

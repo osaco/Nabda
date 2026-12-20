@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AttributionsPage } from '@/features/attributions/AttributionsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { Layout } from './Layout';
+import { useLocaleStore } from '@/core/i18n/locale';
 
 const FlashcardsPage = lazy(() =>
   import('@/features/flashcards/FlashcardsPage').then((m) => ({ default: m.FlashcardsPage })),
@@ -26,6 +27,9 @@ const QuestionBankPage = lazy(() =>
 );
 const CoursesPage = lazy(() =>
   import('@/features/courses/CoursesPage').then((m) => ({ default: m.CoursesPage })),
+);
+const BookReaderPage = lazy(() =>
+  import('@/features/courses/BookReaderPage').then((m) => ({ default: m.BookReaderPage })),
 );
 const LabPage = lazy(() =>
   import('@/features/lab/LabPage').then((m) => ({ default: m.LabPage })),
@@ -57,30 +61,35 @@ function RouteFallback() {
 }
 
 export function AppRouter() {
+  const locale = useLocaleStore((state) => state.locale);
+
   return (
     <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <Suspense fallback={<RouteFallback />}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<DashboardPage />} />
-            <Route path="flashcards" element={<FlashcardsPage />} />
-            <Route path="english" element={<EnglishPage />} />
-            <Route path="downloads" element={<DownloadsPage />} />
-            <Route path="devices" element={<DevicesPage />} />
-            <Route path="devices/:deviceId" element={<DeviceDetailPage />} />
-            <Route path="questionbank" element={<QuestionBankPage />} />
-            <Route path="courses" element={<CoursesPage />} />
-            <Route path="lab" element={<LabPage />} />
-            <Route path="calculators" element={<CalculatorsPage />} />
-            <Route path="troubleshooting" element={<TroubleshootingPage />} />
-            <Route path="circuits" element={<CircuitsPage />} />
-            <Route path="explorer3d" element={<Explorer3DPage />} />
-            <Route path="projects" element={<ProjectsPage />} />
-            <Route path="attributions" element={<AttributionsPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </Suspense>
+      <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="contents">
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<DashboardPage />} />
+              <Route path="flashcards" element={<FlashcardsPage />} />
+              <Route path="english" element={<EnglishPage />} />
+              <Route path="downloads" element={<DownloadsPage />} />
+              <Route path="devices" element={<DevicesPage />} />
+              <Route path="devices/:deviceId" element={<DeviceDetailPage />} />
+              <Route path="questionbank" element={<QuestionBankPage />} />
+              <Route path="courses" element={<CoursesPage />} />
+              <Route path="courses/books/:bookId" element={<BookReaderPage />} />
+              <Route path="lab" element={<LabPage />} />
+              <Route path="calculators" element={<CalculatorsPage />} />
+              <Route path="troubleshooting" element={<TroubleshootingPage />} />
+              <Route path="circuits" element={<CircuitsPage />} />
+              <Route path="explorer3d" element={<Explorer3DPage />} />
+              <Route path="projects" element={<ProjectsPage />} />
+              <Route path="attributions" element={<AttributionsPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </div>
     </HashRouter>
   );
 }

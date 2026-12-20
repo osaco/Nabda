@@ -65,6 +65,27 @@ export interface StudyStats {
   todayDate: string | null; // YYYY-MM-DD
 }
 
+export interface StoredBook {
+  id: string;
+  courseId: string;
+  title: string;
+  fileName: string;
+  file: Blob;
+  sizeBytes: number;
+  importedAt: number;
+}
+
+export interface BookAnnotation {
+  id: string;
+  bookId: string;
+  pageNumber: number;
+  kind: 'pen' | 'highlight' | 'note';
+  points?: number[];
+  text?: string;
+  color: string;
+  createdAt: number;
+}
+
 export class NabdaDatabase extends Dexie {
   decks!: Table<StoredDeck, string>;
   cards!: Table<StoredCard, string>;
@@ -79,6 +100,8 @@ export class NabdaDatabase extends Dexie {
   topicAccuracy!: Table<TopicAccuracy, string>;
   installedPacks!: Table<InstalledPack, string>;
   studyStats!: Table<StudyStats, string>;
+  books!: Table<StoredBook, string>;
+  bookAnnotations!: Table<BookAnnotation, string>;
 
   constructor(name = 'nabda_db') {
     super(name);
@@ -98,6 +121,10 @@ export class NabdaDatabase extends Dexie {
     });
     this.version(2).stores({
       media: 'id, createdAt',
+    });
+    this.version(3).stores({
+      books: 'id, courseId, importedAt',
+      bookAnnotations: 'id, bookId, pageNumber, kind, createdAt',
     });
   }
 }

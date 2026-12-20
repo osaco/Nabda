@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Activity,
+  Box,
   BookOpen,
   Calculator,
   Cpu,
   Download,
   FileQuestion,
   Flame,
+  FolderKanban,
   HardDrive,
   Languages,
   Layers,
@@ -17,6 +19,7 @@ import {
 } from 'lucide-react';
 import { db, ensureStudyStats } from '@/core/db';
 import { ar } from '@/core/i18n/ar';
+import { useLocaleStore } from '@/core/i18n/locale';
 import { isDue, isLeech } from '@/core/srs/engine';
 import { formatBytes, getStorageEstimate } from '@/core/storage';
 import { Badge } from '@/ui/Badge';
@@ -32,21 +35,8 @@ interface DashboardMetrics {
   storageUsed: string;
 }
 
-const QUICK_LINKS = [
-  { to: '/flashcards', label: ar.nav.flashcards, icon: Layers },
-  { to: '/english', label: ar.nav.english, icon: Languages },
-  { to: '/downloads', label: ar.nav.downloads, icon: Download },
-  { to: '/devices', label: ar.nav.devices, icon: Stethoscope },
-  { to: '/lab', label: ar.nav.lab, icon: Activity },
-  { to: '/courses', label: ar.nav.courses, icon: BookOpen },
-  { to: '/questionbank', label: ar.nav.questionbank, icon: FileQuestion },
-  { to: '/calculators', label: ar.nav.calculators, icon: Calculator },
-  { to: '/troubleshooting', label: ar.nav.troubleshooting, icon: Wrench },
-  { to: '/circuits', label: ar.nav.circuits, icon: Cpu },
-  { to: '/attributions', label: ar.nav.attributions, icon: Scale },
-];
-
 export function DashboardPage() {
+  const locale = useLocaleStore((state) => state.locale);
   const [metrics, setMetrics] = useState<DashboardMetrics>({
     dueCards: 0,
     leechCards: 0,
@@ -55,6 +45,21 @@ export function DashboardPage() {
     totalDecks: 0,
     storageUsed: '—',
   });
+  const quickLinks = [
+    { to: '/flashcards', label: ar.nav.flashcards, icon: Layers },
+    { to: '/english', label: ar.nav.english, icon: Languages },
+    { to: '/downloads', label: ar.nav.downloads, icon: Download },
+    { to: '/devices', label: ar.nav.devices, icon: Stethoscope },
+    { to: '/lab', label: ar.nav.lab, icon: Activity },
+    { to: '/courses', label: ar.nav.courses, icon: BookOpen },
+    { to: '/questionbank', label: ar.nav.questionbank, icon: FileQuestion },
+    { to: '/calculators', label: ar.nav.calculators, icon: Calculator },
+    { to: '/troubleshooting', label: ar.nav.troubleshooting, icon: Wrench },
+    { to: '/explorer3d', label: ar.nav.explorer3d, icon: Box },
+    { to: '/circuits', label: ar.nav.circuits, icon: Cpu },
+    { to: '/projects', label: ar.nav.projects, icon: FolderKanban },
+    { to: '/attributions', label: ar.nav.attributions, icon: Scale },
+  ];
 
   useEffect(() => {
     let active = true;
@@ -96,7 +101,7 @@ export function DashboardPage() {
   }, []);
 
   return (
-    <div className="space-y-5">
+    <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="space-y-5">
       <section className="rounded-2xl border border-pulse/30 bg-surface-elevated p-5 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="pulse">
@@ -177,7 +182,7 @@ export function DashboardPage() {
       <section className="space-y-3">
         <h2 className="text-base font-bold text-ink">{ar.dashboard.quickAccessTitle}</h2>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          {QUICK_LINKS.map(({ to, label, icon: Icon }) => (
+          {quickLinks.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
@@ -195,6 +200,29 @@ export function DashboardPage() {
         <p className="mt-1 text-xs leading-relaxed text-ink-muted">
           {ar.dashboard.phaseBannerBody}
         </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link
+            to="/explorer3d"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-clinical/40 bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-clinical hover:bg-clinical/10"
+          >
+            <Box className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{ar.nav.explorer3d}</span>
+          </Link>
+          <Link
+            to="/circuits"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-clinical/40 bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-clinical hover:bg-clinical/10"
+          >
+            <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{ar.nav.circuits}</span>
+          </Link>
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-clinical/40 bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-clinical hover:bg-clinical/10"
+          >
+            <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{ar.nav.projects}</span>
+          </Link>
+        </div>
       </Card>
     </div>
   );

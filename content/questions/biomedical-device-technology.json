@@ -1,0 +1,1227 @@
+[
+  {
+    "id": "q-bdt-001",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "measurement",
+      "instrumentation"
+    ],
+    "type": "mcq",
+    "stem": "أي وصف يميّز الدقة (accuracy) عن الإحكام (precision) في قياس جهاز طبي؟",
+    "stemEn": "Which statement distinguishes accuracy from precision in a medical device measurement?",
+    "options": [
+      {
+        "text": "الدقة قرب النتيجة من القيمة المرجعية، والإحكام تقارب القراءات المتكررة من بعضها.",
+        "rationale": "هذا يميّز صحة القياس عن قابلية تكراره."
+      },
+      {
+        "text": "الدقة هي سرعة الاستجابة، والإحكام هو مدى القياس.",
+        "rationale": "سرعة الاستجابة والمدى صفتان مختلفتان عن accuracy وprecision."
+      },
+      {
+        "text": "المصطلحان يعنيان الشيء نفسه في كل القياسات.",
+        "rationale": "قد يكون القياس محكماً لكنه منحاز بعيداً عن القيمة المرجعية."
+      },
+      {
+        "text": "الإحكام يصف صحة المعايرة فقط.",
+        "rationale": "الإحكام يصف تشتت القياسات المتكررة، لا المعايرة وحدها."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Accuracy is closeness to a reference value; precision is agreement among repeated readings.",
+        "rationale": "This separates measurement correctness from repeatability."
+      },
+      {
+        "text": "Accuracy is response speed, while precision is measurement range.",
+        "rationale": "Response speed and range are different performance properties."
+      },
+      {
+        "text": "The two terms mean the same thing in every measurement.",
+        "rationale": "A measurement can be repeatable yet consistently biased from the reference."
+      },
+      {
+        "text": "Precision describes calibration correctness only.",
+        "rationale": "Precision describes spread among repeated readings, not calibration alone."
+      }
+    ],
+    "answer": 0,
+    "explanation": "تُقيّم الدقة مقارنةً بمرجع معلوم، بينما يصف الإحكام مقدار التشتت عند تكرار القياس.",
+    "explanationEn": "Accuracy is assessed against a known reference, while precision describes the spread of repeated measurements.",
+    "topicTags": [
+      "measurement",
+      "instrumentation"
+    ]
+  },
+  {
+    "id": "q-bdt-002",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "transducers",
+      "sensors"
+    ],
+    "type": "mcq",
+    "stem": "ما الوظيفة الأساسية للمحوّل (transducer) في جهاز القياس الحيوي؟",
+    "stemEn": "What is the primary role of a transducer in a biomedical measuring device?",
+    "options": [
+      {
+        "text": "تحويل كمية فيزيائية أو حيوية إلى إشارة قابلة للقياس.",
+        "rationale": "المحوّل يربط المتغير المقاس بإشارة كهربائية أو خرج قابل للرصد."
+      },
+      {
+        "text": "تخزين القراءات بعد إطفاء الجهاز.",
+        "rationale": "التخزين وظيفة الذاكرة أو نظام التسجيل."
+      },
+      {
+        "text": "عرض الإنذار للمستخدم فقط.",
+        "rationale": "واجهة العرض لا تقوم بتحويل المتغير الفيزيائي."
+      },
+      {
+        "text": "ضمان دقة القياس مهما كانت المعايرة.",
+        "rationale": "المحوّل جزء من سلسلة القياس ولا يلغي الحاجة للمعايرة."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Convert a physical or biological quantity into a measurable signal.",
+        "rationale": "A transducer links the measured variable to an observable output."
+      },
+      {
+        "text": "Store readings after the device is switched off.",
+        "rationale": "Storage is handled by memory or a recording system."
+      },
+      {
+        "text": "Display an alarm to the user only.",
+        "rationale": "The display does not convert the physical quantity."
+      },
+      {
+        "text": "Guarantee measurement accuracy regardless of calibration.",
+        "rationale": "A transducer is one part of the measurement chain and still needs calibration."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يحوّل المحوّل متغيراً مثل الضغط أو الحرارة أو القوة إلى إشارة يمكن تكييفها وقياسها.",
+    "explanationEn": "A transducer converts a variable such as pressure, temperature, or force into a signal that can be conditioned and measured.",
+    "topicTags": [
+      "transducers",
+      "sensors"
+    ]
+  },
+  {
+    "id": "q-bdt-003",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "strain-gauge",
+      "pressure"
+    ],
+    "type": "mcq",
+    "stem": "لماذا يُستخدم جسر ويتستون كثيراً مع مقياس الانفعال المقاومي؟",
+    "stemEn": "Why is a Wheatstone bridge commonly used with a resistive strain gauge?",
+    "options": [
+      {
+        "text": "لتحويل التغير الصغير في المقاومة إلى فرق جهد قابل للقياس.",
+        "rationale": "تغيّر المقاومة يسبب اختلالاً في الجسر يظهر كخرج تفاضلي."
+      },
+      {
+        "text": "لتحويل الإشارة التناظرية مباشرة إلى ملف رقمي.",
+        "rationale": "التحويل الرقمي وظيفة المحول التناظري الرقمي."
+      },
+      {
+        "text": "لإزالة الحاجة إلى مصدر إثارة كهربائي.",
+        "rationale": "يحتاج الجسر عادةً إلى إثارة كي ينتج خرجاً كهربائياً."
+      },
+      {
+        "text": "لزيادة مقاومة الحساس حتى تصبح لا نهائية.",
+        "rationale": "الجسر يقيس تغير المقاومة ولا يجعلها لا نهائية."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "To convert a small resistance change into a measurable voltage difference.",
+        "rationale": "The resistance change unbalances the bridge and creates a differential output."
+      },
+      {
+        "text": "To convert the analog signal directly into a digital file.",
+        "rationale": "Digital conversion is performed by an analog-to-digital converter."
+      },
+      {
+        "text": "To eliminate the need for electrical excitation.",
+        "rationale": "A bridge typically needs excitation to produce an electrical output."
+      },
+      {
+        "text": "To increase sensor resistance until it becomes infinite.",
+        "rationale": "The bridge measures resistance changes; it does not make resistance infinite."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يحوّل الجسر تغير مقاومة صغيراً إلى جهد تفاضلي، ويمكن ترتيب عناصره لتعويض بعض تغيرات الحرارة.",
+    "explanationEn": "The bridge converts a small resistance change into a differential voltage; its arrangement can also compensate for some temperature effects.",
+    "topicTags": [
+      "strain-gauge",
+      "pressure",
+      "transducers"
+    ]
+  },
+  {
+    "id": "q-bdt-004",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "temperature",
+      "sensors"
+    ],
+    "type": "tf",
+    "stem": "في الثرمستور ذي المعامل الحراري السالب (NTC)، تنخفض المقاومة عادةً عند ارتفاع درجة الحرارة.",
+    "stemEn": "For a negative-temperature-coefficient (NTC) thermistor, resistance usually decreases as temperature rises.",
+    "options": [
+      {
+        "text": "صحيح",
+        "rationale": "هذه هي خاصية المعامل الحراري السالب."
+      },
+      {
+        "text": "خطأ",
+        "rationale": "في NTC تنخفض المقاومة عادةً مع ارتفاع الحرارة."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "True",
+        "rationale": "This is the defining behavior of a negative temperature coefficient."
+      },
+      {
+        "text": "False",
+        "rationale": "An NTC thermistor usually has lower resistance at higher temperature."
+      }
+    ],
+    "answer": true,
+    "explanation": "تُستخدم ثرمستورات NTC لقياس الحرارة، ويجب مراعاة منحناها غير الخطي عند تحويل المقاومة إلى درجة حرارة.",
+    "explanationEn": "NTC thermistors are used for temperature measurement; their nonlinear curve must be considered when converting resistance to temperature.",
+    "topicTags": [
+      "temperature",
+      "sensors"
+    ]
+  },
+  {
+    "id": "q-bdt-005",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "piezoelectric",
+      "sensors"
+    ],
+    "type": "mcq",
+    "stem": "أي تطبيق يناسب حساساً بيزوكهربائياً أكثر من قياس ضغط ساكن طويل الأمد؟",
+    "stemEn": "Which application is better suited to a piezoelectric sensor than long-term static pressure measurement?",
+    "options": [
+      {
+        "text": "التقاط تغيرات ضغط سريعة أو اهتزازات.",
+        "rationale": "الحساس البيزوكهربائي يولد شحنة عند تغير الإجهاد، لذا يناسب القياسات الديناميكية."
+      },
+      {
+        "text": "قياس كتلة ثابتة دون أي تغير لفترة طويلة.",
+        "rationale": "تسرب الشحنة يجعل القياس الساكن طويل الأمد أقل ملاءمة عادةً."
+      },
+      {
+        "text": "قياس لون الدم مباشرة.",
+        "rationale": "قياس اللون يعتمد عادةً على حساس بصري."
+      },
+      {
+        "text": "تخزين نتائج تخطيط القلب.",
+        "rationale": "التخزين وظيفة رقمية وليست وظيفة حساس ميكانيكي."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Capture rapid pressure changes or vibration.",
+        "rationale": "A piezoelectric sensor generates charge when stress changes, making it suitable for dynamic measurements."
+      },
+      {
+        "text": "Measure an unchanging mass for a long period.",
+        "rationale": "Charge leakage generally makes long-term static measurement less suitable."
+      },
+      {
+        "text": "Measure blood color directly.",
+        "rationale": "Color measurement usually relies on an optical sensor."
+      },
+      {
+        "text": "Store ECG results.",
+        "rationale": "Storage is a digital system function, not a mechanical sensing function."
+      }
+    ],
+    "answer": 0,
+    "explanation": "تُعد الخواص البيزوكهربائية مفيدة لقياس الاهتزاز والضغط المتغير، بينما قد لا يحتفظ الحساس بالشحنة عند قياس ثابت طويل الأمد.",
+    "explanationEn": "Piezoelectric behavior is useful for vibration and changing pressure, while charge may not be retained for a long static measurement.",
+    "topicTags": [
+      "piezoelectric",
+      "sensors"
+    ]
+  },
+  {
+    "id": "q-bdt-006",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "amplifiers",
+      "ecg"
+    ],
+    "type": "mcq",
+    "stem": "ما الخاصية الأهم في مكبر قياس يستقبل جهداً حيوياً تفاضلياً صغيراً مع ضوضاء مشتركة على المدخلين؟",
+    "stemEn": "Which property matters most in an instrumentation amplifier receiving a small differential biopotential with noise common to both inputs?",
+    "options": [
+      {
+        "text": "نسبة رفض نمط مشترك مرتفعة (CMRR).",
+        "rationale": "تساعد CMRR المرتفعة على رفض الجهد المشترك مع تضخيم الفرق المفيد."
+      },
+      {
+        "text": "مقاومة دخل منخفضة جداً.",
+        "rationale": "مقاومة الدخل المنخفضة قد تحمّل مصدر الإشارة الحيوية وتضعفها."
+      },
+      {
+        "text": "تشبع الخرج عند أصغر إشارة.",
+        "rationale": "التشبع يمنع تمثيل تغيرات الإشارة المفيدة."
+      },
+      {
+        "text": "رفض الإشارة التفاضلية والإبقاء على الضوضاء المشتركة.",
+        "rationale": "هذا يعكس الهدف المطلوب من مكبر القياس."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "High common-mode rejection ratio (CMRR).",
+        "rationale": "High CMRR suppresses common voltage while amplifying the useful difference."
+      },
+      {
+        "text": "Very low input impedance.",
+        "rationale": "Low input impedance can load and attenuate the biopotential source."
+      },
+      {
+        "text": "Output saturation at the smallest signal.",
+        "rationale": "Saturation prevents useful signal changes from being represented."
+      },
+      {
+        "text": "Rejecting the differential signal while keeping common noise.",
+        "rationale": "That is the opposite of the desired amplifier behavior."
+      }
+    ],
+    "answer": 0,
+    "explanation": "المكبر التفاضلي الجيد يضخم فرق المدخلين ويرفض قدر الإمكان المركبة المتساوية عليهما.",
+    "explanationEn": "A good differential amplifier boosts the difference between inputs and rejects their shared component as much as possible.",
+    "topicTags": [
+      "amplifiers",
+      "ecg",
+      "instrumentation"
+    ]
+  },
+  {
+    "id": "q-bdt-007",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "signal-processing",
+      "sampling"
+    ],
+    "type": "mcq",
+    "stem": "ما الغرض من مرشح منع الطيّ (anti-aliasing) قبل أخذ العينات؟",
+    "stemEn": "What is the purpose of an anti-aliasing filter before sampling?",
+    "options": [
+      {
+        "text": "خفض الترددات الأعلى من نطاق القياس كي لا تظهر كأنها ترددات منخفضة بعد أخذ العينات.",
+        "rationale": "تحدّ إزالة الترددات العالية من ظاهرة الطيّ الناتجة عن أخذ العينات."
+      },
+      {
+        "text": "زيادة عدد البتات في المحول الرقمي.",
+        "rationale": "عدد البتات خاصية للمحول ولا يزداد بمرشح تماثلي."
+      },
+      {
+        "text": "إلغاء الحاجة إلى تحديد معدل أخذ العينات.",
+        "rationale": "ما زال اختيار معدل أخذ العينات ضرورياً."
+      },
+      {
+        "text": "تحويل الإشارة الرقمية إلى تناظرية.",
+        "rationale": "هذه وظيفة محول رقمي إلى تناظري."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Attenuate frequencies above the measurement band so they do not appear as lower frequencies after sampling.",
+        "rationale": "Removing high-frequency content limits aliasing caused by sampling."
+      },
+      {
+        "text": "Increase the number of bits in the digital converter.",
+        "rationale": "Bit depth is a converter property and is not increased by an analog filter."
+      },
+      {
+        "text": "Remove the need to choose a sampling rate.",
+        "rationale": "The sampling rate still has to be selected appropriately."
+      },
+      {
+        "text": "Convert the digital signal to analog.",
+        "rationale": "That is the role of a digital-to-analog converter."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يحد المرشح التماثلي قبل المحول من الترددات التي قد تتجاوز شرط نايكويست وتسبب مكونات زائفة في الإشارة الرقمية.",
+    "explanationEn": "The analog filter limits frequencies that could violate the Nyquist condition and create false components in the sampled signal.",
+    "topicTags": [
+      "signal-processing",
+      "sampling",
+      "electronics"
+    ]
+  },
+  {
+    "id": "q-bdt-008",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "adc",
+      "calculations"
+    ],
+    "type": "numeric",
+    "stem": "يستخدم محول ADC من 12 بت مدى دخل من 0 إلى 5 V. ما قيمة خطوة التكميم التقريبية بوحدة mV؟",
+    "stemEn": "A 12-bit ADC uses an input range from 0 to 5 V. What is the approximate quantization step in mV?",
+    "answer": 1.22,
+    "tolerance": 0.03,
+    "unit": "mV",
+    "explanation": "عدد المستويات 2^12 = 4096؛ خطوة التكميم تقارب 5/4096 V = 1.22 mV.",
+    "explanationEn": "There are 2^12 = 4096 levels; the quantization step is approximately 5/4096 V = 1.22 mV.",
+    "topicTags": [
+      "adc",
+      "calculations",
+      "signal-processing"
+    ]
+  },
+  {
+    "id": "q-bdt-009",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "ecg",
+      "electrodes"
+    ],
+    "type": "mcq",
+    "stem": "أي تغيير قد يساعد على تقليل انجراف خط الأساس في إشارة ECG الناتج عن حركة الأقطاب؟",
+    "stemEn": "Which change may help reduce ECG baseline wander caused by electrode movement?",
+    "options": [
+      {
+        "text": "تحسين تثبيت الأقطاب وتجهيز الجلد وتقليل شد الأسلاك.",
+        "rationale": "تقليل تغير تماس القطب يحد من تغير جهد الواجهة والحركة."
+      },
+      {
+        "text": "زيادة كسب كل مراحل التضخيم إلى الحد الأقصى.",
+        "rationale": "الكسب الأعلى لا يزيل سبب الانجراف وقد يضخم التشويش."
+      },
+      {
+        "text": "فصل قطب المرجع عن جسم المريض.",
+        "rationale": "فصل قطب المرجع قد يضعف جودة القياس ولا يعالج حركة الأقطاب."
+      },
+      {
+        "text": "خفض معدل أخذ العينات إلى أقل قيمة ممكنة.",
+        "rationale": "معدل أخذ العينات ليس علاجاً لمصدر انجراف خط الأساس."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Improve electrode attachment and skin preparation, and reduce cable tugging.",
+        "rationale": "A more stable electrode interface reduces motion-related voltage changes."
+      },
+      {
+        "text": "Increase the gain of every amplifier stage to its maximum.",
+        "rationale": "More gain does not remove the cause and may amplify interference."
+      },
+      {
+        "text": "Disconnect the reference electrode from the patient.",
+        "rationale": "Disconnecting the reference may degrade the measurement and does not address motion."
+      },
+      {
+        "text": "Lower the sampling rate as much as possible.",
+        "rationale": "Sampling rate does not treat the source of baseline wander."
+      }
+    ],
+    "answer": 0,
+    "explanation": "تبدأ معالجة أثر الحركة من واجهة القطب والجلد والتوصيلات، ثم يمكن استخدام معالجة الإشارة المناسبة دون إخفاء معلومات تشخيصية.",
+    "explanationEn": "Motion artifacts should first be addressed at the electrode, skin, and cable interface; signal processing must avoid hiding diagnostic information.",
+    "topicTags": [
+      "ecg",
+      "electrodes",
+      "troubleshooting"
+    ]
+  },
+  {
+    "id": "q-bdt-010",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "spo2",
+      "optics"
+    ],
+    "type": "mcq",
+    "stem": "لماذا يقارن مقياس التأكسج النبضي امتصاص الضوء عند طولين موجيين؟",
+    "stemEn": "Why does a pulse oximeter compare light absorption at two wavelengths?",
+    "options": [
+      {
+        "text": "لأن الهيموغلوبين المؤكسج وغير المؤكسج يختلفان في امتصاصهما النسبي عند الأحمر وتحت الأحمر.",
+        "rationale": "اختلاف الامتصاص الطيفي يسمح بتقدير التشبع من المكوّن النابض."
+      },
+      {
+        "text": "لإلغاء الحاجة إلى كاشف ضوئي.",
+        "rationale": "ما زال الجهاز يحتاج إلى كاشف لقياس الضوء النافذ أو المرتد."
+      },
+      {
+        "text": "لقياس ضغط الدم مباشرة من اللون.",
+        "rationale": "ضغط الدم لا يُستخرج من اللون وحده في مقياس التأكسج."
+      },
+      {
+        "text": "لتحويل SpO2 إلى درجة حرارة.",
+        "rationale": "القياس البصري يقدّر تشبع الأكسجين ولا يحوله إلى درجة حرارة."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Oxygenated and deoxygenated hemoglobin absorb red and infrared light differently.",
+        "rationale": "The spectral difference allows saturation to be estimated from the pulsatile component."
+      },
+      {
+        "text": "To eliminate the need for a photodetector.",
+        "rationale": "A detector is still required to measure transmitted or reflected light."
+      },
+      {
+        "text": "To measure blood pressure directly from color.",
+        "rationale": "A pulse oximeter does not derive blood pressure from color alone."
+      },
+      {
+        "text": "To convert SpO2 into temperature.",
+        "rationale": "The optical measurement estimates oxygen saturation, not temperature."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يستفيد الجهاز من اختلاف الامتصاص عند نطاقين طيفيين، ويستخدم الجزء النابض لفصل الإشارة الشريانية عن الخلفية الثابتة.",
+    "explanationEn": "The device uses different absorption in two spectral bands and the pulsatile component to distinguish arterial signal from the static background.",
+    "topicTags": [
+      "spo2",
+      "optics",
+      "patient-monitor"
+    ]
+  },
+  {
+    "id": "q-bdt-011",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "nibp",
+      "pressure"
+    ],
+    "type": "mcq",
+    "stem": "ما المبدأ الذي تستند إليه طريقة القياس التذبذبي الشائعة في أجهزة ضغط الدم غير الغازية؟",
+    "stemEn": "What principle underlies the oscillometric method commonly used in noninvasive blood pressure devices?",
+    "options": [
+      {
+        "text": "تحليل تذبذبات الضغط داخل الكفة أثناء تفريغها تدريجياً.",
+        "rationale": "تتغير سعة التذبذبات مع ضغط الكفة وتُستخدم لتقدير قيم الضغط."
+      },
+      {
+        "text": "قياس الأكسجين المنحل في الدم بالضوء الأزرق.",
+        "rationale": "هذا ليس مبدأ قياس ضغط الدم بالكفة."
+      },
+      {
+        "text": "قياس فرق جهد القلب بين قطبين فقط.",
+        "rationale": "هذا وصف لقياس كهربائي حيوي وليس لقياس NIBP."
+      },
+      {
+        "text": "حساب الضغط من وزن الجهاز.",
+        "rationale": "كتلة الجهاز لا تحدد ضغط الدم المقاس."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Analyze pressure oscillations in the cuff as it deflates gradually.",
+        "rationale": "Oscillation amplitude changes with cuff pressure and is used to estimate blood pressure values."
+      },
+      {
+        "text": "Measure dissolved blood oxygen using blue light.",
+        "rationale": "That is not the cuff-based blood pressure principle."
+      },
+      {
+        "text": "Measure the heart's voltage difference between only two electrodes.",
+        "rationale": "That describes a biopotential measurement, not noninvasive cuff pressure."
+      },
+      {
+        "text": "Calculate pressure from the device's weight.",
+        "rationale": "Device mass does not determine the measured blood pressure."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يرصد حساس الضغط تغيرات الكفة الناتجة عن النبضات، ثم تطبق الخوارزمية طريقة تقدير على سلسلة التذبذبات.",
+    "explanationEn": "A pressure sensor detects cuff changes caused by pulses, and the device algorithm estimates values from the oscillation sequence.",
+    "topicTags": [
+      "nibp",
+      "pressure",
+      "patient-monitor"
+    ]
+  },
+  {
+    "id": "q-bdt-012",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "ventilator",
+      "pressure"
+    ],
+    "type": "mcq",
+    "stem": "ما فائدة مراقبة ضغط مجرى الهواء في جهاز التنفس؟",
+    "stemEn": "Why is airway pressure monitored in a ventilator?",
+    "options": [
+      {
+        "text": "لمتابعة ظروف التهوية والتنبيه إلى ضغط غير متوقع أو انسداد محتمل.",
+        "rationale": "قراءة الضغط تساعد على كشف تغيرات الدارة أو مقاومة المجرى الهوائي."
+      },
+      {
+        "text": "لاستنتاج فصيلة دم المريض.",
+        "rationale": "ضغط مجرى الهواء لا يحدد فصيلة الدم."
+      },
+      {
+        "text": "لإلغاء الحاجة إلى مراقبة حجم النفس.",
+        "rationale": "الضغط والحجم مؤشرات مختلفة وقد يلزم تتبعهما معاً."
+      },
+      {
+        "text": "لضبط تشبع الأكسجين مباشرة دون حساس أكسجين.",
+        "rationale": "الضغط لا يقيس تشبع الأكسجين مباشرة."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Track ventilation conditions and alert to unexpected pressure or possible obstruction.",
+        "rationale": "Pressure readings help detect circuit changes or increased airway resistance."
+      },
+      {
+        "text": "Determine the patient's blood group.",
+        "rationale": "Airway pressure does not determine blood group."
+      },
+      {
+        "text": "Eliminate the need to monitor breath volume.",
+        "rationale": "Pressure and volume are different variables and may both need monitoring."
+      },
+      {
+        "text": "Set oxygen saturation directly without an oxygen sensor.",
+        "rationale": "Pressure does not directly measure oxygen saturation."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يساعد الضغط على توصيف التهوية والتنبيه إلى تغيرات مثل مقاومة مرتفعة أو مشكلة في الدارة؛ وتفسيره يعتمد على نمط الجهاز وسياقه.",
+    "explanationEn": "Pressure helps characterize ventilation and flag changes such as increased resistance or a circuit problem; interpretation depends on device mode and context.",
+    "topicTags": [
+      "ventilator",
+      "pressure",
+      "alarms"
+    ]
+  },
+  {
+    "id": "q-bdt-013",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "infusion-pump",
+      "alarms"
+    ],
+    "type": "mcq",
+    "stem": "ما السبب المحتمل لارتفاع ضغط الخط وإنذار الانسداد في مضخة التسريب؟",
+    "stemEn": "What could cause rising line pressure and an occlusion alarm in an infusion pump?",
+    "options": [
+      {
+        "text": "انثناء الأنبوب أو انغلاق المشبك أو وجود انسداد في مسار السائل.",
+        "rationale": "هذه العوائق ترفع الضغط upstream من موضع الانسداد."
+      },
+      {
+        "text": "زيادة سطوع الشاشة.",
+        "rationale": "سطوع الشاشة لا يسبب انسداد خط التسريب."
+      },
+      {
+        "text": "انخفاض مستوى صوت السماعة.",
+        "rationale": "صوت السماعة غير مرتبط بضغط الأنبوب."
+      },
+      {
+        "text": "تغيير لغة واجهة المضخة.",
+        "rationale": "اللغة لا تغير مسار السائل أو ضغطه."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "A kinked tube, closed clamp, or obstruction in the fluid path.",
+        "rationale": "These barriers raise pressure upstream of the obstruction."
+      },
+      {
+        "text": "Increasing display brightness.",
+        "rationale": "Display brightness does not obstruct the infusion line."
+      },
+      {
+        "text": "Lowering the speaker volume.",
+        "rationale": "Speaker volume is unrelated to tubing pressure."
+      },
+      {
+        "text": "Changing the pump interface language.",
+        "rationale": "Language does not change the fluid path or its pressure."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يُفحص مسار السائل والتوصيلات وفق تعليمات الجهاز عند ظهور إنذار انسداد، ولا يُتجاوز الإنذار بتغيير حدوده دون تقييم السبب.",
+    "explanationEn": "When an occlusion alarm appears, inspect the fluid path and connections according to device instructions; do not bypass the alarm limit without assessing the cause.",
+    "topicTags": [
+      "infusion-pump",
+      "alarms",
+      "troubleshooting"
+    ]
+  },
+  {
+    "id": "q-bdt-014",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "defibrillator",
+      "ecg"
+    ],
+    "type": "mcq",
+    "stem": "ما الذي يميّز وضع إزالة الرجفان المتزامن عن الصدمة غير المتزامنة؟",
+    "stemEn": "What distinguishes synchronized defibrillation mode from an unsynchronized shock?",
+    "options": [
+      {
+        "text": "توقيت توصيل الصدمة مع حدث محدد في ECG لتجنب فترة حساسة من الدورة القلبية.",
+        "rationale": "المزامنة تستهدف توقيت الصدمة بالنسبة لموجة القلب المكتشفة."
+      },
+      {
+        "text": "خفض طاقة الصدمة إلى الصفر.",
+        "rationale": "المزامنة لا تعني إلغاء طاقة الصدمة."
+      },
+      {
+        "text": "قياس الحرارة بدلاً من ECG.",
+        "rationale": "ميزة التزامن تعتمد على إشارة ECG."
+      },
+      {
+        "text": "تحويل الجهاز إلى مضخة تسريب.",
+        "rationale": "لا توجد علاقة بين المزامنة ووظيفة مضخة التسريب."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Time the shock to a selected ECG event to avoid a sensitive period in the cardiac cycle.",
+        "rationale": "Synchronization sets shock timing relative to a detected cardiac waveform."
+      },
+      {
+        "text": "Reduce shock energy to zero.",
+        "rationale": "Synchronization does not mean the shock has no energy."
+      },
+      {
+        "text": "Measure temperature instead of ECG.",
+        "rationale": "Synchronization relies on the ECG signal."
+      },
+      {
+        "text": "Turn the device into an infusion pump.",
+        "rationale": "Synchronization is unrelated to infusion pump function."
+      }
+    ],
+    "answer": 0,
+    "explanation": "في الوضع المتزامن تستخدم دائرة الكشف إشارة ECG لتحديد لحظة مناسبة وفق تصميم الجهاز وإجراءاته المعتمدة.",
+    "explanationEn": "In synchronized mode, the detection circuit uses the ECG to select a timing point according to the device design and approved procedure.",
+    "topicTags": [
+      "defibrillator",
+      "ecg",
+      "safety"
+    ]
+  },
+  {
+    "id": "q-bdt-015",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "esu",
+      "safety"
+    ],
+    "type": "mcq",
+    "stem": "لماذا تكون مساحة قطب العودة في الكي أحادي القطب كبيرة نسبياً؟",
+    "stemEn": "Why is the return electrode area relatively large in monopolar electrosurgery?",
+    "options": [
+      {
+        "text": "لتوزيع التيار على مساحة أكبر وخفض كثافة التيار عند موضع العودة.",
+        "rationale": "زيادة مساحة التماس تقلل كثافة التيار الموضعية عند العودة."
+      },
+      {
+        "text": "لزيادة كثافة التيار عند الجلد إلى أقصى حد.",
+        "rationale": "المساحة الواسعة تقلل كثافة التيار في موضع العودة."
+      },
+      {
+        "text": "لتحويل التيار إلى ضوء مرئي.",
+        "rationale": "القطب لا يحول التيار الجراحي إلى ضوء."
+      },
+      {
+        "text": "لإلغاء الحاجة إلى مراقبة تلامس القطب.",
+        "rationale": "يبقى التلامس الجيد ومراقبته مهمين للسلامة."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Spread current over a larger area and lower current density at the return site.",
+        "rationale": "A larger contact area reduces local current density at the return site."
+      },
+      {
+        "text": "Maximize current density at the skin.",
+        "rationale": "A broad area lowers current density at the return site."
+      },
+      {
+        "text": "Convert current into visible light.",
+        "rationale": "The electrode does not convert surgical current into light."
+      },
+      {
+        "text": "Eliminate the need to monitor electrode contact.",
+        "rationale": "Good contact and monitoring remain important for safety."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يساعد سطح العودة الواسع والملتصق جيداً على خفض التسخين الموضعي؛ ويجب اتباع تعليمات الجهاز الخاصة بالقطب ومراقبة التلامس.",
+    "explanationEn": "A broad, well-adhered return surface helps reduce local heating; follow the device's electrode and contact-monitoring instructions.",
+    "topicTags": [
+      "esu",
+      "safety",
+      "electrodes"
+    ]
+  },
+  {
+    "id": "q-bdt-016",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "electrical-safety",
+      "isolation"
+    ],
+    "type": "mcq",
+    "stem": "ما الغرض الأساسي من حاجز العزل الكهربائي بين دائرة المريض والدوائر غير المخصصة للمريض؟",
+    "stemEn": "What is the primary purpose of an electrical isolation barrier between patient circuitry and non-patient circuitry?",
+    "options": [
+      {
+        "text": "الحد من مسارات التيار غير المرغوب إلى المريض مع السماح بانتقال الإشارة أو الطاقة وفق التصميم.",
+        "rationale": "العزل يحد من انتقال التيارات الخطرة عبر الحواجز المناسبة."
+      },
+      {
+        "text": "زيادة تيار التسرب عمداً لتحسين جودة الإشارة.",
+        "rationale": "زيادة تيار التسرب تتعارض مع هدف السلامة."
+      },
+      {
+        "text": "إلغاء جميع متطلبات الفحص والصيانة.",
+        "rationale": "وجود العزل لا يلغي الفحص والاختبارات المطلوبة."
+      },
+      {
+        "text": "منع الجهاز من قياس أي إشارة حيوية.",
+        "rationale": "يمكن نقل الإشارة عبر وسائل عزل مصممة لذلك."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Limit unintended current paths to the patient while allowing signal or power transfer as designed.",
+        "rationale": "Isolation barriers restrict hazardous current transfer through appropriate design."
+      },
+      {
+        "text": "Intentionally increase leakage current to improve signal quality.",
+        "rationale": "Increasing leakage current conflicts with the safety purpose."
+      },
+      {
+        "text": "Remove all inspection and maintenance requirements.",
+        "rationale": "Isolation does not remove required checks and testing."
+      },
+      {
+        "text": "Prevent the device from measuring any biopotential.",
+        "rationale": "Signals can be transferred through isolation methods designed for that purpose."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يُصمم حاجز العزل للحد من التيار غير المقصود مع الحفاظ على الوظيفة المطلوبة، وتُقيّم سلامته ضمن منظومة الجهاز كاملة.",
+    "explanationEn": "An isolation barrier is designed to limit unintended current while preserving the required function; its safety is assessed as part of the complete device.",
+    "topicTags": [
+      "electrical-safety",
+      "isolation"
+    ]
+  },
+  {
+    "id": "q-bdt-017",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "dialysis",
+      "conductivity"
+    ],
+    "type": "mcq",
+    "stem": "لماذا تراقب آلة غسيل الكلى موصلية سائل الديال؟",
+    "stemEn": "Why does a dialysis machine monitor dialysate conductivity?",
+    "options": [
+      {
+        "text": "لأن الموصلية تساعد على التحقق من تركيز الأيونات ومزج السائل ضمن المجال المصمم.",
+        "rationale": "تتأثر الموصلية بتركيب الأيونات وتركيزها في السائل."
+      },
+      {
+        "text": "لأنها تقيس معدل نبض المريض مباشرة.",
+        "rationale": "النبض يحتاج إلى قناة قياس مختلفة."
+      },
+      {
+        "text": "لأنها تحدد لون مرشح الدم فقط.",
+        "rationale": "الموصلية ليست قياساً بصرياً للمرشح."
+      },
+      {
+        "text": "لأنها تغني عن كل حساسات الحرارة والضغط.",
+        "rationale": "كل حساس يتابع متغيراً مختلفاً ووظائف السلامة متكاملة."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "It helps verify ionic concentration and mixing within the designed range.",
+        "rationale": "Conductivity is affected by the composition and concentration of ions in the fluid."
+      },
+      {
+        "text": "It directly measures the patient's pulse rate.",
+        "rationale": "Pulse requires a different measurement channel."
+      },
+      {
+        "text": "It identifies only the color of the blood filter.",
+        "rationale": "Conductivity is not an optical filter measurement."
+      },
+      {
+        "text": "It replaces all temperature and pressure sensors.",
+        "rationale": "Each sensor monitors a different variable; safety functions work together."
+      }
+    ],
+    "answer": 0,
+    "explanation": "تُستخدم الموصلية كمؤشر لتركيب الديال ومزجه، إلى جانب مراقبة متغيرات أخرى وفق تصميم الجهاز وإجراءاته.",
+    "explanationEn": "Conductivity is an indicator of dialysate composition and mixing, alongside other monitored variables defined by the device design and procedures.",
+    "topicTags": [
+      "dialysis",
+      "conductivity",
+      "sensors"
+    ]
+  },
+  {
+    "id": "q-bdt-018",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "ultrasound",
+      "transducers"
+    ],
+    "type": "mcq",
+    "stem": "ما الدور الفيزيائي الأساسي لجل الاقتران في التصوير بالموجات فوق الصوتية؟",
+    "stemEn": "What is the primary physical role of coupling gel in ultrasound imaging?",
+    "options": [
+      {
+        "text": "تقليل طبقة الهواء بين المسبار والجلد لتحسين انتقال الموجات الصوتية.",
+        "rationale": "الهواء يسبب عدم تطابق صوتي كبيراً؛ والجل يحسن الاقتران."
+      },
+      {
+        "text": "تضخيم الإشارة الكهربائية داخل الشاشة.",
+        "rationale": "الجل مادة اقتران صوتي وليس مكبر إشارة كهربائياً."
+      },
+      {
+        "text": "تحديد معدل أخذ العينات في الجهاز.",
+        "rationale": "معدل أخذ العينات يضبطه نظام المعالجة."
+      },
+      {
+        "text": "إلغاء الحاجة إلى بلورات المسبار.",
+        "rationale": "المسبار ما زال يحتاج إلى عناصر كهرضغطية لإرسال واستقبال الموجات."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Reduce the air layer between probe and skin to improve acoustic transmission.",
+        "rationale": "Air causes a large acoustic mismatch; gel improves coupling."
+      },
+      {
+        "text": "Amplify the electrical signal inside the display.",
+        "rationale": "Gel is an acoustic coupling medium, not an electrical amplifier."
+      },
+      {
+        "text": "Set the device sampling rate.",
+        "rationale": "Sampling rate is set by the processing system."
+      },
+      {
+        "text": "Eliminate the need for probe crystals.",
+        "rationale": "The probe still requires piezoelectric elements to transmit and receive waves."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يقلل الجل انعكاس الموجة عند واجهة الهواء ويساعد على انتقال الطاقة الصوتية بين المسبار والأنسجة.",
+    "explanationEn": "Gel reduces reflection at the air interface and helps acoustic energy pass between the probe and tissue.",
+    "topicTags": [
+      "ultrasound",
+      "transducers",
+      "imaging"
+    ]
+  },
+  {
+    "id": "q-bdt-019",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "calibration",
+      "quality"
+    ],
+    "type": "mcq",
+    "stem": "ما المقصود بقابلية تتبع المعايرة (traceability)؟",
+    "stemEn": "What is meant by calibration traceability?",
+    "options": [
+      {
+        "text": "ربط نتيجة القياس بسلسلة موثقة من المقارنات إلى مراجع معترف بها، مع بيان عدم اليقين.",
+        "rationale": "التتبع يعتمد على سلسلة موثقة من المعايرات والمراجع."
+      },
+      {
+        "text": "إعادة تشغيل الجهاز قبل كل قراءة فقط.",
+        "rationale": "إعادة التشغيل ليست سلسلة معايرة قابلة للتتبع."
+      },
+      {
+        "text": "تسجيل اسم المستخدم دون حفظ نتائج المعايرة.",
+        "rationale": "سجل المستخدم وحده لا يربط القياس بمرجع."
+      },
+      {
+        "text": "ضمان أن كل قراءة صحيحة بلا أي عدم يقين.",
+        "rationale": "كل قياس له عدم يقين، والتتبع لا يلغيه."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Link a measurement through a documented chain of comparisons to recognized references, with uncertainty stated.",
+        "rationale": "Traceability relies on a documented chain of calibrations and references."
+      },
+      {
+        "text": "Restart the device before every reading only.",
+        "rationale": "Restarting is not a traceable calibration chain."
+      },
+      {
+        "text": "Record the user name without keeping calibration results.",
+        "rationale": "A user log alone does not link a measurement to a reference."
+      },
+      {
+        "text": "Guarantee every reading is exact with no uncertainty.",
+        "rationale": "All measurements have uncertainty; traceability does not remove it."
+      }
+    ],
+    "answer": 0,
+    "explanation": "تتطلب قابلية التتبع سجلات ومراجع وتسلسلاً موثقاً، ولا تعني انعدام عدم اليقين أو أن الجهاز لا يحتاج إلى صيانة.",
+    "explanationEn": "Traceability requires records, references, and a documented chain; it does not mean zero uncertainty or eliminate maintenance needs.",
+    "topicTags": [
+      "calibration",
+      "quality",
+      "measurement"
+    ]
+  },
+  {
+    "id": "q-bdt-020",
+    "version": 1,
+    "reviewStatus": "ai-draft",
+    "sources": [
+      {
+        "title": "Biomedical Device Technology: Principles and Design (3rd ed.)",
+        "author": "Anthony Y. K. Chan",
+        "url": "https://www.ccthomas.com/details.cfm?P_ISBN13=9780398093921",
+        "license": "LINK-ONLY"
+      }
+    ],
+    "tags": [
+      "troubleshooting",
+      "sensors"
+    ],
+    "type": "mcq",
+    "stem": "قراءة حساس ثابتة لا تتغير رغم تغير المتغير الفيزيائي. ما أول خطوة فنية مناسبة قبل استبدال الحساس؟",
+    "stemEn": "A sensor reading stays fixed while the physical variable changes. What is a sensible first technical check before replacing the sensor?",
+    "options": [
+      {
+        "text": "فحص التوصيلات والتغذية والإعدادات ومسار الإشارة وفق إجراء الصيانة.",
+        "rationale": "تساعد هذه الفحوص على تمييز عطل الحساس عن مشكلة في التوصيل أو تكييف الإشارة."
+      },
+      {
+        "text": "رفع حد الإنذار لإخفاء القراءة الثابتة.",
+        "rationale": "تغيير حد الإنذار لا يصلح قناة القياس وقد يخفي المشكلة."
+      },
+      {
+        "text": "حذف سجل المعايرة.",
+        "rationale": "حذف السجل لا يعيد القياس ويزيل معلومات مفيدة للتشخيص."
+      },
+      {
+        "text": "توصيل الجهاز بمريض آخر كتجربة.",
+        "rationale": "لا يُستخدم المرضى لاختبار جهاز مشتبه بعطله؛ تُتبع إجراءات الاختبار المعتمدة."
+      }
+    ],
+    "optionsEn": [
+      {
+        "text": "Check connections, power, settings, and the signal path using the maintenance procedure.",
+        "rationale": "These checks help distinguish a sensor fault from wiring or signal-conditioning problems."
+      },
+      {
+        "text": "Raise the alarm limit to hide the fixed reading.",
+        "rationale": "Changing the alarm limit does not repair the measurement channel and may conceal the problem."
+      },
+      {
+        "text": "Delete the calibration record.",
+        "rationale": "Deleting records does not restore measurement and removes useful diagnostic information."
+      },
+      {
+        "text": "Connect the device to another patient as a trial.",
+        "rationale": "Patients are not used to test a suspected faulty device; follow approved test procedures."
+      }
+    ],
+    "answer": 0,
+    "explanation": "يبدأ التشخيص بفحوص آمنة ومنهجية لمصدر الطاقة والتوصيل والإعدادات وسلسلة الإشارة، ثم تُجرى اختبارات الأداء المعتمدة.",
+    "explanationEn": "Begin with safe, systematic checks of power, connections, settings, and the signal chain, then perform approved performance tests.",
+    "topicTags": [
+      "troubleshooting",
+      "sensors",
+      "maintenance"
+    ]
+  }
+]

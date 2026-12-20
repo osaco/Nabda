@@ -13,22 +13,23 @@ import {
   ZapOff,
 } from 'lucide-react';
 import { ar } from '@/core/i18n/ar';
+import { useLocaleStore } from '@/core/i18n/locale';
 import { useLiteModeStore } from '@/core/litemode/store';
 import { LiteModeModal } from '@/ui/LiteModeModal';
 
-const BOTTOM_TABS = [
-  { to: '/', label: ar.nav.dashboard, icon: Home, end: true },
-  { to: '/flashcards', label: ar.nav.flashcards, icon: Layers, end: false },
-  { to: '/devices', label: ar.nav.devices, icon: Stethoscope, end: false },
-  { to: '/lab', label: ar.nav.lab, icon: Activity, end: false },
-  { to: '/downloads', label: ar.nav.downloads, icon: Download, end: false },
-] as const;
-
 export function Layout() {
+  const toggleLocale = useLocaleStore((state) => state.toggleLocale);
   const liteMode = useLiteModeStore((s) => s.liteMode);
   const toggleLiteMode = useLiteModeStore((s) => s.toggleLiteMode);
   const theme = useLiteModeStore((s) => s.theme);
   const toggleTheme = useLiteModeStore((s) => s.toggleTheme);
+  const bottomTabs = [
+    { to: '/', label: ar.nav.dashboard, icon: Home, end: true },
+    { to: '/flashcards', label: ar.nav.flashcards, icon: Layers, end: false },
+    { to: '/devices', label: ar.nav.devices, icon: Stethoscope, end: false },
+    { to: '/lab', label: ar.nav.lab, icon: Activity, end: false },
+    { to: '/downloads', label: ar.nav.downloads, icon: Download, end: false },
+  ];
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
@@ -63,6 +64,16 @@ export function Layout() {
           </NavLink>
 
           <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleLocale}
+              aria-label={ar.header.languageToggleAria}
+              title={ar.header.languageToggleAria}
+              className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-xl border border-border bg-surface-elevated px-2.5 text-xs font-bold text-ink hover:bg-surface-subtle"
+            >
+              {ar.header.languageToggle}
+            </button>
+
             {!isOnline && (
               <span
                 role="status"
@@ -121,7 +132,7 @@ export function Layout() {
         className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface-elevated/95 backdrop-blur-sm"
       >
         <div className="mx-auto grid max-w-4xl grid-cols-5">
-          {BOTTOM_TABS.map(({ to, label, icon: Icon, end }) => (
+          {bottomTabs.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
