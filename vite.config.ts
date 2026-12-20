@@ -1,7 +1,13 @@
+import { webcrypto } from 'node:crypto';
+import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import path from 'node:path';
+
+// Ensure Web Crypto API is available on globalThis for Node 18 builds (workbox-build)
+if (typeof globalThis.crypto === 'undefined') {
+  Object.defineProperty(globalThis, 'crypto', { value: webcrypto });
+}
 
 export default defineConfig({
   plugins: [

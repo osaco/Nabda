@@ -1,16 +1,16 @@
 # خطة العمل — مشروع «نبضة» (Nabda)
 
 ## Phase 0 — Foundation (الأساس والبنية التحتية)
-- [ ] **0.1 Repo Scaffold & Tooling**: إنشاء هيكلية المشروع الكاملة، `package.json`، TypeScript Strict، ESLint، Prettier، Vitest، وملفات التوثيق (`AGENTS.md`, `PLAN.md`, `PROGRESS.md`, `DECISIONS.md`, `CONTENT_GUIDE.md`).
+- [x] **0.1 Repo Scaffold & Tooling**: إنشاء هيكلية المشروع الكاملة، `package.json`، TypeScript Strict، ESLint، Prettier، Vitest، وملفات التوثيق (`AGENTS.md`, `PLAN.md`, `PROGRESS.md`, `DECISIONS.md`, `CONTENT_GUIDE.md`).
   - *Acceptance*: `npm run typecheck` و `npm run lint` يعملان بدون أخطاء.
-- [ ] **0.2 Font, Medical Theme, RTL & PWA Shell**: استضافة خط **Tajawal** محلياً (وزنان 400 و 700 بصيغة woff2 بحجم ≤ 60 KB)، نظام ألوان طبي داكن OLED افتراضياً + وضع فاتح بتباين ≥ 4.5:1، إعداد RTL كامل، `vite-plugin-pwa` (Workbox) لتخزين App Shell فقط، أيقونات التطبيق، وملف `public/_headers` لـ Cloudflare Pages.
+- [x] **0.2 Font, Medical Theme, RTL & PWA Shell**: استضافة خط **Tajawal** محلياً (وزنان 400 و 700 بصيغة woff2 بحجم 38.5 KB ≤ 60 KB)، نظام ألوان طبي داكن OLED افتراضياً + وضع فاتح بتباين ≥ 4.5:1، إعداد RTL كامل، `vite-plugin-pwa` (Workbox) لتخزين App Shell فقط، أيقونات التطبيق، وملف `public/_headers` لـ Cloudflare Pages.
   - *Acceptance*: التطبيق قابل للتثبيت كـ PWA، يعمل أوفلاين، حجم الخط ≤ 60 KB، ولا توجد أي روابط CDN خارجية.
-- [ ] **0.3 Core Services (i18n, Lite Mode, Dexie DB, Storage)**: ملف الترجمة `src/core/i18n/ar.ts`، متجر وضع التوفير (مفعّل افتراضياً + شرح أول تشغيل + تبديل الثيم)، قاعدة بيانات IndexedDB عبر Dexie، وخدمة Storage API (`persist` و `estimate`).
+- [x] **0.3 Core Services (i18n, Lite Mode, Dexie DB, Storage)**: ملف الترجمة `src/core/i18n/ar.ts`، متجر وضع التوفير (مفعّل افتراضياً + شرح أول تشغيل + تبديل الثيم)، قاعدة بيانات IndexedDB عبر Dexie، وخدمة Storage API (`persist` و `estimate`).
   - *Acceptance*: اختبارات الوحدة لمتجر وضع التوفير وقاعدة البيانات تمر بنجاح.
-- [ ] **0.4 Content Schemas & Validation**: كتابة مخططات Zod لجميع كيانات المحتوى في `src/core/schemas/content.ts` + سكربت `scripts/validate-content.ts` + ملف `content/ATTRIBUTIONS.json`.
+- [x] **0.4 Content Schemas & Validation**: كتابة مخططات Zod لجميع كيانات المحتوى في `src/core/schemas/content.ts` + سكربت `scripts/validate-content.ts` + ملف `content/ATTRIBUTIONS.json`.
   - *Acceptance*: `npm run validate:content` يفشل تلقائياً على أي ملف غير صالح ويمر على ملفات المشروع الصحيحة.
-- [ ] **0.5 App Shell, UI Primitives, Attributions Page & CI**: مكونات UI الأساسية بأزرار لمس ≥ 48 px وخصائص Tailwind المنطقية فقط، تخطيط التطبيق مع شريط تنقل سفلي للموبايل، HashRouter، صفحة «المصادر والتراخيص»، ErrorBoundary، وملف GitHub Actions CI.
-  - *Acceptance*: RTL سليم على عرض 360 px، `typecheck + lint + validate:content + test + build` جميعها خضراء، وحجم JS الأولي ≤ 150 KB gzipped.
+- [x] **0.5 App Shell, UI Primitives, Attributions Page & CI**: مكونات UI الأساسية بأزرار لمس ≥ 48 px وخصائص Tailwind المنطقية فقط، تخطيط التطبيق مع شريط تنقل سفلي للموبايل، HashRouter، صفحة «المصادر والتراخيص»، ErrorBoundary، وملف GitHub Actions CI.
+  - *Acceptance*: RTL سليم على عرض 360 px، `typecheck + lint + validate:content + test + build` جميعها خضراء، وحجم JS الأولي 116.2 KB gzipped (≤ 150 KB).
 
 ## Phase 1 — Flashcards + Medical English + Downloads
 - [ ] **1.1 SRS Engine (`core/srs`)**: خوارزمية التكرار المتباعد النقية مع ساعة قابلة للحقن واختبارات وحدة شاملة + كشف الكلمات الصعبة (Leeches).
