@@ -1,26 +1,25 @@
 # التقدم الحالي — مشروع «نبضة» (Nabda)
 
-- **المرحلة الحالية**: Phase 2 — Device Library + Question Bank + Courses (مكتملة ✅)
-- **آخر مهمة مكتملة**: 2.4 Courses & Lesson Reader (Lazy KaTeX) + Phase 2 Integration Tests
-- **المهمة التالية**: Phase 3 — Task 3.1 Patient Monitor Simulator (`src/core/sim`)
-- **نتائج الفحص (Phase 2)**:
-  - `npm run typecheck`: ناجح بدون أخطاء.
-  - `npm run lint`: ناجح (0 errors, 0 warnings).
-  - `npm run validate:content`: ناجح (8 ملفات محتوى تشمل الأجهزة والأسئلة والمساقات والقاموس والبطاقات).
-  - `npm run test`: **27/27** اختبار وحدة وتكامل ناجحة (7 ملفات اختبار).
-  - `npm run build`: ناجح مع التحميل الكسول (lazy chunks) لـ KaTeX وجميع صفحات المرحلة 2.
-- **فجوات معروفة (Known Gaps)**:
-  - الأجهزة الـ 12 الأخرى في مكتبة الأجهزة تحمل حالة `planned` وفق خطة Vertical Slice الأولية (Patient Monitor و ESU مكتملان بالكامل).
-  - مسارات المراحل 3–4 (المختبر الافتراضي، الحاسبات، الأعطال، العارض 3D، الدوائر، المشاريع) بانتظار بنائها في المرحلتين القادمتين.
+- **المرحلة الحالية**: Phase 3 — Virtual Lab + Calculators + Troubleshooting (**مكتملة** ✅)
+- **آخر مهمة مكتملة**: 3.4 Troubleshooting Challenges + Tests & Production Verification
+- **المهمة التالية (NEXT)**: Phase 4 — 3D Explorer (lazy three.js مع بديل SVG في وضع التوفير) + Circuit Simulator (lite) + Arduino/ESP32 Projects
+
+## ما أُنجز في المرحلة الثالثة
+1. **محاكي مراقب المريض (`PatientMonitorSim`)**: محرك إشارات نقي (`src/core/sim/patientMonitor.ts`) + شاشة Canvas 2D لموجات ECG Lead II و SpO2 Pleth و Respiration + حقن 5 أعطال + حدود إنذار قابلة للتعديل + إنذارات بصرية وصوتية اختيارية (Web Audio تقريب تعليمي لـ IEC 60601-1-8) + تخفيض تلقائي إلى 30 FPS في وضع التوفير.
+2. **محاكي جهاز الكي الجراحي (`EsuSim`)**: أنماط Monopolar/Bipolar، موجات Pure Cut و Blend 1-3 و Coag، راسم إشارة RF على Canvas 2D، نظام إنذار قطب العودة (REM Alarm) الذي يحجب الخرج أحادي القطب تلقائياً، ووضع ESU Analyzer.
+3. **الحاسبات الهندسية العشر (`CalculatorsPage`)**: 10 حاسبات هندسية طبية (RC Filter، In-Amp، CMRR، Nyquist/ADC، Defibrillator، Beer-Lambert/SpO2، IV Drip، ESU Current Density، IEC Leakage Helper، Backup Battery Runtime) مع خطوات حل عربية ورسوم بيانية SVG.
+4. **تحديات تتبع الأعطال (`TroubleshootingPage`)**: محرك آلة حالة (`scenarioEngine.ts`) + 5 سيناريوهات عملية مدققة عبر Zod تبدأ بعطل SpO2 في العناية المركزة، مع تسجيل الوقت/التكلفة والتشخيص النهائي والتفسير الهندسي.
+
+## الفجوات المعروفة (Known Gaps)
+- جميع المحتويات المكتوبة بالذكاء الاصطناعي تحمل `reviewStatus: "ai-draft"` بانتظار المراجعة الأكاديمية البشرية.
+- محاكي الدوائر والعارض ثلاثي الأبعاد ومشاريع Arduino/ESP32 مؤجلة للمرحلة 4 وفق الخطة.
 
 ## أوامر التشغيل والاختبار
 ```bash
 npm install
-npm run dev              # تشغيل خادم التطوير
-npm run typecheck        # فحص TypeScript الصارم
-npm run lint             # فحص ESLint
-npm run validate:content # التحقق من ملفات المحتوى بمخططات Zod
-npm run build:packs      # بناء حزم .nabda وفهرس التنزيلات
-npm run test             # تشغيل اختبارات Vitest
-npm run build            # التحقق + بناء الحزم + بناء نسخة الإنتاج مع PWA
+npm run typecheck
+npm run lint
+npm run validate:content
+npm run test
+npm run build
 ```

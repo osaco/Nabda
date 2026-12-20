@@ -29,6 +29,17 @@ const QuestionBankPage = lazy(() =>
 const CoursesPage = lazy(() =>
   import('@/features/courses/CoursesPage').then((m) => ({ default: m.CoursesPage })),
 );
+const LabPage = lazy(() =>
+  import('@/features/lab/LabPage').then((m) => ({ default: m.LabPage })),
+);
+const CalculatorsPage = lazy(() =>
+  import('@/features/calculators/CalculatorsPage').then((m) => ({ default: m.CalculatorsPage })),
+);
+const TroubleshootingPage = lazy(() =>
+  import('@/features/troubleshooting/TroubleshootingPage').then((m) => ({
+    default: m.TroubleshootingPage,
+  })),
+);
 
 function RouteFallback() {
   return (
@@ -52,26 +63,9 @@ export function AppRouter() {
             <Route path="devices/:deviceId" element={<DeviceDetailPage />} />
             <Route path="questionbank" element={<QuestionBankPage />} />
             <Route path="courses" element={<CoursesPage />} />
-            <Route
-              path="lab"
-              element={
-                <ModulePlaceholderPage title={ar.nav.lab} phaseLabel="Phase 3" showDisclaimer />
-              }
-            />
-            <Route
-              path="calculators"
-              element={<ModulePlaceholderPage title={ar.nav.calculators} phaseLabel="Phase 3" />}
-            />
-            <Route
-              path="troubleshooting"
-              element={
-                <ModulePlaceholderPage
-                  title={ar.nav.troubleshooting}
-                  phaseLabel="Phase 3"
-                  showDisclaimer
-                />
-              }
-            />
+            <Route path="lab" element={<LabPage />} />
+            <Route path="calculators" element={<CalculatorsPage />} />
+            <Route path="troubleshooting" element={<TroubleshootingPage />} />
             <Route
               path="circuits"
               element={

@@ -34,10 +34,10 @@ describe('Nabda App Shell', () => {
     expect(screen.getByText('OFL')).toBeInTheDocument();
   });
 
-  it('shows mandatory educational disclaimer on Device Library and Virtual Lab routes', () => {
+  it('shows mandatory educational disclaimer on Device Library and Virtual Lab routes', async () => {
     useLiteModeStore.setState({ hasSeenLiteExplainer: true });
     window.location.hash = '#/lab';
     render(<AppRouter />);
-    expect(screen.getByText(ar.legal.educationalDisclaimer)).toBeInTheDocument();
+    expect(await screen.findByText(ar.legal.educationalDisclaimer)).toBeInTheDocument();
   });
 });

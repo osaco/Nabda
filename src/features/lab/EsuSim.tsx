@@ -115,7 +115,7 @@ export function EsuSim() {
             <span>
               راسم الإشارة الترددية (<BdiLtr>~450 kHz RF</BdiLtr>)
             </span>
-            <Badge tone={metrics.outputBlocked ? 'danger' : 'accent'}>
+            <Badge variant={metrics.outputBlocked ? 'alarm' : 'pulse'}>
               {metrics.outputBlocked ? 'الخرج متوقف' : `دورة العمل ${metrics.dutyCyclePct}%`}
             </Badge>
           </div>
@@ -285,7 +285,7 @@ export function EsuSim() {
             <h3 className="text-sm font-bold text-ink">
               وضع محلل الكي الجراحي (<BdiLtr>ESU Analyzer — Educational</BdiLtr>)
             </h3>
-            <Badge tone={metrics.analyzerPass ? 'success' : 'danger'}>
+            <Badge variant={metrics.analyzerPass ? 'pulse' : 'alarm'}>
               {metrics.analyzerPass ? (
                 <span className="inline-flex items-center gap-1">
                   <CheckCircle2 className="h-3.5 w-3.5" /> ضمن التفاوت (±20%)

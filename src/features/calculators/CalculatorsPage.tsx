@@ -125,7 +125,7 @@ export function CalculatorsPage() {
                 <span className="text-xs font-semibold text-accent">
                   {index + 1}. {calc.categoryAr}
                 </span>
-                {calc.needsReview && <Badge tone="warning">{ar.legal.needsReviewBadge}</Badge>}
+                {calc.needsReview && <Badge variant="draft">{ar.legal.needsReviewBadge}</Badge>}
               </div>
               <span className="mt-1 text-sm font-bold text-ink">{calc.titleAr}</span>
               <span className="text-xs text-ink-muted">

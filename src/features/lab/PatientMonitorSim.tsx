@@ -210,7 +210,7 @@ export function PatientMonitorSim() {
             {alarms.length > 0 ? alarms.map((a) => a.messageAr).join(' • ') : ar.lab.noActiveAlarms}
           </span>
         </div>
-        <Badge tone={liteMode ? 'accent' : 'info'}>
+        <Badge variant={liteMode ? 'pulse' : 'clinical'}>
           {liteMode ? ar.lab.fpsLiteNote : ar.lab.fpsFullNote}
         </Badge>
       </div>

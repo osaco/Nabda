@@ -15,16 +15,16 @@
 - [x] **1.5 Dashboard v1**
 
 ## Phase 2 — Device Library + Question Bank + Courses
-- [x] **2.1 Device Library Shell & Department Home**: تجميع 14 جهازاً عبر أقسام المستشفى الـ 7 + قالب صفحة الجهاز بـ 10 تبويبات + مخطط كتلي SVG تفاعلي (يوقف حركة التدفق تلقائياً في وضع التوفير).
-- [x] **2.2 Vertical Slice Devices**: إكمال **Patient Monitor** و **ESU** بالكامل مع جميع التبويبات والكتيبات كروابط خارجية فقط + 12 جهازاً مخططاً (`planned`).
-- [x] **2.3 Question Bank & Mock Exams**: دعم الأنواع الخمسة (`mcq`, `tf`, `numeric`, `hotspot`, `oral`) + تعليل كل خيار + امتحان تجريبي مؤقّت + تتبع المواضيع الضعيفة (< 70%) + إرسال الأسئلة الخاطئة إلى SRS بضغطة واحدة.
-- [x] **2.4 Courses & Lesson Reader**: 10 مساقات هندسة طبية + قارئ دروس بـ Markdown و KaTeX (تحميل كسول lazy) + ربط المصطلحات والأجهزة وتتبع إتمام الدروس في IndexedDB.
+- [x] **2.1 Device Library Shell & Department Home**
+- [x] **2.2 Vertical Slice Devices (Patient Monitor & ESU + 12 planned)**
+- [x] **2.3 Question Bank & Mock Exams (5 types, rationales, weak topics, SRS push)**
+- [x] **2.4 Courses & Lesson Reader (10 courses, lazy KaTeX, IndexedDB progress)**
 
 ## Phase 3 — Virtual Lab + Calculators + Troubleshooting
-- [ ] **3.1 Patient Monitor Simulator**: محرك إشارات نقي (`core/sim`) + رسام Canvas 2D + أعطال + إنذارات تقريبية لمعيار IEC 60601-1-8.
-- [ ] **3.2 ESU Simulator**: وضع Monopolar/Bipolar، موجات Cut/Coag/Blend، دورة العمل، إنذار قطب العودة، ووضع ESU Analyzer.
-- [ ] **3.3 Engineering Calculators**: 10 حاسبات هندسية في `core/calc` مع خطوات حل عربية مفصلة ورسوم بيانية تفاعلية.
-- [ ] **3.4 Troubleshooting Challenges**: محرك سيناريوهات (State Machine) + ≥ 5 سيناريوهات عملية تبدأ بعطل SpO2 في العناية المركزة.
+- [x] **3.1 Patient Monitor Simulator**: محرك إشارات نقي (`core/sim`) + رسام Canvas 2D (30 FPS في وضع التوفير) + حقن أعطال + إنذارات تقريبية لمعيار IEC 60601-1-8.
+- [x] **3.2 ESU Simulator**: وضع Monopolar/Bipolar، موجات Cut/Blend/Coag، دورة العمل، إنذار قطب العودة (REM)، ووضع ESU Analyzer.
+- [x] **3.3 Engineering Calculators**: 10 حاسبات هندسية في `core/calc` مع خطوات حل عربية مفصلة ورسوم بيانية SVG تفاعلية.
+- [x] **3.4 Troubleshooting Challenges**: محرك سيناريوهات (State Machine) + 5 سيناريوهات عملية تبدأ بعطل SpO2 في العناية المركزة.
 
 ## Phase 4 — 3D Explorer + Circuit Simulator (lite) + Projects
 - [ ] **4.1 3D Explorer (lazy three.js)** مع بديل 2D SVG تلقائي في وضع التوفير أو غياب WebGL.
