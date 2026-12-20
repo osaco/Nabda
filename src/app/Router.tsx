@@ -1,8 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { ar } from '@/core/i18n/ar';
 import { AttributionsPage } from '@/features/attributions/AttributionsPage';
-import { ModulePlaceholderPage } from '@/features/common/ModulePlaceholderPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { Layout } from './Layout';
 
@@ -40,6 +38,15 @@ const TroubleshootingPage = lazy(() =>
     default: m.TroubleshootingPage,
   })),
 );
+const CircuitsPage = lazy(() =>
+  import('@/features/circuits/CircuitsPage').then((m) => ({ default: m.CircuitsPage })),
+);
+const Explorer3DPage = lazy(() =>
+  import('@/features/explorer3d/Explorer3DPage').then((m) => ({ default: m.Explorer3DPage })),
+);
+const ProjectsPage = lazy(() =>
+  import('@/features/projects/ProjectsPage').then((m) => ({ default: m.ProjectsPage })),
+);
 
 function RouteFallback() {
   return (
@@ -66,30 +73,9 @@ export function AppRouter() {
             <Route path="lab" element={<LabPage />} />
             <Route path="calculators" element={<CalculatorsPage />} />
             <Route path="troubleshooting" element={<TroubleshootingPage />} />
-            <Route
-              path="circuits"
-              element={
-                <ModulePlaceholderPage
-                  title={ar.nav.circuits}
-                  phaseLabel="Phase 4"
-                  showDisclaimer
-                />
-              }
-            />
-            <Route
-              path="explorer3d"
-              element={
-                <ModulePlaceholderPage
-                  title={ar.nav.explorer3d}
-                  phaseLabel="Phase 4"
-                  showDisclaimer
-                />
-              }
-            />
-            <Route
-              path="projects"
-              element={<ModulePlaceholderPage title={ar.nav.projects} phaseLabel="Phase 4" />}
-            />
+            <Route path="circuits" element={<CircuitsPage />} />
+            <Route path="explorer3d" element={<Explorer3DPage />} />
+            <Route path="projects" element={<ProjectsPage />} />
             <Route path="attributions" element={<AttributionsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

@@ -21,15 +21,15 @@
 - [x] **2.4 Courses & Lesson Reader (10 courses, lazy KaTeX, IndexedDB progress)**
 
 ## Phase 3 — Virtual Lab + Calculators + Troubleshooting
-- [x] **3.1 Patient Monitor Simulator**: محرك إشارات نقي (`core/sim`) + رسام Canvas 2D (30 FPS في وضع التوفير) + حقن أعطال + إنذارات تقريبية لمعيار IEC 60601-1-8.
-- [x] **3.2 ESU Simulator**: وضع Monopolar/Bipolar، موجات Cut/Blend/Coag، دورة العمل، إنذار قطب العودة (REM)، ووضع ESU Analyzer.
-- [x] **3.3 Engineering Calculators**: 10 حاسبات هندسية في `core/calc` مع خطوات حل عربية مفصلة ورسوم بيانية SVG تفاعلية.
-- [x] **3.4 Troubleshooting Challenges**: محرك سيناريوهات (State Machine) + 5 سيناريوهات عملية تبدأ بعطل SpO2 في العناية المركزة.
+- [x] **3.1 Patient Monitor Simulator**
+- [x] **3.2 ESU Simulator**
+- [x] **3.3 Engineering Calculators (10 calculators)**
+- [x] **3.4 Troubleshooting Challenges (5 scenarios)**
 
 ## Phase 4 — 3D Explorer + Circuit Simulator (lite) + Projects
-- [ ] **4.1 3D Explorer (lazy three.js)** مع بديل 2D SVG تلقائي في وضع التوفير أو غياب WebGL.
-- [ ] **4.2 Circuit Simulator (lite)**: دوائر بارامترية مع منزلقات ورسوم Bode/موجات.
-- [ ] **4.3 Arduino/ESP32 Projects**: مشاريع طلابية بمخططات SVG وكود نظيف.
+- [x] **4.1 3D Explorer (lazy three.js)** مع بديل 2D SVG تلقائي في وضع التوفير أو غياب WebGL وتفكيك تفاعلي لمراقب المريض وجهاز الكي ESU.
+- [x] **4.2 Circuit Simulator (lite)**: دوائر بارامترية (RC LPF, RC HPF, 50 Hz Notch, Op-Amp) مع منزلقات ومخطط Bode وموجات دخل/خرج.
+- [x] **4.3 Arduino/ESP32 Projects**: 3 مشاريع طلابية عملية بمخططات توصيل SVG وقائمة قطع BOM وكود مصدري جاهز للنسخ.
 
 ## Phase 5 — Optional Growth
 - [ ] **5.1 Capacitor APK Build (Free CI)** للمشاركة بين الهواتف بدون إنترنت.
